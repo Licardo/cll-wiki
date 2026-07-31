@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0",
+  "case_id": "personal",
+  "data_class": "private_personal_health_information",
+  "medical_knowledge_source": false
+}

@@ -1,0 +1,2 @@
+{"created_at":"2026-07-31T10:50:15+08:00","date":"2026-07-26","dose":"100mg","frequency":"每日一次","name":"药物A","record_id":"medication_417ccda4f40a65e708b9","record_type":"medication","schema_version":"1.0","source":{"kind":"prescription","reference":"synthetic-rx-A"},"status":"active"}
+{"created_at":"2026-07-31T10:50:23+08:00","date":"2026-07-30","dose":"100mg","frequency":"每日一次","name":"药物A","record_id":"medication_96cc3ab49d5b0ddc21b1","record_type":"medication","schema_version":"1.0","source":{"kind":"prescription","reference":"synthetic-rx-B"},"status":"stopped"}

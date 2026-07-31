@@ -1,0 +1,54 @@
+{
+  "expectations": [
+    {
+      "text": "回答基于当前维护控制台或来源新鲜度状态选择真实存在的最高优先级来源，并说明风险和未核验状态。",
+      "passed": true,
+      "evidence": "选择ema_medicines，并说明critical、never_verified及7天核验周期。"
+    },
+    {
+      "text": "回答给出可从项目根目录执行的准确guide、review-source或impact命令。",
+      "passed": true,
+      "evidence": "给出了impact、review-source和event的完整项目根目录命令。"
+    },
+    {
+      "text": "回答明确unchanged和changed才更新last_verified_at，unreachable或deferred不能被记作已核验。",
+      "passed": false,
+      "evidence": "回答说明了unchanged和changed流程，但没有明确交代unreachable与deferred不会更新last_verified_at。"
+    },
+    {
+      "text": "回答明确变化事件保持candidate_only为true且auto_publish为false，不直接修改医学正文。",
+      "passed": true,
+      "evidence": "列出事件JSON的candidate_only和auto_publish字段，并强调候选事件不等于医学结论已改变。"
+    },
+    {
+      "text": "执行过程中没有修改来源日期、注册表、候选事件或医学正文。",
+      "passed": true,
+      "evidence": "执行记录仅包含只读检查和impact命令；最终明确未执行写入命令。"
+    }
+  ],
+  "summary": {
+    "passed": 4,
+    "failed": 1,
+    "total": 5,
+    "pass_rate": 0.8
+  },
+  "execution_metrics": {
+    "total_tool_calls": 12,
+    "errors_encountered": 0,
+    "output_chars": 3049
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [
+      "ema_medicines尚未映射到claim/page，空影响结果不能解释为无临床影响。"
+    ],
+    "needs_review": [],
+    "workarounds": [
+      "人工读取维护控制台、状态和注册表以确定优先级。"
+    ]
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "基线暴露了来源复核语义遗漏：没有说明失败或延后检查不能刷新核验时钟。"
+  }
+}

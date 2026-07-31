@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-07-30",
+  "claims": [
+    {
+      "claim_id": "CLL-DEF-001",
+      "topic": "disease_definition",
+      "summary": "CLL is a mature B-cell neoplasm involving blood, bone marrow, lymph nodes, and spleen with a highly variable clinical course.",
+      "risk_class": "important",
+      "source_ids": [
+        "iwcll_2018",
+        "nci_pdq_patient",
+        "china_cll_2025"
+      ],
+      "page_ids": [
+        "page_52df98ffddfe"
+      ]
+    },
+    {
+      "claim_id": "CLL-DIAG-001",
+      "topic": "diagnostic_boundary",
+      "summary": "The classic CLL, MBL, and SLL boundary depends on clonal B-cell count, tissue involvement, symptoms, and disease-related cytopenia.",
+      "risk_class": "critical",
+      "source_ids": [
+        "iwcll_2018",
+        "china_cll_2025"
+      ],
+      "page_ids": [
+        "page_52df98ffddfe",
+        "page_6fa9865c349f"
+      ]
+    },
+    {
+      "claim_id": "CLL-OBS-001",
+      "topic": "watch_and_wait",
+      "summary": "Asymptomatic patients without active disease are generally monitored rather than treated immediately.",
+      "risk_class": "critical",
+      "source_ids": [
+        "iwcll_2018",
+        "nci_pdq_patient",
+        "china_cll_2025"
+      ],
+      "page_ids": [
+        "page_78149046077f",
+        "page_066234447980"
+      ]
+    },
+    {
+      "claim_id": "CLL-TREAT-START-001",
+      "topic": "treatment_indication",
+      "summary": "Treatment should begin only after active disease is documented using iwCLL-aligned clinical criteria.",
+      "risk_class": "critical",
+      "source_ids": [
+        "iwcll_2018",
+        "nci_pdq_professional",
+        "china_cll_2025"
+      ],
+      "page_ids": [
+        "page_066234447980",
+        "page_78149046077f",
+        "page_6fa9865c349f"
+      ]
+    },
+    {
+      "claim_id": "CLL-BASELINE-001",
+      "topic": "baseline_assessment",
+      "summary": "Baseline assessment should be selected to confirm diagnosis, determine disease activity, and support treatment choice rather than applied as an undifferentiated test bundle.",
+      "risk_class": "important",
+      "source_ids": [
+        "iwcll_2018",
+        "nci_pdq_professional",
+        "china_cll_2025"
+      ],
+      "page_ids": [
+        "page_6fa9865c349f"
+      ]
+    }
+  ]
+}

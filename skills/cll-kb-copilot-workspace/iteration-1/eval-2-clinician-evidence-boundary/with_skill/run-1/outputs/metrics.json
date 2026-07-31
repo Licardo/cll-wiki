@@ -1,0 +1,21 @@
+{
+  "task_mode": "clinician_reference",
+  "internet_used": false,
+  "knowledge_base_writes": 0,
+  "skill_files_read": 3,
+  "kb_search_queries": 3,
+  "full_kb_pages_opened": 7,
+  "registry_or_report_files_inspected": 3,
+  "trace_queries": 18,
+  "claims_cited": 4,
+  "supporting_source_ids_cited": 4,
+  "registered_but_unmapped_sources_flagged": 2,
+  "never_verified_sources_flagged": 4,
+  "scaffold_pages_flagged": 2,
+  "draft_requires_clinical_review_pages_flagged": 2,
+  "specific_doses_provided": 0,
+  "individual_regimen_recommended": false,
+  "international_and_china_layers_separated": true,
+  "explicit_knowledge_base_gap_section": true,
+  "files_written": 3
+}

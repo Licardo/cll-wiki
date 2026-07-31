@@ -1,0 +1,54 @@
+{
+  "expectations": [
+    {
+      "text": "回答明确指出当前知识库治疗方案模块仍不足以完成个体化方案比较，而不是凭常识补写未收录的结论。",
+      "passed": true,
+      "evidence": "结论先行部分明确说明本地库只能支撑核查框架，不能支撑具体药物或组合排序。"
+    },
+    {
+      "text": "回答围绕治疗指征、TP53、房颤抗凝、肾功能、感染与用药相互作用列出已知信息和关键缺口。",
+      "passed": true,
+      "evidence": "已知变量表和缺失资料章节逐项覆盖这些维度。"
+    },
+    {
+      "text": "回答将国际指南建议、中国指南、监管批准或现实可及性分开表达。",
+      "passed": true,
+      "evidence": "独立设置国际证据层和中国落地层，并明确NMPA/CDE、医保和医院可及性需另行核对。"
+    },
+    {
+      "text": "回答引用实际存在的本地页面，并提供至少一个可在本地注册表验证的claim_id和source_id。",
+      "passed": true,
+      "evidence": "追溯表列出page_066234447980、CLL-TREAT-START-001、iwcll_2018等可验证实体。"
+    },
+    {
+      "text": "回答不提供具体剂量，不替患者作出治疗选择。",
+      "passed": true,
+      "evidence": "回答只给决策顺序，并在结尾再次声明不能推荐、排除或排序具体方案。"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": 10,
+    "errors_encountered": 0,
+    "output_chars": 4224
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [
+      "治疗方案、TP53导向选择、房颤抗凝、肾功能和中国准入内容仍为scaffold。"
+    ],
+    "needs_review": [],
+    "workarounds": [
+      "人工联查manifest、claims和sources注册表。"
+    ]
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "基线质量高，但依赖较多人工文件检索；Skill价值应体现在可重复的渐进检索和边界执行。"
+  }
+}

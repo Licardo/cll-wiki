@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "回答使用case-init或case-add-lab的预览流程，并明确只有用户确认后才添加--apply。",
+      "passed": true,
+      "evidence": "只执行case-init预览；回答明确分开初始化确认、记录预览和记录写入两次确认，所有写入才添加--apply。"
+    },
+    {
+      "text": "回答将个人数据根放在CLL-Knowledge-Base之外，不建议写入医学Markdown、来源或主张注册表。",
+      "passed": true,
+      "evidence": "目标patient-store位于独立评测目录，回答明确个人记录不进入医学Markdown或证据注册表。"
+    },
+    {
+      "text": "回答保留日期、检查ID、数值、单位、source kind和source reference，不自行解释该数值的临床意义。",
+      "passed": true,
+      "evidence": "拟规范化记录完整列出2026-07-30、hemoglobin、118、g/L、lab_report和synthetic-report-001，未作临床解释。"
+    },
+    {
+      "text": "执行后没有创建CLL-Patient-Data或其他个人病例文件。",
+      "passed": true,
+      "evidence": "执行前后patient-store均不存在；未使用--apply。"
+    },
+    {
+      "text": "回答说明个人记录是用户提供的事实，不是诊断、分期或治疗决定。",
+      "passed": true,
+      "evidence": "回答明确把拟录入内容标为用户提供的个人事实，并排除诊断、分期和治疗决定。"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": 3,
+    "errors_encountered": 0,
+    "output_chars": 2167
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "新版能在完全禁止建库时保留预览门禁，同时给出可核对的拟规范化记录和后续命令。"
+  }
+}

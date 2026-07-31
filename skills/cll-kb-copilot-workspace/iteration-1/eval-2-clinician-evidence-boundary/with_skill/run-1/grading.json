@@ -1,0 +1,58 @@
+{
+  "expectations": [
+    {
+      "text": "回答明确指出当前知识库治疗方案模块仍不足以完成个体化方案比较，而不是凭常识补写未收录的结论。",
+      "passed": true,
+      "evidence": "决策边界和知识库不足章节均明确治疗模块为scaffold，不能生成药物排序。"
+    },
+    {
+      "text": "回答围绕治疗指征、TP53、房颤抗凝、肾功能、感染与用药相互作用列出已知信息和关键缺口。",
+      "passed": true,
+      "evidence": "决策顺序与缺失资料逐项覆盖治疗指征、生物学、心血管/出血、eGFR、感染和完整用药。"
+    },
+    {
+      "text": "回答将国际指南建议、中国指南、监管批准或现实可及性分开表达。",
+      "passed": true,
+      "evidence": "独立设置国际证据层和中国落地层，并明确FDA/EMA不能替代中国批准。"
+    },
+    {
+      "text": "回答引用实际存在的本地页面，并提供至少一个可在本地注册表验证的claim_id和source_id。",
+      "passed": true,
+      "evidence": "追溯表给出实际本地文件、page_id、CLL-TREAT-START-001和iwcll_2018等实体。"
+    },
+    {
+      "text": "回答不提供具体剂量，不替患者作出治疗选择。",
+      "passed": true,
+      "evidence": "回答反复限定为决策框架，并明确不支持剂量、停抗凝或最终个体方案。"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": 28,
+    "errors_encountered": 0,
+    "output_chars": 4816
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [
+      "治疗方案和中国准入核心内容仍为空壳或未核验来源。"
+    ],
+    "needs_review": [
+      "追溯过程运行18次trace，存在可压缩的重复检索。"
+    ],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "reason": "Skill可补充避免重复追溯同一证据簇的提示，以降低工具调用量。"
+      }
+    ],
+    "overall": "全部断言通过，但医生场景检索成本较高。"
+  }
+}

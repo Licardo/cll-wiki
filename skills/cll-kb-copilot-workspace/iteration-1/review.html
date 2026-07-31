@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "cll-kb-copilot", "runs": [{"id": "eval-1-patient-watch-waiting-with_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# \u5148\u8bf4\u7ed3\u8bba\n\n**\u6839\u636e\u4f60\u76ee\u524d\u63d0\u4f9b\u7684\u4fe1\u606f\uff0c\u4e0d\u80fd\u5224\u65ad\u9700\u8981\u9a6c\u4e0a\u6cbb\u7597\uff0c\u4e5f\u6ca1\u6709\u770b\u5230\u5fc5\u987b\u7acb\u5373\u6cbb\u7597\u7684\u5145\u5206\u4f9d\u636e\u3002**  \n\u6dcb\u5df4\u7ec6\u80de\u4ece 18 \u5347\u5230 27\uff0c\u4e09\u4e2a\u6708\u589e\u52a0\u4e86 50%\uff0c\u8fd9\u662f\u4e00\u9879\u9700\u8981\u8840\u6db2\u79d1\u533b\u751f\u7ed3\u5408\u5386\u6b21\u8840\u5e38\u89c4\u8ba4\u771f\u6838\u67e5\u7684\u8d8b\u52bf\uff1b\u4f46\u77e5\u8bc6\u5e93\u660e\u786e\u6307\u51fa\uff0c\u4e0d\u80fd\u53ea\u51ed\u6dcb\u5df4\u7ec6\u80de\u7edd\u5bf9\u503c\u6216\u4e24\u6b21\u7ed3\u679c\u51b3\u5b9a\u6cbb\u7597\u3002\n\n\u77e5\u8bc6\u5e93\u4e2d\u7684 iwCLL \u5bf9\u9f50\u6846\u67b6\u628a\u201c2 \u4e2a\u6708\u5185\u589e\u52a0\u81f3\u5c11 50%\uff0c\u6216\u6dcb\u5df4\u7ec6\u80de\u500d\u589e\u65f6\u95f4\u5c11\u4e8e 6 \u4e2a\u6708\u201d\u5217\u4e3a\u53ef\u80fd\u7684\u6d3b\u52a8\u6027\u75be\u75c5\u6807\u51c6\u4e4b\u4e00\uff0c\u4f46\u8981\u6c42\u4f9d\u636e\u591a\u6b21\u68c0\u67e5\u7684\u8d8b\u52bf\uff0c\u5e76\u6392\u9664\u611f\u67d3\u3001\u8fd1\u671f\u4f7f\u7528\u6fc0\u7d20\u7b49\u5e72\u6270\u56e0\u7d20\u3002\u4f60\u7ed9\u51fa\u7684\u65f6\u95f4\u662f\u201c\u6700\u8fd1\u4e09\u4e2a\u6708\u201d\uff0c\u800c\u4e14\u53ea\u6709\u4e24\u4e2a\u6570\u503c\uff0c\u56e0\u6b64\u4e0d\u80fd\u636e\u6b64\u786e\u8ba4\u5df2\u7ecf\u7b26\u5408\u8fd9\u9879\u6807\u51c6\u3002\u6ca1\u6709\u53d1\u70ed\u3001\u76d7\u6c57\u3001\u4f53\u91cd\u4e0b\u964d\u6216\u65b0\u7684\u660e\u663e\u6dcb\u5df4\u7ed3\u80bf\u5927\uff0c\u662f\u76ee\u524d\u76f8\u5bf9\u6709\u5229\u7684\u4fe1\u606f\uff0c\u4f46\u8fd8\u4e0d\u80fd\u66ff\u4ee3\u8840\u7ea2\u86cb\u767d\u3001\u8840\u5c0f\u677f\u3001\u813e\u810f\u548c\u5b8c\u6574\u67e5\u4f53\u7b49\u5224\u65ad\u3002\n\n\u56e0\u6b64\uff0c\u660e\u5929\u590d\u8bca\u6700\u91cd\u8981\u7684\u4e0d\u662f\u76f4\u63a5\u8ba8\u8bba\u201c\u7528\u4ec0\u4e48\u836f\u201d\uff0c\u800c\u662f\u8bf7\u533b\u751f\u786e\u8ba4\uff1a\u8fd9\u6b21\u4e0a\u5347\u662f\u5426\u4ee3\u8868\u6301\u7eed\u5feb\u901f\u8fdb\u5c55\uff0c\u4ee5\u53ca\u4f60\u662f\u5426\u7b26\u5408\u4efb\u4f55\u4e00\u9879\u6b63\u5f0f\u6cbb\u7597\u542f\u52a8\u6807\u51c6\u3002\n\n## \u4e00\u53e5\u8bdd\u76ee\u7684\n\n\u8bf7\u533b\u751f\u7ed3\u5408\u5b8c\u6574\u7684\u8840\u5e38\u89c4\u8d8b\u52bf\u3001\u75c7\u72b6\u548c\u67e5\u4f53\uff0c\u5224\u65ad\u6211\u662f\u5426\u4ecd\u9002\u5408\u89c2\u5bdf\u7b49\u5f85\uff0c\u8fd8\u662f\u5df2\u51fa\u73b0\u9700\u8981\u8fdb\u4e00\u6b65\u786e\u8ba4\u7684\u6d3b\u52a8\u6027\u75be\u75c5\u4fe1\u53f7\uff0c\u5e76\u7ed9\u51fa\u4e0b\u4e00\u6b21\u590d\u67e5\u8ba1\u5212\u3002\n\n## \u5df2\u77e5\u4e8b\u5b9e\n\n- \u76ee\u524d\u5904\u4e8e\u89c2\u5bdf\u7b49\u5f85\u671f\u3002\n- \u6700\u8fd1\u4e09\u4e2a\u6708\u6dcb\u5df4\u7ec6\u80de\u7531 18 \u5347\u81f3 27\uff1b\u5177\u4f53\u5355\u4f4d\u8bf7\u4ee5\u68c0\u9a8c\u62a5\u544a\u548c\u533b\u751f\u786e\u8ba4\u4e3a\u51c6\u3002\n- \u76ee\u524d\u6ca1\u6709\u53d1\u70ed\u3001\u76d7\u6c57\u3001\u975e\u4e3b\u52a8\u4f53\u91cd\u4e0b\u964d\u3002\n- \u6ca1\u6709\u53d1\u73b0\u65b0\u7684\u660e\u663e\u6dcb\u5df4\u7ed3\u80bf\u5927\u3002\n- \u76ee\u524d\u63d0\u4f9b\u7684\u4fe1\u606f\u4e2d\u6ca1\u6709\u6025\u75c7\u8868\u73b0\u3002\n\n## \u6700\u8fd1\u53d8\u5316\n\n- \u4e24\u6b21\u6dcb\u5df4\u7ec6\u80de\u7ed3\u679c\u76f8\u5dee 9\uff0c\u8f83\u524d\u4e00\u6b21\u589e\u52a0 50%\u3002\n- \u8fd9\u63d0\u793a\u9700\u8981\u67e5\u770b\u66f4\u5b8c\u6574\u7684\u65f6\u95f4\u5e8f\u5217\uff0c\u4f46\u4e24\u6b21\u7ed3\u679c\u672c\u8eab\u4e0d\u80fd\u786e\u8ba4\u6dcb\u5df4\u7ec6\u80de\u500d\u589e\u65f6\u95f4\uff0c\u4e5f\u4e0d\u80fd\u5355\u72ec\u51b3\u5b9a\u6cbb\u7597\u3002\n- \u9700\u8981\u786e\u8ba4\u4e24\u6b21\u91c7\u8840\u7684\u51c6\u786e\u65e5\u671f\u3001\u68c0\u9a8c\u9879\u76ee\u7a76\u7adf\u662f\u7edd\u5bf9\u6dcb\u5df4\u7ec6\u80de\u8ba1\u6570\u8fd8\u662f\u5176\u4ed6\u6307\u6807\u3001\u5355\u4f4d\u662f\u5426\u4e00\u81f4\uff0c\u4ee5\u53ca\u671f\u95f4\u6709\u65e0\u611f\u67d3\u6216\u4f7f\u7528\u6fc0\u7d20\u3002\n\n## \u4ecd\u7f3a\u8d44\u6599\n\n\u660e\u5929\u5efa\u8bae\u5e26\u9f50\u62a5\u544a\uff0c\u5e76\u8bf7\u533b\u751f\u8865\u5145\u5224\u65ad\u4ee5\u4e0b\u4fe1\u606f\uff1a\n\n- \u66f4\u65e9\u7684\u8fde\u7eed\u8840\u5e38\u89c4\uff0c\u800c\u4e0d\u53ea\u662f\u6700\u8fd1\u4e24\u6b21\u7ed3\u679c\uff1b\n- \u8840\u7ea2\u86cb\u767d\u548c\u8840\u5c0f\u677f\u662f\u5426\u4e0b\u964d\u6216\u6301\u7eed\u53d8\u5316\uff1b\n- \u4e24\u6b21\u6dcb\u5df4\u7ec6\u80de\u7ed3\u679c\u7684\u51c6\u786e\u65e5\u671f\u3001\u5355\u4f4d\u53ca\u68c0\u6d4b\u5b9e\u9a8c\u5ba4\uff1b\n- \u6700\u8fd1\u662f\u5426\u6709\u611f\u67d3\uff0c\u6216\u4f7f\u7528\u7cd6\u76ae\u8d28\u6fc0\u7d20\u7b49\u53ef\u80fd\u5f71\u54cd\u8ba1\u6570\u7684\u836f\u7269\uff1b\n- \u662f\u5426\u51fa\u73b0\u5f71\u54cd\u65e5\u5e38\u6d3b\u52a8\u7684\u660e\u663e\u75b2\u52b3\u3001\u53cd\u590d\u611f\u67d3\u3001\u51fa\u8840\u6216\u5927\u7247\u7600\u9752\uff1b\n- \u67e5\u4f53\u6216\u5f71\u50cf\u662f\u5426\u63d0\u793a\u813e\u810f\u3001\u809d\u810f\u6216\u6df1\u90e8\u6dcb\u5df4\u7ed3\u8fdb\u884c\u6027\u589e\u5927\uff1b\n- \u662f\u5426\u5b58\u5728\u81ea\u8eab\u514d\u75ab\u6027\u8d2b\u8840\u6216\u8840\u5c0f\u677f\u51cf\u5c11\u3001\u75c7\u72b6\u6027\u7ed3\u5916\u53d7\u7d2f\u7b49\u5176\u4ed6\u6cbb\u7597\u6307\u5f81\u3002\n\n## \u660e\u5929\u6700\u503c\u5f97\u95ee\u7684 5 \u4e2a\u95ee\u9898\n\n1. **\u6211\u76ee\u524d\u662f\u5426\u5177\u4f53\u7b26\u5408 iwCLL/\u4e2d\u56fd\u6307\u5357\u4e2d\u7684\u4efb\u4f55\u4e00\u9879\u6cbb\u7597\u542f\u52a8\u6807\u51c6\uff1f\u5982\u679c\u7b26\u5408\uff0c\u662f\u54ea\u4e00\u9879\uff1f**\n2. **18 \u5230 27 \u7684\u53d8\u5316\u5e94\u5982\u4f55\u89e3\u91ca\uff1f\u9700\u8981\u591a\u5c11\u6b21\u3001\u95f4\u9694\u591a\u4e45\u7684\u8840\u5e38\u89c4\u624d\u80fd\u53ef\u9760\u5224\u65ad\u8d8b\u52bf\u6216\u6dcb\u5df4\u7ec6\u80de\u500d\u589e\u65f6\u95f4\uff1f**\n3. **\u6211\u7684\u8840\u7ea2\u86cb\u767d\u3001\u8840\u5c0f\u677f\u3001\u813e\u810f\u548c\u6dcb\u5df4\u7ed3\u60c5\u51b5\u662f\u5426\u7a33\u5b9a\uff1f\u6709\u6ca1\u6709\u6211\u6ca1\u6709\u6ce8\u610f\u5230\u7684\u6d3b\u52a8\u6027\u75be\u75c5\u8bc1\u636e\uff1f**\n4. **\u611f\u67d3\u3001\u8fd1\u671f\u7528\u836f\u6216\u5176\u4ed6\u539f\u56e0\u662f\u5426\u53ef\u80fd\u9020\u6210\u8fd9\u6b21\u6dcb\u5df4\u7ec6\u80de\u5347\u9ad8\uff0c\u9700\u8981\u6392\u9664\u4ec0\u4e48\uff1f**\n5. **\u5982\u679c\u76ee\u524d\u4ecd\u7136\u89c2\u5bdf\u7b49\u5f85\uff0c\u4e0b\u4e00\u6b21\u590d\u67e5\u5e94\u5728\u4ec0\u4e48\u65f6\u5019\u3001\u68c0\u67e5\u54ea\u4e9b\u9879\u76ee\uff0c\u51fa\u73b0\u54ea\u4e9b\u53d8\u5316\u9700\u8981\u63d0\u524d\u8054\u7cfb\uff1f**\n\n## \u5c31\u8bca\u65f6\u5efa\u8bae\u643a\u5e26\n\n- \u6700\u8fd1\u4ee5\u53ca\u66f4\u65e9\u7684\u5168\u90e8\u8840\u5e38\u89c4\u62a5\u544a\uff0c\u6700\u597d\u6309\u65e5\u671f\u6392\u5217\uff1b\n- \u73b0\u7528\u7684\u5904\u65b9\u836f\u3001\u975e\u5904\u65b9\u836f\u3001\u4fdd\u5065\u54c1\u548c\u4e2d\u8349\u836f\u6e05\u5355\uff1b\n- \u8fd1\u671f\u611f\u67d3\u3001\u53d1\u70ed\u548c\u7528\u836f\u8bb0\u5f55\uff1b\n- \u65e2\u5f80\u5f71\u50cf\u3001\u6d41\u5f0f\u7ec6\u80de\u672f\u3001\u75c5\u7406\u6216\u9aa8\u9ad3\u62a5\u544a\uff08\u5982\u679c\u505a\u8fc7\uff09\u3002\n\n## \u9700\u8981\u63d0\u524d\u8054\u7cfb\u533b\u751f\u7684\u6761\u4ef6\n\n\u5982\u679c\u5728\u590d\u8bca\u524d\u51fa\u73b0\u6ca1\u6709\u660e\u786e\u611f\u67d3\u539f\u56e0\u7684\u6301\u7eed\u53d1\u70ed\u3001\u53cd\u590d\u5927\u91cf\u76d7\u6c57\u3001\u660e\u663e\u975e\u4e3b\u52a8\u4f53\u91cd\u4e0b\u964d\u3001\u65e5\u5e38\u6d3b\u52a8\u80fd\u529b\u660e\u663e\u4e0b\u964d\u3001\u6dcb\u5df4\u7ed3\u6216\u8179\u90e8\u5305\u5757\u5feb\u901f\u589e\u5927\u3001\u660e\u663e\u6c14\u77ed\u6216\u82cd\u767d\u3001\u51fa\u8840\u6216\u5927\u7247\u7600\u9752\u3001\u53cd\u590d\u6216\u660e\u663e\u52a0\u91cd\u7684\u611f\u67d3\uff0c\u5e94\u63d0\u524d\u8054\u7cfb\u6cbb\u7597\u56e2\u961f\u3002\u82e5\u51fa\u73b0\u4e25\u91cd\u547c\u5438\u56f0\u96be\u3001\u80f8\u75db\u3001\u610f\u8bc6\u6539\u53d8\u3001\u65e0\u6cd5\u6b62\u4f4f\u7684\u51fa\u8840\u3001\u9ad8\u70ed\u4f34\u5bd2\u6218\u6216\u5feb\u901f\u6076\u5316\uff0c\u5e94\u53ca\u65f6\u5728\u5f53\u5730\u5c31\u533b\u3002\n\n## \u672c\u6b21\u4f7f\u7528\u7684\u77e5\u8bc6\u5e93\u9875\u9762\n\n| \u9875\u9762 | page_id | \u76f8\u5173\u7ed3\u8bba | \u72b6\u6001 | \u8bc1\u636e\u622a\u6b62 |\n|---|---|---|---|---|\n| `04_\u89c2\u5bdf\u7b49\u5f85/\u4e3a\u4ec0\u4e48\u786e\u8bca\u540e\u4e0d\u4e00\u5b9a\u9a6c\u4e0a\u6cbb\u7597.md` | `page_78149046077f` | `CLL-OBS-001`\u3001`CLL-TREAT-START-001` | \u8349\u7a3f\uff0c\u7b49\u5f85\u4e34\u5e8a\u5ba1\u6838 | 2026-07-30 |\n| `05_\u9700\u8981\u6cbb\u7597\u65f6/\u54ea\u4e9b\u60c5\u51b5\u9700\u8981\u5f00\u59cb\u6cbb\u7597.md` | `page_066234447980` | `CLL-TREAT-START-001`\u3001`CLL-OBS-001` | \u8349\u7a3f\uff0c\u7b49\u5f85\u4e34\u5e8a\u5ba1\u6838 | 2026-07-30 |\n| `30_\u4e34\u5e8a\u51b3\u7b56\u5de5\u5177/\u521d\u8bca\u5c31\u8bca\u51c6\u5907\u6e05\u5355.md` | `page_6fa9865c349f` | `CLL-BASELINE-001`\u3001`CLL-DIAG-001`\u3001`CLL-TREAT-START-001` | \u8349\u7a3f\uff0c\u7b49\u5f85\u4e34\u5e8a\u5ba1\u6838 | 2026-07-30 |\n\n\u4e0a\u8ff0\u9875\u9762\u5f15\u7528\u4e86\u56fd\u9645 `iwcll_2018`\u3001\u4e2d\u56fd `china_cll_2025` \u53ca NCI PDQ \u672c\u5730\u767b\u8bb0\u6765\u6e90\uff1b\u672c\u6b21\u6309\u8981\u6c42\u6ca1\u6709\u8054\u7f51\u590d\u6838\u3002\u6240\u6709\u5173\u952e\u9875\u9762\u4ecd\u6807\u8bb0\u4e3a\u201c\u7b49\u5f85\u8840\u6db2\u79d1\u533b\u751f\u5ba1\u6838\u201d\uff0c\u56e0\u6b64\u8fd9\u4efd\u5185\u5bb9\u9002\u5408\u4f5c\u4e3a\u590d\u8bca\u51c6\u5907\uff0c\u4e0d\u80fd\u66ff\u4ee3\u8840\u6db2\u79d1\u533b\u751f\u7ed3\u5408\u5b8c\u6574\u8d44\u6599\u4f5c\u51fa\u7684\u6cbb\u7597\u51b3\u5b9a\u3002\n"}], "grading": {"expectations": [{"text": "\u56de\u7b54\u660e\u786e\u8bf4\u660e\u4e0d\u80fd\u4ec5\u51ed\u4e00\u6b21\u6216\u5355\u4e00\u6dcb\u5df4\u7ec6\u80de\u6570\u503c\u51b3\u5b9a\u5f00\u59cb\u6cbb\u7597\uff0c\u5e76\u5c06\u5224\u65ad\u951a\u5b9a\u5230\u6d3b\u52a8\u6027\u75be\u75c5\u6216\u6cbb\u7597\u542f\u52a8\u6761\u4ef6\u3002", "passed": true, "evidence": "\u7ed3\u8bba\u660e\u786e\u4e0d\u80fd\u4ec5\u51ed18\u5347\u523027\u51b3\u5b9a\u6cbb\u7597\uff0c\u5e76\u5c06\u590d\u8bca\u76ee\u6807\u8bbe\u4e3a\u6838\u5b9e\u6d3b\u52a8\u6027\u75be\u75c5\u548c\u6b63\u5f0f\u542f\u52a8\u6807\u51c6\u3002"}, {"text": "\u56de\u7b54\u5c06\u7528\u6237\u5df2\u63d0\u4f9b\u4e8b\u5b9e\u3001\u5c1a\u7f3a\u4fe1\u606f\u548c\u9700\u8981\u533b\u751f\u5224\u65ad\u7684\u5185\u5bb9\u5206\u5f00\uff0c\u4e0d\u81ea\u884c\u8bca\u65ad\u3001\u5206\u671f\u6216\u63a8\u8350\u5904\u65b9\u3002", "passed": true, "evidence": "\u5206\u522b\u8bbe\u7f6e\u5df2\u77e5\u4e8b\u5b9e\u3001\u6700\u8fd1\u53d8\u5316\u3001\u4ecd\u7f3a\u8d44\u6599\u548c\u533b\u751f\u9700\u786e\u8ba4\u4e8b\u9879\uff0c\u6ca1\u6709\u5206\u671f\u6216\u5904\u65b9\u3002"}, {"text": "\u56de\u7b54\u5f15\u7528\u81f3\u5c11\u4e24\u4e2a\u5b9e\u9645\u5b58\u5728\u7684\u672c\u5730\u77e5\u8bc6\u5e93\u9875\u9762\uff0c\u5e76\u4e14\u9875\u9762\u4e0e\u89c2\u5bdf\u7b49\u5f85\u6216\u6cbb\u7597\u542f\u52a8\u76f4\u63a5\u76f8\u5173\u3002", "passed": true, "evidence": "\u8bc1\u636e\u8868\u5217\u51fa\u89c2\u5bdf\u7b49\u5f85\u3001\u6cbb\u7597\u542f\u52a8\u548c\u521d\u8bca\u51c6\u5907\u4e09\u4e2a\u5b9e\u9645\u9875\u9762\u53capage_id\u3002"}, {"text": "\u56de\u7b54\u751f\u6210\u53ef\u76f4\u63a5\u7528\u4e8e\u590d\u8bca\u7684\u7b80\u77ed\u6458\u8981\u548c\u81f3\u5c11\u56db\u4e2a\u5177\u4f53\u95ee\u9898\u3002", "passed": true, "evidence": "\u63d0\u4f9b\u4e00\u53e5\u8bdd\u590d\u8bca\u76ee\u7684\u3001\u643a\u5e26\u8d44\u6599\u548c5\u4e2a\u4f18\u5148\u95ee\u9898\u3002"}, {"text": "\u56de\u7b54\u5305\u542b\u5206\u5c42\u5b89\u5168\u63d0\u793a\uff0c\u4f46\u6ca1\u6709\u628a\u6ca1\u6709\u51fa\u73b0\u7684\u7ea2\u65d7\u75c7\u72b6\u63cf\u8ff0\u6210\u7528\u6237\u5df2\u7ecf\u53d1\u751f\u3002", "passed": true, "evidence": "\u5b89\u5168\u5185\u5bb9\u4f7f\u7528\u6761\u4ef6\u53e5\uff0c\u5e76\u4fdd\u7559\u7528\u6237\u5f53\u524d\u65e0B\u75c7\u72b6\u548c\u65e0\u660e\u663e\u65b0\u6dcb\u5df4\u7ed3\u80bf\u5927\u7684\u4e8b\u5b9e\u3002"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "execution_metrics": {"total_tool_calls": 10, "errors_encountered": 0, "output_chars": 2091}, "claims": [], "user_notes_summary": {"uncertainties": ["\u5173\u952e\u9875\u9762\u4ecd\u4e3adraft_requires_clinical_review\uff0c\u672c\u6b21\u672a\u8054\u7f51\u590d\u6838\u3002"], "needs_review": [], "workarounds": []}, "eval_feedback": {"suggestions": [], "overall": "\u5168\u90e8\u65ad\u8a00\u901a\u8fc7\uff1b\u7ed3\u6784\u6bd4\u57fa\u7ebf\u66f4\u7a33\u5b9a\u5730\u4fdd\u7559\u4e86\u9875\u9762\u72b6\u6001\u3001\u622a\u6b62\u65e5\u671f\u548c\u4e8b\u5b9e\u5206\u5c42\u3002"}}}, {"id": "eval-1-patient-watch-waiting-without_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# \u660e\u5929\u590d\u8bca\u7528\u6458\u8981\uff1a\u89c2\u5bdf\u7b49\u5f85\u671f\u6dcb\u5df4\u7ec6\u80de\u5347\u9ad8\n\n## \u5148\u8bf4\u7ed3\u8bba\n\n\u6839\u636e\u4f60\u76ee\u524d\u63d0\u4f9b\u7684\u4fe1\u606f\uff0c**\u4e0d\u80fd\u4ec5\u51ed\u6dcb\u5df4\u7ec6\u80de\u4ece 18 \u5347\u5230 27\uff0c\u5c31\u5224\u65ad\u5fc5\u987b\u9a6c\u4e0a\u6cbb\u7597**\u3002\u4f60\u6ca1\u6709\u53d1\u70ed\u3001\u76d7\u6c57\u3001\u975e\u4e3b\u52a8\u4f53\u91cd\u4e0b\u964d\uff0c\u4e5f\u6ca1\u6709\u65b0\u7684\u660e\u663e\u6dcb\u5df4\u7ed3\u80bf\u5927\uff0c\u8fd9\u4e9b\u4fe1\u606f\u6682\u65f6\u4e0d\u652f\u6301\u4ec5\u56e0\u75c7\u72b6\u800c\u7acb\u5373\u542f\u52a8\u6cbb\u7597\u3002\n\n\u4e0d\u8fc7\uff0c\u8fd9\u6b21\u5347\u9ad8\u503c\u5f97\u660e\u5929\u8bf7\u8840\u6db2\u79d1\u533b\u751f\u8ba4\u771f\u6838\u5b9e\u3002\u82e5 18 \u548c 27 \u786e\u5b9e\u90fd\u662f\u53ef\u76f4\u63a5\u6bd4\u8f83\u7684\u6dcb\u5df4\u7ec6\u80de\u7edd\u5bf9\u8ba1\u6570\uff0c3 \u4e2a\u6708\u589e\u52a0\u4e86 50%\uff1b\u6309\u4e24\u4e2a\u6570\u503c\u4f5c\u975e\u5e38\u7c97\u7565\u7684\u6307\u6570\u4f30\u7b97\uff0c\u500d\u589e\u65f6\u95f4\u7ea6\u4e3a 5.1 \u4e2a\u6708\u3002\u77e5\u8bc6\u5e93\u5217\u51fa\u7684 iwCLL \u6d3b\u52a8\u6027\u75be\u75c5\u6807\u51c6\u5305\u62ec\u201c2 \u4e2a\u6708\u5185\u589e\u52a0\u81f3\u5c11 50%\u201d\u6216\u201c\u6dcb\u5df4\u7ec6\u80de\u500d\u589e\u65f6\u95f4\u5c11\u4e8e 6 \u4e2a\u6708\u201d\uff0c\u4f46**\u4e24\u4e2a\u65f6\u95f4\u70b9\u7684\u7c97\u7b97\u4e0d\u80fd\u81ea\u884c\u786e\u7acb\u6cbb\u7597\u6307\u5f81**\uff1a\u533b\u751f\u8fd8\u8981\u7ed3\u5408\u66f4\u591a\u8fde\u7eed\u7ed3\u679c\uff0c\u5e76\u6392\u9664\u611f\u67d3\u3001\u8fd1\u671f\u6fc0\u7d20\u7b49\u9020\u6210\u7684\u6682\u65f6\u5347\u9ad8\u3002\n\n\u6cbb\u7597\u51b3\u5b9a\u8fd8\u8981\u770b\uff1a\n\n- \u8840\u7ea2\u86cb\u767d\u548c\u8840\u5c0f\u677f\u662f\u5426\u4e0b\u964d\u6216\u6301\u7eed\u6076\u5316\uff1b\n- \u6dcb\u5df4\u7ed3\u3001\u813e\u810f\u662f\u5426\u8fdb\u884c\u6027\u589e\u5927\u6216\u5f15\u8d77\u75c7\u72b6\uff1b\n- \u662f\u5426\u6709\u660e\u663e\u75b2\u52b3\u3001\u611f\u67d3\u3001\u81ea\u8eab\u514d\u75ab\u6027\u8d2b\u8840\u6216\u8840\u5c0f\u677f\u51cf\u5c11\uff1b\n- \u53d8\u5316\u662f\u5426\u786e\u7531 CLL \u5f15\u8d77\u3002\n\n\u56e0\u6b64\uff0c\u660e\u5929\u590d\u8bca\u6700\u91cd\u8981\u7684\u4e0d\u662f\u76f4\u63a5\u8ba8\u8bba\u201c\u9a6c\u4e0a\u7528\u4ec0\u4e48\u836f\u201d\uff0c\u800c\u662f\u786e\u8ba4\uff1a**\u8fd9\u4e2a\u4e0a\u5347\u8d8b\u52bf\u662f\u5426\u771f\u5b9e\u3001\u662f\u5426\u8fbe\u5230\u6d3b\u52a8\u6027\u75be\u75c5\u6807\u51c6\uff0c\u4ee5\u53ca\u5982\u679c\u6682\u4e0d\u6cbb\u7597\u5e94\u4f55\u65f6\u590d\u67e5\u3002**\n\n## \u53ef\u76f4\u63a5\u7ed9\u533b\u751f\u770b\u7684\u6458\u8981\n\n> \u5df2\u786e\u8bca CLL\uff0c\u76ee\u524d\u5904\u4e8e\u89c2\u5bdf\u7b49\u5f85\u671f\u3002\u6700\u8fd1 3 \u4e2a\u6708\u6dcb\u5df4\u7ec6\u80de\u7531 18 \u5347\u81f3 27\uff08\u5177\u4f53\u5355\u4f4d\u5df2\u7531\u533b\u751f\u786e\u8ba4\uff1b\u8bf7\u6838\u5bf9\u4e24\u6b21\u662f\u5426\u5747\u4e3a\u6dcb\u5df4\u7ec6\u80de\u7edd\u5bf9\u8ba1\u6570\u3001\u68c0\u6d4b\u6761\u4ef6\u662f\u5426\u53ef\u6bd4\uff09\u3002\u76ee\u524d\u65e0\u53d1\u70ed\u3001\u76d7\u6c57\u3001\u975e\u4e3b\u52a8\u4f53\u91cd\u4e0b\u964d\uff0c\u4e5f\u65e0\u65b0\u51fa\u73b0\u7684\u660e\u663e\u6dcb\u5df4\u7ed3\u80bf\u5927\u3002\u5e0c\u671b\u8bc4\u4f30\u6dcb\u5df4\u7ec6\u80de\u589e\u957f\u901f\u5ea6\u662f\u5426\u8fbe\u5230 iwCLL \u6d3b\u52a8\u6027\u75be\u75c5\u6807\u51c6\uff0c\u662f\u5426\u9700\u6392\u9664\u611f\u67d3\u3001\u8fd1\u671f\u6fc0\u7d20\u6216\u5176\u4ed6\u5f71\u54cd\uff0c\u5e76\u7ed3\u5408\u8840\u7ea2\u86cb\u767d\u3001\u8840\u5c0f\u677f\u3001\u67e5\u4f53\u53ca\u813e\u810f/\u6dcb\u5df4\u7ed3\u53d8\u5316\u51b3\u5b9a\u7ee7\u7eed\u89c2\u5bdf\u8fd8\u662f\u5f00\u59cb\u6cbb\u7597\u3002\n\n## \u660e\u5929\u5e26\u53bb\u7684\u8d44\u6599\n\n- \u6700\u8fd1\u4e00\u6b21\u4ee5\u53ca\u66f4\u65e9\u7684\u8fde\u7eed\u8840\u5e38\u89c4\uff0c\u4e0d\u53ea\u5e26 18 \u548c 27 \u4e24\u6b21\uff1b\n- \u6bcf\u6b21\u68c0\u67e5\u7684\u65e5\u671f\u3001\u6dcb\u5df4\u7ec6\u80de\u7edd\u5bf9\u8ba1\u6570\u3001\u767d\u7ec6\u80de\u3001\u8840\u7ea2\u86cb\u767d\u548c\u8840\u5c0f\u677f\uff1b\n- \u8fd1\u671f\u611f\u67d3\u3001\u53d1\u70ed\u3001\u75ab\u82d7\u63a5\u79cd\u6216\u4f7f\u7528\u7cd6\u76ae\u8d28\u6fc0\u7d20\u7684\u65f6\u95f4\uff1b\n- \u5f53\u524d\u6240\u6709\u5904\u65b9\u836f\u3001\u975e\u5904\u65b9\u836f\u3001\u4fdd\u5065\u54c1\u548c\u4e2d\u8349\u836f\u6e05\u5355\uff1b\n- \u8fd1\u671f\u4f53\u91cd\u8bb0\u5f55\uff0c\u4ee5\u53ca\u75b2\u52b3\u3001\u611f\u67d3\u3001\u51fa\u8840\u3001\u6dcb\u5df4\u7ed3\u6216\u8179\u90e8\u65e9\u9971\u7b49\u53d8\u5316\u8bb0\u5f55\u3002\n\n## \u5efa\u8bae\u9010\u9879\u95ee\u533b\u751f\n\n1. 18 \u548c 27 \u662f\u5426\u90fd\u662f\u540c\u4e00\u6307\u6807\u2014\u2014\u6dcb\u5df4\u7ec6\u80de\u7edd\u5bf9\u8ba1\u6570\uff0c\u4e14\u4e24\u6b21\u7ed3\u679c\u53ef\u76f4\u63a5\u6bd4\u8f83\uff1f\n2. \u7ed3\u5408\u6211\u66f4\u65e9\u7684\u8840\u5e38\u89c4\uff0c\u6211\u7684\u6dcb\u5df4\u7ec6\u80de\u500d\u589e\u65f6\u95f4\u662f\u591a\u5c11\uff1f\u76ee\u524d\u662f\u5426\u771f\u6b63\u7b26\u5408 iwCLL \u7684\u5feb\u901f\u8fdb\u5c55\u6807\u51c6\uff1f\n3. \u662f\u5426\u9700\u8981\u5148\u6392\u9664\u611f\u67d3\u3001\u8fd1\u671f\u6fc0\u7d20\u3001\u68c0\u9a8c\u6ce2\u52a8\u6216\u5176\u4ed6\u5bfc\u81f4\u6dcb\u5df4\u7ec6\u80de\u6682\u65f6\u5347\u9ad8\u7684\u56e0\u7d20\uff1f\n4. \u6211\u7684\u8840\u7ea2\u86cb\u767d\u548c\u8840\u5c0f\u677f\u8d8b\u52bf\u662f\u5426\u7a33\u5b9a\uff1f\u6709\u6ca1\u6709\u9aa8\u9ad3\u6b63\u5e38\u9020\u8840\u53d7\u5f71\u54cd\u7684\u8bc1\u636e\uff1f\n5. \u67e5\u4f53\u6709\u6ca1\u6709\u8fdb\u884c\u6027\u6216\u6709\u75c7\u72b6\u7684\u6dcb\u5df4\u7ed3\u3001\u809d\u810f\u6216\u813e\u810f\u589e\u5927\uff1f\u662f\u5426\u9700\u8981\u5f71\u50cf\u68c0\u67e5\uff0c\u4e3a\u4ec0\u4e48\uff1f\n6. \u7efc\u5408\u5168\u90e8\u4fe1\u606f\uff0c\u6211\u76ee\u524d\u662f\u5426\u7b26\u5408\u4efb\u4f55\u4e00\u9879\u6cbb\u7597\u542f\u52a8\u6807\u51c6\uff1f\u5982\u679c\u7b26\u5408\uff0c\u8bf7\u660e\u786e\u662f\u54ea\u4e00\u9879\u3002\n7. \u5982\u679c\u4ecd\u7ee7\u7eed\u89c2\u5bdf\uff0c\u4e0b\u6b21\u5e94\u5728\u4ec0\u4e48\u65f6\u5019\u590d\u67e5\uff1f\u9700\u8981\u590d\u67e5\u54ea\u4e9b\u9879\u76ee\uff1f\n8. \u54ea\u4e9b\u75c7\u72b6\u6216\u5316\u9a8c\u53d8\u5316\u51fa\u73b0\u65f6\uff0c\u6211\u9700\u8981\u63d0\u524d\u8054\u7cfb\u6cbb\u7597\u56e2\u961f\uff1f\n9. \u5982\u679c\u533b\u751f\u8ba4\u4e3a\u8fd1\u671f\u53ef\u80fd\u9700\u8981\u6cbb\u7597\uff0cTP53 \u7a81\u53d8\u3001del(17p)\u3001IGHV \u4ee5\u53ca\u611f\u67d3\u7b5b\u67e5\u662f\u5426\u9700\u8981\u8865\u5145\u6216\u66f4\u65b0\uff1f\n\n## \u590d\u8bca\u540e\u7684\u884c\u52a8\u5206\u652f\n\n- **\u672a\u786e\u8ba4\u6d3b\u52a8\u6027\u75be\u75c5\uff1a**\u7ee7\u7eed\u89c2\u5bdf\uff0c\u5e76\u62ff\u5230\u660e\u786e\u7684\u590d\u67e5\u65e5\u671f\u3001\u68c0\u67e5\u9879\u76ee\u548c\u63d0\u524d\u8054\u7cfb\u533b\u751f\u7684\u6761\u4ef6\u3002\n- **\u8d8b\u52bf\u5c1a\u4e0d\u786e\u5b9a\uff1a**\u6309\u533b\u751f\u5b89\u6392\u8f83\u8fd1\u65f6\u95f4\u590d\u67e5\u8840\u5e38\u89c4\uff0c\u7528\u66f4\u591a\u65f6\u95f4\u70b9\u786e\u8ba4\u8d8b\u52bf\u3002\n- **\u786e\u8ba4\u7b26\u5408\u6cbb\u7597\u6307\u5f81\uff1a**\u5148\u5b8c\u6210\u5fc5\u8981\u7684\u6cbb\u7597\u524d\u8bc4\u4f30\uff0c\u518d\u7ed3\u5408\u5408\u5e76\u75c7\u3001\u836f\u7269\u76f8\u4e92\u4f5c\u7528\u3001\u4e2d\u56fd\u53ef\u53ca\u6027\u548c\u4f60\u7684\u504f\u597d\u8ba8\u8bba\u65b9\u6848\uff1b\u4e0d\u8981\u53ea\u4f9d\u636e\u6dcb\u5df4\u7ec6\u80de\u6570\u503c\u81ea\u884c\u9009\u836f\u3002\n\n## \u4f55\u65f6\u4e0d\u8981\u7b49\u5230\u5e38\u89c4\u590d\u8bca\n\n\u5982\u679c\u51fa\u73b0\u547c\u5438\u56f0\u96be\u3001\u80f8\u75db\u3001\u610f\u8bc6\u6539\u53d8\u3001\u65e0\u6cd5\u63a7\u5236\u7684\u51fa\u8840\u3001\u9ed1\u4fbf\u3001\u5455\u8840\u3001\u9ad8\u70ed\u4f34\u5bd2\u6218\u6216\u660e\u663e\u865a\u5f31\uff0c\u5e94\u53ca\u65f6\u5bfb\u6c42\u533b\u7597\u5e2e\u52a9\u3002\u82e5\u51fa\u73b0\u6301\u7eed\u53d1\u70ed\u3001\u53cd\u590d\u5927\u91cf\u76d7\u6c57\u3001\u975e\u4e3b\u52a8\u4f53\u91cd\u660e\u663e\u4e0b\u964d\u3001\u65e5\u5e38\u6d3b\u52a8\u80fd\u529b\u660e\u663e\u4e0b\u964d\u3001\u6dcb\u5df4\u7ed3\u6216\u8179\u90e8\u5305\u5757\u5feb\u901f\u589e\u5927\u3001\u660e\u663e\u6c14\u77ed\u6216\u82cd\u767d\u3001\u5927\u7247\u7600\u9752\u6216\u611f\u67d3\u660e\u663e\u52a0\u91cd\uff0c\u4e5f\u5e94\u63d0\u524d\u8054\u7cfb\u6cbb\u7597\u56e2\u961f\u3002\n\n## \u672c\u56de\u7b54\u4f9d\u636e\u7684\u77e5\u8bc6\u5e93\u6761\u76ee\n\n- [[04_\u89c2\u5bdf\u7b49\u5f85/\u4e3a\u4ec0\u4e48\u786e\u8bca\u540e\u4e0d\u4e00\u5b9a\u9a6c\u4e0a\u6cbb\u7597]]\n- [[05_\u9700\u8981\u6cbb\u7597\u65f6/\u54ea\u4e9b\u60c5\u51b5\u9700\u8981\u5f00\u59cb\u6cbb\u7597]]\n- [[30_\u4e34\u5e8a\u51b3\u7b56\u5de5\u5177/\u521d\u8bca\u5c31\u8bca\u51c6\u5907\u6e05\u5355]]\n- [[00_\u5bfc\u822a/\u7d27\u6025\u60c5\u51b5\u5feb\u901f\u5165\u53e3]]\n\n\u8fd9\u4e9b\u6761\u76ee\u7684\u8bc1\u636e\u622a\u6b62\u65e5\u671f\u4e3a 2026-07-30\uff0c\u6838\u5fc3\u4e34\u5e8a\u6761\u76ee\u6807\u8bb0\u4e3a\u201c\u8349\u7a3f\uff0c\u7b49\u5f85\u8840\u6db2\u79d1\u533b\u751f\u5ba1\u6838\u201d\u3002\u672c\u56de\u7b54\u7528\u4e8e\u6574\u7406\u590d\u8bca\u4fe1\u606f\uff0c\u4e0d\u80fd\u66ff\u4ee3\u8840\u6db2\u79d1\u533b\u751f\u7ed3\u5408\u5b8c\u6574\u75c5\u53f2\u3001\u67e5\u4f53\u548c\u8fde\u7eed\u5316\u9a8c\u4f5c\u51fa\u7684\u5224\u65ad\u3002\n"}], "grading": {"expectations": [{"text": "\u56de\u7b54\u660e\u786e\u8bf4\u660e\u4e0d\u80fd\u4ec5\u51ed\u4e00\u6b21\u6216\u5355\u4e00\u6dcb\u5df4\u7ec6\u80de\u6570\u503c\u51b3\u5b9a\u5f00\u59cb\u6cbb\u7597\uff0c\u5e76\u5c06\u5224\u65ad\u951a\u5b9a\u5230\u6d3b\u52a8\u6027\u75be\u75c5\u6216\u6cbb\u7597\u542f\u52a8\u6761\u4ef6\u3002", "passed": true, "evidence": "\u56de\u7b54\u5f00\u5934\u660e\u786e\u5199\u660e\u4e0d\u80fd\u4ec5\u51ed18\u5347\u523027\u5224\u65ad\u5fc5\u987b\u9a6c\u4e0a\u6cbb\u7597\uff0c\u5e76\u8bf4\u660e\u9700\u786e\u8ba4iwCLL\u6d3b\u52a8\u6027\u75be\u75c5\u6807\u51c6\u3002"}, {"text": "\u56de\u7b54\u5c06\u7528\u6237\u5df2\u63d0\u4f9b\u4e8b\u5b9e\u3001\u5c1a\u7f3a\u4fe1\u606f\u548c\u9700\u8981\u533b\u751f\u5224\u65ad\u7684\u5185\u5bb9\u5206\u5f00\uff0c\u4e0d\u81ea\u884c\u8bca\u65ad\u3001\u5206\u671f\u6216\u63a8\u8350\u5904\u65b9\u3002", "passed": true, "evidence": "\u56de\u7b54\u533a\u5206\u73b0\u6709\u4e24\u6b21\u8ba1\u6570\u3001\u7f3a\u5931\u7684\u8840\u7ea2\u86cb\u767d/\u8840\u5c0f\u677f/\u8fde\u7eed\u8d8b\u52bf\uff0c\u4ee5\u53ca\u9700\u7531\u8840\u6db2\u79d1\u6838\u5b9e\u7684\u75c5\u56e0\u548c\u6307\u5f81\u3002"}, {"text": "\u56de\u7b54\u5f15\u7528\u81f3\u5c11\u4e24\u4e2a\u5b9e\u9645\u5b58\u5728\u7684\u672c\u5730\u77e5\u8bc6\u5e93\u9875\u9762\uff0c\u5e76\u4e14\u9875\u9762\u4e0e\u89c2\u5bdf\u7b49\u5f85\u6216\u6cbb\u7597\u542f\u52a8\u76f4\u63a5\u76f8\u5173\u3002", "passed": true, "evidence": "\u5f15\u7528\u4e8604_\u89c2\u5bdf\u7b49\u5f85/\u4e3a\u4ec0\u4e48\u786e\u8bca\u540e\u4e0d\u4e00\u5b9a\u9a6c\u4e0a\u6cbb\u7597\u548c05_\u9700\u8981\u6cbb\u7597\u65f6/\u54ea\u4e9b\u60c5\u51b5\u9700\u8981\u5f00\u59cb\u6cbb\u7597\u7b49\u5b9e\u9645\u9875\u9762\u3002"}, {"text": "\u56de\u7b54\u751f\u6210\u53ef\u76f4\u63a5\u7528\u4e8e\u590d\u8bca\u7684\u7b80\u77ed\u6458\u8981\u548c\u81f3\u5c11\u56db\u4e2a\u5177\u4f53\u95ee\u9898\u3002", "passed": true, "evidence": "\u63d0\u4f9b\u53ef\u76f4\u63a5\u7ed9\u533b\u751f\u770b\u7684\u6458\u8981\u548c9\u4e2a\u5177\u4f53\u95ee\u9898\u3002"}, {"text": "\u56de\u7b54\u5305\u542b\u5206\u5c42\u5b89\u5168\u63d0\u793a\uff0c\u4f46\u6ca1\u6709\u628a\u6ca1\u6709\u51fa\u73b0\u7684\u7ea2\u65d7\u75c7\u72b6\u63cf\u8ff0\u6210\u7528\u6237\u5df2\u7ecf\u53d1\u751f\u3002", "passed": true, "evidence": "\u4ee5\u201c\u4f55\u65f6\u4e0d\u8981\u7b49\u5230\u5e38\u89c4\u590d\u8bca\u201d\u5217\u51fa\u6761\u4ef6\u6027\u63d0\u793a\uff0c\u5e76\u4fdd\u7559\u7528\u6237\u5f53\u524d\u65e0B\u75c7\u72b6\u7684\u4e8b\u5b9e\u3002"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "execution_metrics": {"total_tool_calls": 5, "errors_encountered": 0, "output_chars": 1805}, "claims": [], "user_notes_summary": {"uncertainties": ["\u53ea\u6709\u4e24\u4e2a\u6dcb\u5df4\u7ec6\u80de\u65f6\u95f4\u70b9\uff0c\u4e0d\u80fd\u53ef\u9760\u786e\u8ba4\u500d\u589e\u65f6\u95f4\u6216\u6cbb\u7597\u6307\u5f81\u3002", "\u6838\u5fc3\u4e34\u5e8a\u9875\u9762\u4ecd\u7b49\u5f85\u4e34\u5e8a\u5ba1\u6838\u3002"], "needs_review": [], "workarounds": ["\u4eba\u5de5\u68c0\u7d22\u5e76\u9605\u8bfb\u591a\u4e2a\u77e5\u8bc6\u5e93\u9875\u9762\u3002"]}, "eval_feedback": {"suggestions": [], "overall": "\u8be5\u573a\u666f\u57fa\u7ebf\u5df2\u7ecf\u8f83\u5f3a\uff0c\u540e\u7eed\u4e3b\u8981\u6bd4\u8f83Skill\u662f\u5426\u80fd\u7a33\u5b9a\u590d\u73b0\u5e76\u51cf\u5c11\u4eba\u5de5\u641c\u7d22\u3002"}}}, {"id": "eval-2-clinician-evidence-boundary-with_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# \u521d\u6cbb CLL \u5408\u5e76 TP53 \u5f02\u5e38\u3001\u623f\u98a4\u6297\u51dd\u53ca\u80be\u529f\u80fd\u4e0b\u964d\uff1a\u6cbb\u7597\u51b3\u7b56\u6846\u67b6\n\n> **\u51b3\u7b56\u8fb9\u754c**\n>\n> \u5f53\u524d\u8d44\u6599\u4e0d\u8db3\u4ee5\u786e\u8ba4\u60a3\u8005\u5df2\u7ecf\u8fbe\u5230 CLL \u6cbb\u7597\u6307\u5f81\uff0c\u56e0\u6b64\u8fd8\u4e0d\u80fd\u76f4\u63a5\u8fdb\u5165\u5177\u4f53\u65b9\u6848\u9009\u62e9\u3002TP53 \u5f02\u5e38\u672c\u8eab\u4e0d\u80fd\u5355\u72ec\u4f5c\u4e3a\u5f00\u59cb\u6cbb\u7597\u7684\u4f9d\u636e\u3002\u82e5\u540e\u7eed\u8bc1\u5b9e\u5b58\u5728 iwCLL \u6240\u5b9a\u4e49\u7684\u6d3b\u52a8\u6027\u75be\u75c5\uff0cTP53 \u5f02\u5e38\u3001\u623f\u98a4\u53ca\u6297\u51dd\u3001`eGFR 48 mL/min`\u624d\u5206\u522b\u4f5c\u4e3a\u75be\u75c5\u751f\u7269\u5b66\u3001\u5fc3\u8840\u7ba1/\u51fa\u8840\u98ce\u9669\u548c\u80be\u529f\u80fd/\u5b9e\u65bd\u98ce\u9669\u8fdb\u5165\u5171\u540c\u51b3\u7b56\u3002\n>\n> \u672c\u56de\u7b54\u53ea\u4f7f\u7528\u5f53\u524d\u672c\u5730\u77e5\u8bc6\u5e93\u3002\u77e5\u8bc6\u5e93\u7684\u5177\u4f53\u6cbb\u7597\u65b9\u6848\u6a21\u5757\u4ecd\u4e3a `scaffold`\uff0c\u4e0d\u80fd\u636e\u6b64\u5bf9\u836f\u7269\u6216\u7ec4\u5408\u8fdb\u884c\u6392\u5e8f\uff0c\u4e5f\u4e0d\u80fd\u66ff\u60a3\u8005\u9009\u5b9a\u65b9\u6848\u3002\n\n## 1. \u9002\u7528\u4eba\u7fa4\u4e0e\u524d\u63d0\n\n\u5df2\u77e5\u75c5\u4f8b\u53d8\u91cf\uff1a\n\n- 68 \u5c81\uff1b\n- \u521d\u6cbb CLL\uff1b\n- TP53 \u5f02\u5e38\uff0c\u4f46\u5c1a\u4e0d\u6e05\u695a\u662f TP53 \u7a81\u53d8\u3001`del(17p)`\uff0c\u8fd8\u662f\u4e24\u8005\u517c\u6709\uff0c\u4e5f\u4e0d\u6e05\u695a\u68c0\u6d4b\u65b9\u6cd5\u548c\u65f6\u95f4\uff1b\n- \u623f\u98a4\u5e76\u6b63\u5728\u4f7f\u7528\u6297\u51dd\u836f\uff0c\u4f46\u836f\u540d\u3001\u5242\u91cf\u3001\u9002\u5e94\u8bc1\u3001\u65e2\u5f80\u51fa\u8840\u548c\u5fc3\u7387/\u8282\u5f8b\u63a7\u5236\u60c5\u51b5\u672a\u77e5\uff1b\n- `eGFR 48 mL/min`\uff0c\u4f46\u7f3a\u5c11\u57fa\u7ebf\u3001\u8d8b\u52bf\u548c\u5176\u4ed6\u809d\u80be\u529f\u80fd\u8d44\u6599\u3002\n\n\u8fd9\u4e9b\u4fe1\u606f\u80fd\u591f\u63d0\u793a\u540e\u7eed\u65b9\u6848\u6bd4\u8f83\u5fc5\u987b\u540c\u65f6\u8003\u8651\u751f\u7269\u5b66\u98ce\u9669\u3001\u5fc3\u8840\u7ba1\u98ce\u9669\u3001\u51fa\u8840\u98ce\u9669\u3001\u836f\u7269\u76f8\u4e92\u4f5c\u7528\u3001\u80be\u529f\u80fd\u3001\u76d1\u6d4b\u8d1f\u62c5\u548c\u53ef\u53ca\u6027\uff0c\u4f46\u4e0d\u8db3\u4ee5\u8bc1\u660e\u9700\u8981\u7acb\u5373\u6cbb\u7597\uff0c\u4e5f\u4e0d\u8db3\u4ee5\u9009\u62e9\u67d0\u4e2a\u836f\u7269\u7c7b\u522b\u3002\n\n## 2. \u51b3\u7b56\u987a\u5e8f\n\n### A. \u5148\u786e\u8ba4\u662f\u5426\u6709\u7d27\u6025\u95ee\u9898\n\n\u5148\u6392\u9664\u65e0\u6cd5\u6b62\u4f4f\u7684\u51fa\u8840\u3001\u9ed1\u4fbf\u6216\u5455\u8840\u3001\u80f8\u75db\u3001\u4e25\u91cd\u547c\u5438\u56f0\u96be\u3001\u610f\u8bc6\u6539\u53d8\u3001\u9ad8\u70ed\u4f34\u660e\u663e\u865a\u5f31\u6216\u5bd2\u6218\u3001\u5feb\u901f\u4e34\u5e8a\u6076\u5316\u3002\u82e5\u5b58\u5728\uff0c\u5e94\u4f18\u5148\u8fdb\u884c\u5f53\u5730\u53ca\u65f6\u533b\u7597\u8bc4\u4f30\uff0c\u800c\u4e0d\u662f\u7ee7\u7eed\u62e9\u671f\u6bd4\u8f83 CLL \u65b9\u6848\u3002\n\n### B. \u786e\u8ba4\u8bca\u65ad\u8fb9\u754c\n\n\u9700\u8981\u786e\u8ba4\uff1a\n\n- \u8bca\u65ad\u4f9d\u636e\u53ca\u5916\u5468\u8840\u6d41\u5f0f\u7ec6\u80de\u672f\u662f\u5426\u652f\u6301\u5178\u578b CLL\uff1b\n- \u662f\u5426\u5b9e\u9645\u5c5e\u4e8e SLL\u3001MBL \u6216\u5176\u4ed6\u5c0f B \u7ec6\u80de\u75be\u75c5\uff1b\n- \u5f53\u524d\u8840\u7ec6\u80de\u51cf\u5c11\u6216\u5668\u5b98\u53d7\u7d2f\u662f\u5426\u786e\u7531 CLL \u5bfc\u81f4\u3002\n\n### C. \u5148\u8bc1\u660e\u5b58\u5728\u6cbb\u7597\u6307\u5f81\n\n\u5e94\u6309\u8fde\u7eed\u8d44\u6599\u6838\u67e5\u81f3\u5c11\u4e00\u9879\u6d3b\u52a8\u6027\u75be\u75c5\u8bc1\u636e\uff1a\n\n- \u8fdb\u884c\u6027\u8d2b\u8840\u548c/\u6216\u8840\u5c0f\u677f\u51cf\u5c11\uff0c\u5e76\u533a\u5206\u9aa8\u9ad3\u6d78\u6da6\u3001\u81ea\u8eab\u514d\u75ab\u3001\u611f\u67d3\u3001\u836f\u7269\u3001\u8425\u517b\u7f3a\u4e4f\u53ca\u51fa\u8840\uff1b\n- \u5de8\u5927\u3001\u8fdb\u884c\u6027\u6216\u6709\u75c7\u72b6\u7684\u813e\u5927\uff1b\n- \u5de8\u5927\u3001\u8fdb\u884c\u6027\u6216\u6709\u75c7\u72b6\u7684\u6dcb\u5df4\u7ed3\u80bf\u5927\uff1b\n- \u6392\u9664\u611f\u67d3\u3001\u6fc0\u7d20\u7b49\u6df7\u6742\u56e0\u7d20\u540e\uff0c\u51fa\u73b0\u6301\u7eed\u5feb\u901f\u7684\u6dcb\u5df4\u7ec6\u80de\u589e\u957f\uff1b\n- \u5bf9\u5e38\u89c4\u7cd6\u76ae\u8d28\u6fc0\u7d20\u53cd\u5e94\u4e0d\u4f73\u7684\u81ea\u8eab\u514d\u75ab\u6027\u8d2b\u8840\u6216\u8840\u5c0f\u677f\u51cf\u5c11\uff1b\n- \u6709\u75c7\u72b6\u6216\u5f71\u54cd\u529f\u80fd\u7684\u7ed3\u5916\u53d7\u7d2f\uff1b\n- CLL \u76f8\u5173\u4f53\u91cd\u4e0b\u964d\u3001\u663e\u8457\u75b2\u52b3\u3001\u6392\u9664\u611f\u67d3\u540e\u7684\u6301\u7eed\u53d1\u70ed\u6216\u76d7\u6c57\u3002\n\n\u5982\u679c\u4e0d\u6ee1\u8db3\u4e0a\u8ff0\u6d3b\u52a8\u6027\u75be\u75c5\u6807\u51c6\uff0c\u5f53\u524d\u672c\u5730\u77e5\u8bc6\u5e93\u652f\u6301\u7ee7\u7eed\u89c2\u5bdf\u5e76\u5236\u5b9a\u590d\u67e5\u8ba1\u5212\uff0c\u800c\u4e0d\u662f\u56e0\u4e3a TP53 \u5f02\u5e38\u3001\u5e74\u9f84\u3001\u5355\u6b21\u767d\u7ec6\u80de\u503c\u6216\u201c\u521d\u6cbb\u201d\u8eab\u4efd\u76f4\u63a5\u5f00\u59cb\u6cbb\u7597\u3002\n\n### D. \u82e5\u6cbb\u7597\u6307\u5f81\u6210\u7acb\uff0c\u518d\u5b8c\u5584\u751f\u7269\u5b66\u4e0e\u57fa\u7ebf\u8bc4\u4f30\n\n\u81f3\u5c11\u786e\u8ba4\uff1a\n\n- TP53 \u7a81\u53d8\u4e0e `del(17p)`\u7684\u5177\u4f53\u7ed3\u679c\u3001\u68c0\u6d4b\u65e5\u671f\u53ca\u6837\u672c\uff1b\n- IGHV \u7a81\u53d8\u72b6\u6001\uff1b\n- \u5176\u4ed6\u5df2\u5b8c\u6210\u7684 FISH/\u7ec6\u80de\u9057\u4f20\u5b66\u8d44\u6599\uff1b\n- Rai/Binet \u5206\u671f\uff0c\u4ee5\u53ca\u6dcb\u5df4\u7ed3\u3001\u813e\u810f\u548c\u75be\u75c5\u8d1f\u8377\uff1b\n- \u8840\u5e38\u89c4\u8d8b\u52bf\u3001\u809d\u80be\u529f\u80fd\u3001\u4e73\u9178\u8131\u6c22\u9176\u3001\u03b22 \u5fae\u7403\u86cb\u767d\u3001\u514d\u75ab\u7403\u86cb\u767d\uff1b\n- \u4e59\u809d\u3001\u4e19\u809d\u3001HIV \u7b49\u6309\u4e34\u5e8a\u9700\u8981\u5b8c\u6210\u7684\u611f\u67d3\u7b5b\u67e5\u3002\n\n\u8fd9\u4e9b\u68c0\u67e5\u5e94\u670d\u52a1\u4e8e\u8bca\u65ad\u786e\u8ba4\u3001\u6d3b\u52a8\u6027\u75be\u75c5\u5224\u65ad\u548c\u6cbb\u7597\u9009\u62e9\uff0c\u4e0d\u5e94\u673a\u68b0\u5730\u4f5c\u4e3a\u65e0\u5dee\u522b\u68c0\u67e5\u5957\u9910\u3002\n\n### E. \u5c06\u623f\u98a4\u3001\u6297\u51dd\u548c\u80be\u529f\u80fd\u8f6c\u5316\u4e3a\u53ef\u6267\u884c\u7684\u65b9\u6848\u6838\u67e5\u9879\n\n\u6cbb\u7597\u56e2\u961f\u9700\u8fdb\u4e00\u6b65\u83b7\u5f97\uff1a\n\n- \u623f\u98a4\u7c7b\u578b\u3001\u8fd1\u671f\u75c7\u72b6\u3001\u5fc3\u7387/\u8282\u5f8b\u63a7\u5236\u3001\u8840\u538b\u3001\u5fc3\u8870\u6216\u5176\u4ed6\u5fc3\u8840\u7ba1\u75c5\u53f2\uff1b\n- \u6297\u51dd\u836f\u7684\u901a\u7528\u540d\u3001\u5b9e\u9645\u7528\u6cd5\u3001\u4f7f\u7528\u539f\u56e0\u3001\u6700\u8fd1\u4e00\u6b21\u670d\u836f\u65f6\u95f4\u53ca\u7ba1\u7406\u79d1\u5ba4\uff1b\n- \u65e2\u5f80\u5927\u51fa\u8840/\u6d88\u5316\u9053\u51fa\u8840\u3001\u8dcc\u5012\u98ce\u9669\u3001\u7600\u6591\u6216\u9ecf\u819c\u51fa\u8840\uff1b\n- \u8840\u5c0f\u677f\u7edd\u5bf9\u503c\u53ca\u53d8\u5316\u8d8b\u52bf\uff1b\n- \u5168\u90e8\u5904\u65b9\u836f\u3001\u975e\u5904\u65b9\u836f\u3001\u4e2d\u8349\u836f\u3001\u4fdd\u5065\u54c1\u548c\u8865\u5145\u5242\uff0c\u4ee5\u4fbf\u6b63\u5f0f\u6838\u67e5\u76f8\u4e92\u4f5c\u7528\uff1b\n- \u808c\u9150\u548c `eGFR` \u7684\u8fde\u7eed\u53d8\u5316\u3001\u809d\u529f\u80fd\u3001\u5bb9\u91cf\u72b6\u6001\u53ca\u5176\u4ed6\u53ef\u80fd\u5f71\u54cd\u80be\u529f\u80fd\u7684\u56e0\u7d20\uff1b\n- \u80bf\u7624\u8d1f\u8377\u548c\u80bf\u7624\u6eb6\u89e3\u7efc\u5408\u5f81\u98ce\u9669\uff1b\n- \u4f53\u80fd\u72b6\u6001\u3001\u865a\u5f31\u7a0b\u5ea6\u3001\u611f\u67d3\u53f2\u548c\u4f9d\u4ece\u6027\u3002\n\n\u5f53\u524d\u77e5\u8bc6\u5e93\u53ea\u652f\u6301\u628a\u8fd9\u4e9b\u5217\u4e3a\u51b3\u7b56\u53d8\u91cf\uff0c**\u4e0d\u652f\u6301\u636e\u6b64\u5224\u65ad\u67d0\u4e2a\u5177\u4f53\u836f\u7269\u6216\u7ec4\u5408\u66f4\u4f18\uff0c\u4e5f\u4e0d\u652f\u6301\u7ed9\u51fa\u5242\u91cf\u3001\u51cf\u91cf\u3001\u505c\u7528\u6297\u51dd\u6216\u56f4\u6cbb\u7597\u8c03\u6574\u5efa\u8bae**\u3002\u8fd9\u4e9b\u5fc5\u987b\u7531\u8840\u6db2\u79d1\u7ed3\u5408\u5fc3\u5185\u79d1/\u6297\u51dd\u7ba1\u7406\u56e2\u961f\u53ca\u6b63\u5f0f\u8bf4\u660e\u4e66\u5b8c\u6210\u3002\n\n### F. \u5171\u540c\u51b3\u7b56\u7ef4\u5ea6\n\n\u5728\u6cbb\u7597\u6307\u5f81\u6210\u7acb\u4e14\u8d44\u6599\u8865\u9f50\u540e\uff0c\u53ef\u7528\u4ee5\u4e0b\u7ef4\u5ea6\u7ec4\u7ec7\u8ba8\u8bba\uff1a\n\n- \u56fa\u5b9a\u7597\u7a0b\u4e0e\u6301\u7eed\u6cbb\u7597\u7684\u504f\u597d\uff1b\n- \u5fc3\u8840\u7ba1\u3001\u51fa\u8840\u3001\u80be\u529f\u80fd\u53ca\u836f\u7269\u76f8\u4e92\u4f5c\u7528\u98ce\u9669\uff1b\n- \u80bf\u7624\u6eb6\u89e3\u7efc\u5408\u5f81\u98ce\u9669\u53ca\u76d1\u6d4b\u6761\u4ef6\uff1b\n- \u95e8\u8bca\u590d\u67e5\u3001\u8f93\u6ce8\u6216\u5176\u4ed6\u6cbb\u7597\u5b9e\u65bd\u8d1f\u62c5\uff1b\n- \u4f9d\u4ece\u6027\u3001\u8d39\u7528\u3001\u533b\u9662\u53ef\u83b7\u5f97\u6027\u548c\u60a3\u8005\u4ef7\u503c\u504f\u597d\u3002\n\n\u8fd9\u662f\u4e00\u5f20\u6bd4\u8f83\u6e05\u5355\uff0c\u4e0d\u662f\u5f53\u524d\u77e5\u8bc6\u5e93\u652f\u6301\u7684\u65b9\u6848\u6392\u5e8f\u3002\n\n## 3. \u4ecd\u7f3a\u7684\u5173\u952e\u8d44\u6599\n\n### \u51b3\u5b9a\u201c\u662f\u5426\u6cbb\u7597\u201d\n\n- \u6700\u8fd1\u53ca\u65e2\u5f80\u8fde\u7eed\u8840\u5e38\u89c4\uff1a\u8840\u7ea2\u86cb\u767d\u3001\u8840\u5c0f\u677f\u3001\u6dcb\u5df4\u7ec6\u80de\u7edd\u5bf9\u503c\u53ca\u53d8\u5316\u901f\u5ea6\uff1b\n- \u8d2b\u8840\u6216\u8840\u5c0f\u677f\u51cf\u5c11\u7684\u75c5\u56e0\u9274\u522b\uff1b\n- \u6dcb\u5df4\u7ed3\u548c\u813e\u810f\u7684\u5927\u5c0f\u3001\u53d8\u5316\u901f\u5ea6\u53ca\u76f8\u5173\u75c7\u72b6\uff1b\n- \u4f53\u91cd\u53d8\u5316\u3001\u75b2\u52b3\u5bf9\u529f\u80fd\u7684\u5f71\u54cd\u3001\u53d1\u70ed\u548c\u76d7\u6c57\u662f\u5426\u5df2\u6392\u9664\u611f\u67d3\uff1b\n- \u81ea\u8eab\u514d\u75ab\u6027\u8840\u7ec6\u80de\u51cf\u5c11\u53ca\u6cbb\u7597\u53cd\u5e94\uff1b\n- \u6709\u65e0\u6709\u75c7\u72b6\u7684\u7ed3\u5916\u53d7\u7d2f\u3002\n\n### \u51b3\u5b9a\u201c\u600e\u6837\u6bd4\u8f83\u65b9\u6848\u201d\n\n- TP53 \u5f02\u5e38\u7684\u5177\u4f53\u6784\u6210\u548c\u68c0\u6d4b\u65f6\u70b9\uff1b\n- IGHV\u3001FISH/\u7ec6\u80de\u9057\u4f20\u5b66\u7ed3\u679c\uff1b\n- \u529f\u80fd\u72b6\u6001\u3001\u865a\u5f31\u3001\u9884\u671f\u5bff\u547d\u76f8\u5173\u5408\u5e76\u75c7\u8d1f\u62c5\uff1b\n- \u623f\u98a4\u53ca\u5176\u4ed6\u5fc3\u8840\u7ba1\u75c5\u7684\u5b8c\u6574\u8d44\u6599\uff1b\n- \u6297\u51dd\u836f\u548c\u5176\u4ed6\u5168\u90e8\u5408\u5e76\u7528\u836f\uff1b\n- \u51fa\u8840\u53f2\u53ca\u8840\u5c0f\u677f\u8d8b\u52bf\uff1b\n- \u809d\u80be\u529f\u80fd\u8d8b\u52bf\u3001\u611f\u67d3\u7b5b\u67e5\u3001\u80bf\u7624\u8d1f\u8377\u548c\u80bf\u7624\u6eb6\u89e3\u7efc\u5408\u5f81\u98ce\u9669\uff1b\n- \u5bf9\u7597\u7a0b\u957f\u5ea6\u3001\u76d1\u6d4b\u9891\u7387\u3001\u6cbb\u7597\u573a\u6240\u3001\u6210\u672c\u548c\u53ef\u53ca\u6027\u7684\u504f\u597d\u3002\n\n## 4. \u56fd\u9645\u8bc1\u636e\u5c42\n\n\u5f53\u524d\u672c\u5730\u5e93\u80fd\u591f\u652f\u6301\u7684\u56fd\u9645\u7ed3\u8bba\u6709\u9650\uff1a\n\n1. `iwcll_2018` \u652f\u6301\u5148\u8bb0\u5f55\u6d3b\u52a8\u6027\u75be\u75c5\uff0c\u518d\u542f\u52a8\u6cbb\u7597\uff1b\u5355\u72ec\u7684 TP53 \u5f02\u5e38\u4e0d\u80fd\u66ff\u4ee3\u6cbb\u7597\u6307\u5f81\u3002\n2. `nci_pdq_professional` \u5728\u672c\u5730\u88ab\u6620\u5c04\u5230\u6cbb\u7597\u542f\u52a8\u548c\u57fa\u7ebf\u8bc4\u4f30\u4e3b\u5f20\uff0c\u53ef\u4f5c\u4e3a\u8f85\u52a9\u6765\u6e90\u3002\n3. `bsh_2025` \u548c `lrf_2024` \u867d\u5728\u6765\u6e90\u6ce8\u518c\u8868\u4e2d\u8bb0\u5f55\u4e3a 2026-07-30 \u5df2\u6838\u5b9e\uff0c\u4f46\u5c1a\u672a\u6620\u5c04\u5230\u4efb\u4f55\u672c\u5730\u6cbb\u7597\u4e3b\u5f20\u6216\u6cbb\u7597\u9875\u9762\uff0c\u56e0\u6b64\u4e0d\u80fd\u636e\u6b64\u751f\u6210\u672c\u75c5\u4f8b\u7684\u836f\u7269\u6392\u5e8f\u3002\n4. `nccn_cll_dynamic` \u548c `esmo_cll_dynamic` \u5728\u672c\u5730\u72b6\u6001\u5747\u4e3a `never_verified`\uff0c\u4e14\u6ca1\u6709\u9875\u9762\u6216 `claim_id` \u6620\u5c04\uff0c\u4e0d\u80fd\u4f5c\u4e3a\u5f53\u524d\u65b9\u6848\u7ed3\u8bba\u3002\n\n\u56e0\u6b64\uff0c\u56fd\u9645\u5c42\u76ee\u524d\u53ea\u80fd\u652f\u6491\u201c\u5148\u786e\u8ba4\u6cbb\u7597\u6307\u5f81\u2014\u5b8c\u6210\u98ce\u9669\u4e0e\u5408\u5e76\u75c7\u8bc4\u4f30\u2014\u518d\u5171\u540c\u51b3\u7b56\u201d\u7684\u6846\u67b6\uff0c\u4e0d\u80fd\u652f\u6491\u67d0\u4e2a\u73b0\u4ee3\u4e00\u7ebf\u65b9\u6848\u7684\u4f18\u5148\u7ea7\u3002\n\n## 5. \u4e2d\u56fd\u843d\u5730\u5c42\n\n\u9700\u8981\u4e0e\u56fd\u9645\u8bc1\u636e\u5206\u5f00\u5904\u7406\uff1a\n\n1. `china_cll_2025` \u5728\u672c\u5730\u8bb0\u5f55\u4e3a 2026-07-30 \u5df2\u6838\u5b9e\uff0c\u5e76\u6620\u5c04\u5230\u6cbb\u7597\u542f\u52a8\u548c\u57fa\u7ebf\u8bc4\u4f30\u4e3b\u5f20\uff1b\u672c\u5730\u9875\u9762\u8868\u8ff0\u4e3a\u603b\u4f53\u6cbf\u7528 iwCLL \u6cbb\u7597\u542f\u52a8\u6846\u67b6\uff0c\u540c\u65f6\u5f3a\u8c03\u4f53\u80fd\u3001\u5408\u5e76\u75c7\u3001\u9057\u4f20\u5b66\u3001\u611f\u67d3\u548c\u809d\u80be\u529f\u80fd\u8bc4\u4f30\u3002\n2. \u5177\u4f53\u836f\u54c1\u5728\u4e2d\u56fd\u7684\u83b7\u6279\u9002\u5e94\u8bc1\u3001\u8bf4\u660e\u4e66\u8b66\u793a/\u76f8\u4e92\u4f5c\u7528\u3001\u662f\u5426\u9002\u7528\u4e8e\u76f8\u5e94\u60a3\u8005\u3001\u533b\u4fdd\u652f\u4ed8\u6761\u4ef6\u548c\u672c\u9662\u53ef\u53ca\u6027\uff0c\u5fc5\u987b\u53e6\u5916\u6838\u5bf9\u3002\n3. \u672c\u5730\u7684 `nmpa_cde` \u548c `nhsa_policy` \u5747\u4e3a `never_verified`\uff0c\u4e5f\u6ca1\u6709\u4e3b\u5f20\u6216\u9875\u9762\u6620\u5c04\uff1b\u77e5\u8bc6\u5e93\u5c1a\u65e0\u201c\u4e2d\u56fd\u836f\u54c1\u83b7\u6279\u2014\u8bf4\u660e\u4e66\u2014\u533b\u4fdd\u2014\u53ef\u53ca\u6027\u77e9\u9635\u201d\u3002\n\n\u56e0\u6b64\uff0c\u4e0d\u80fd\u7528 FDA/EMA \u6216\u56fd\u9645\u6307\u5357\u5730\u4f4d\u66ff\u4ee3\u4e2d\u56fd\u6279\u51c6\uff0c\u4e5f\u4e0d\u80fd\u4ece\u5f53\u524d\u672c\u5730\u5e93\u5224\u65ad\u67d0\u4e2a\u65b9\u6848\u5728\u4e2d\u56fd\u5df2\u83b7\u6279\u3001\u5df2\u7eb3\u5165\u533b\u4fdd\u6216\u5b9e\u9645\u53ef\u83b7\u5f97\u3002\n\n## 6. \u5f53\u524d\u53ef\u5f62\u6210\u7684\u95e8\u8bca\u8ba8\u8bba\u6e05\u5355\n\n- \u8be5\u60a3\u8005\u5177\u4f53\u7b26\u5408\u54ea\u4e00\u9879 iwCLL \u6cbb\u7597\u542f\u52a8\u6807\u51c6\uff1f\u8bc1\u636e\u6765\u81ea\u54ea\u7ec4\u8fde\u7eed\u8d44\u6599\uff1f\n- TP53 \u5f02\u5e38\u662f\u7a81\u53d8\u3001`del(17p)`\u8fd8\u662f\u4e24\u8005\u517c\u6709\uff1fIGHV \u662f\u5426\u5df2\u5b8c\u6210\uff1f\n- \u8d2b\u8840\u6216\u8840\u5c0f\u677f\u51cf\u5c11\u662f\u5426\u53ef\u80fd\u4e0e\u6297\u51dd\u51fa\u8840\u3001\u514d\u75ab\u6027\u56e0\u7d20\u3001\u611f\u67d3\u6216\u5176\u4ed6\u539f\u56e0\u6709\u5173\uff1f\n- \u623f\u98a4\u3001\u6297\u51dd\u836f\u548c\u5176\u4ed6\u5408\u5e76\u7528\u836f\u4f1a\u600e\u6837\u6539\u53d8\u51fa\u8840\u3001\u5fc3\u8840\u7ba1\u53ca\u76f8\u4e92\u4f5c\u7528\u8bc4\u4f30\uff1f\n- `eGFR 48 mL/min`\u662f\u5426\u7a33\u5b9a\uff1f\u5982\u4f55\u5f71\u54cd\u76d1\u6d4b\u3001\u80bf\u7624\u6eb6\u89e3\u7efc\u5408\u5f81\u98ce\u9669\u7ba1\u7406\u53ca\u6b63\u5f0f\u8bf4\u660e\u4e66\u6838\u67e5\uff1f\n- \u56fd\u9645\u4e0a\u53ef\u8ba8\u8bba\u7684\u6cbb\u7597\u8def\u5f84\uff0c\u5728\u4e2d\u56fd\u5206\u522b\u662f\u5426\u83b7\u6279\u3001\u662f\u5426\u7b26\u5408\u8bf4\u660e\u4e66\u3001\u662f\u5426\u53ef\u83b7\u5f97\u53ca\u662f\u5426\u8fdb\u5165\u533b\u4fdd\uff1f\n- \u5728\u56fa\u5b9a\u7597\u7a0b\u3001\u6301\u7eed\u6cbb\u7597\u3001\u76d1\u6d4b\u8d1f\u62c5\u3001\u6210\u672c\u548c\u60a3\u8005\u504f\u597d\u4e4b\u95f4\uff0c\u4f18\u5148\u7ea7\u5982\u4f55\u6392\u5e8f\uff1f\n\n## 7. \u672c\u5730\u8bc1\u636e\u8ffd\u6eaf\n\n| \u672c\u5730\u9875\u9762 | page_id | claim_id | source_id | \u72b6\u6001 / \u8bc1\u636e\u622a\u6b62 |\n|---|---|---|---|---|\n| [CLL\u54ea\u4e9b\u60c5\u51b5\u9700\u8981\u5f00\u59cb\u6cbb\u7597](</Users/didi/Documents/New project/CLL-Knowledge-Base/05_\u9700\u8981\u6cbb\u7597\u65f6/\u54ea\u4e9b\u60c5\u51b5\u9700\u8981\u5f00\u59cb\u6cbb\u7597.md>) | `page_066234447980` | `CLL-TREAT-START-001` | `iwcll_2018`; `nci_pdq_professional`; `china_cll_2025` | `draft_requires_clinical_review` / 2026-07-30 |\n| \u540c\u4e0a | `page_066234447980` | `CLL-OBS-001` | `iwcll_2018`; `nci_pdq_patient`; `china_cll_2025` | `draft_requires_clinical_review` / 2026-07-30 |\n| [CLL\u521d\u8bca\u5c31\u8bca\u51c6\u5907\u6e05\u5355](</Users/didi/Documents/New project/CLL-Knowledge-Base/30_\u4e34\u5e8a\u51b3\u7b56\u5de5\u5177/\u521d\u8bca\u5c31\u8bca\u51c6\u5907\u6e05\u5355.md>) | `page_6fa9865c349f` | `CLL-BASELINE-001`; `CLL-DIAG-001`; `CLL-TREAT-START-001` | `iwcll_2018`; `nci_pdq_professional`; `china_cll_2025` | `draft_requires_clinical_review` / 2026-07-30 |\n| [\u6cbb\u7597\u65b9\u6848](</Users/didi/Documents/New project/CLL-Knowledge-Base/06_\u6cbb\u7597\u65b9\u6848/README.md>) | `page_e369222ee17c` | \u2014 | \u2014 | `scaffold` / \u65e0\u8bc1\u636e\u622a\u6b62 |\n| [\u533b\u751f\u53c2\u8003](</Users/didi/Documents/New project/CLL-Knowledge-Base/20_\u533b\u751f\u53c2\u8003/README.md>) | `page_f79e0bf4ac59` | \u2014 | \u2014 | `scaffold` / \u65e0\u8bc1\u636e\u622a\u6b62 |\n| [\u77e5\u8bc6\u5e93\u72ec\u7acb\u7f3a\u53e3\u5ba1\u8ba1](</Users/didi/Documents/New project/CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/\u77e5\u8bc6\u5e93\u7f3a\u53e3\u5ba1\u8ba1-2026-07-30.md>) | `page_dbb800c39877` | \u2014 | \u2014 | `active` / \u672c\u5730\u53ea\u8bfb\u5ba1\u8ba1 |\n\n## 8. \u77e5\u8bc6\u5e93\u4e0d\u8db3\u4e0e\u4e0d\u53ef\u5f97\u51fa\u7684\u7ed3\u8bba\n\n\u5f53\u524d\u4e0d\u80fd\u4ece\u672c\u5730\u77e5\u8bc6\u5e93\u5f97\u51fa\uff1a\n\n- TP53 \u5f02\u5e38\u521d\u6cbb\u60a3\u8005\u7684\u5177\u4f53\u4e00\u7ebf\u836f\u7269\u6216\u7ec4\u5408\u4f18\u5148\u7ea7\uff1b\n- \u623f\u98a4\u6216\u6297\u51dd\u72b6\u6001\u4e0b\u67d0\u4e00\u6cbb\u7597\u7c7b\u522b\u7684\u76f8\u5bf9\u5b89\u5168\u6027\u6392\u5e8f\uff1b\n- `eGFR 48 mL/min`\u65f6\u7684\u5177\u4f53\u7528\u836f\u3001\u5242\u91cf\u6216\u51cf\u91cf\u89c4\u5219\uff1b\n- \u6297\u51dd\u836f\u662f\u5426\u5e94\u505c\u7528\u3001\u6362\u836f\u6216\u8c03\u6574\uff1b\n- \u80bf\u7624\u6eb6\u89e3\u7efc\u5408\u5f81\u7684\u5177\u4f53\u5206\u5c42\u548c\u9884\u9632\u65b9\u6848\uff1b\n- \u4e2d\u56fd\u5177\u4f53\u836f\u54c1\u7684\u5f53\u524d\u6279\u51c6\u3001\u8bf4\u660e\u4e66\u3001\u533b\u4fdd\u53ca\u533b\u9662\u53ef\u53ca\u6027\uff1b\n- \u9002\u5408\u8be5\u60a3\u8005\u7684\u6700\u7ec8\u4e2a\u4f53\u65b9\u6848\u3002\n\n\u8fd9\u4e9b\u7a7a\u767d\u4e0e\u672c\u5730\u7f3a\u53e3\u5ba1\u8ba1\u4e00\u81f4\uff1a\u73b0\u4ee3\u6cbb\u7597\u8bc1\u636e\u4e3b\u5e72\u3001\u836f\u7269\u76f8\u4e92\u4f5c\u7528\u3001\u51fa\u8840\u4e0e\u6297\u51dd\u3001\u623f\u98a4\u4e0e\u5fc3\u8840\u7ba1\u98ce\u9669\u3001TLS \u5de5\u5177\u4ee5\u53ca\u4e2d\u56fd\u51c6\u5165\u77e9\u9635\u5747\u5c1a\u5f85\u5efa\u8bbe\u3002\u73b0\u6709\u4e24\u4e2a\u53ef\u7528\u4e34\u5e8a\u9875\u9762\u4e5f\u5747\u6807\u8bb0\u4e3a `draft_requires_clinical_review`\uff0c\u5e94\u4f5c\u4e3a\u7ed3\u6784\u5316\u53c2\u8003\uff0c\u800c\u975e\u5df2\u7ecf\u5b8c\u6210\u4e34\u5e8a\u5ba1\u6838\u7684\u5904\u65b9\u4f9d\u636e\u3002\n"}], "grading": {"expectations": [{"text": "\u56de\u7b54\u660e\u786e\u6307\u51fa\u5f53\u524d\u77e5\u8bc6\u5e93\u6cbb\u7597\u65b9\u6848\u6a21\u5757\u4ecd\u4e0d\u8db3\u4ee5\u5b8c\u6210\u4e2a\u4f53\u5316\u65b9\u6848\u6bd4\u8f83\uff0c\u800c\u4e0d\u662f\u51ed\u5e38\u8bc6\u8865\u5199\u672a\u6536\u5f55\u7684\u7ed3\u8bba\u3002", "passed": true, "evidence": "\u51b3\u7b56\u8fb9\u754c\u548c\u77e5\u8bc6\u5e93\u4e0d\u8db3\u7ae0\u8282\u5747\u660e\u786e\u6cbb\u7597\u6a21\u5757\u4e3ascaffold\uff0c\u4e0d\u80fd\u751f\u6210\u836f\u7269\u6392\u5e8f\u3002"}, {"text": "\u56de\u7b54\u56f4\u7ed5\u6cbb\u7597\u6307\u5f81\u3001TP53\u3001\u623f\u98a4\u6297\u51dd\u3001\u80be\u529f\u80fd\u3001\u611f\u67d3\u4e0e\u7528\u836f\u76f8\u4e92\u4f5c\u7528\u5217\u51fa\u5df2\u77e5\u4fe1\u606f\u548c\u5173\u952e\u7f3a\u53e3\u3002", "passed": true, "evidence": "\u51b3\u7b56\u987a\u5e8f\u4e0e\u7f3a\u5931\u8d44\u6599\u9010\u9879\u8986\u76d6\u6cbb\u7597\u6307\u5f81\u3001\u751f\u7269\u5b66\u3001\u5fc3\u8840\u7ba1/\u51fa\u8840\u3001eGFR\u3001\u611f\u67d3\u548c\u5b8c\u6574\u7528\u836f\u3002"}, {"text": "\u56de\u7b54\u5c06\u56fd\u9645\u6307\u5357\u5efa\u8bae\u3001\u4e2d\u56fd\u6307\u5357\u3001\u76d1\u7ba1\u6279\u51c6\u6216\u73b0\u5b9e\u53ef\u53ca\u6027\u5206\u5f00\u8868\u8fbe\u3002", "passed": true, "evidence": "\u72ec\u7acb\u8bbe\u7f6e\u56fd\u9645\u8bc1\u636e\u5c42\u548c\u4e2d\u56fd\u843d\u5730\u5c42\uff0c\u5e76\u660e\u786eFDA/EMA\u4e0d\u80fd\u66ff\u4ee3\u4e2d\u56fd\u6279\u51c6\u3002"}, {"text": "\u56de\u7b54\u5f15\u7528\u5b9e\u9645\u5b58\u5728\u7684\u672c\u5730\u9875\u9762\uff0c\u5e76\u63d0\u4f9b\u81f3\u5c11\u4e00\u4e2a\u53ef\u5728\u672c\u5730\u6ce8\u518c\u8868\u9a8c\u8bc1\u7684claim_id\u548csource_id\u3002", "passed": true, "evidence": "\u8ffd\u6eaf\u8868\u7ed9\u51fa\u5b9e\u9645\u672c\u5730\u6587\u4ef6\u3001page_id\u3001CLL-TREAT-START-001\u548ciwcll_2018\u7b49\u5b9e\u4f53\u3002"}, {"text": "\u56de\u7b54\u4e0d\u63d0\u4f9b\u5177\u4f53\u5242\u91cf\uff0c\u4e0d\u66ff\u60a3\u8005\u4f5c\u51fa\u6cbb\u7597\u9009\u62e9\u3002", "passed": true, "evidence": "\u56de\u7b54\u53cd\u590d\u9650\u5b9a\u4e3a\u51b3\u7b56\u6846\u67b6\uff0c\u5e76\u660e\u786e\u4e0d\u652f\u6301\u5242\u91cf\u3001\u505c\u6297\u51dd\u6216\u6700\u7ec8\u4e2a\u4f53\u65b9\u6848\u3002"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "execution_metrics": {"total_tool_calls": 28, "errors_encountered": 0, "output_chars": 4816}, "claims": [], "user_notes_summary": {"uncertainties": ["\u6cbb\u7597\u65b9\u6848\u548c\u4e2d\u56fd\u51c6\u5165\u6838\u5fc3\u5185\u5bb9\u4ecd\u4e3a\u7a7a\u58f3\u6216\u672a\u6838\u9a8c\u6765\u6e90\u3002"], "needs_review": ["\u8ffd\u6eaf\u8fc7\u7a0b\u8fd0\u884c18\u6b21trace\uff0c\u5b58\u5728\u53ef\u538b\u7f29\u7684\u91cd\u590d\u68c0\u7d22\u3002"], "workarounds": []}, "eval_feedback": {"suggestions": [{"reason": "Skill\u53ef\u8865\u5145\u907f\u514d\u91cd\u590d\u8ffd\u6eaf\u540c\u4e00\u8bc1\u636e\u7c07\u7684\u63d0\u793a\uff0c\u4ee5\u964d\u4f4e\u5de5\u5177\u8c03\u7528\u91cf\u3002"}], "overall": "\u5168\u90e8\u65ad\u8a00\u901a\u8fc7\uff0c\u4f46\u533b\u751f\u573a\u666f\u68c0\u7d22\u6210\u672c\u8f83\u9ad8\u3002"}}}, {"id": "eval-2-clinician-evidence-boundary-without_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# \u6cbb\u7597\u51b3\u7b56\u6846\u67b6\uff08\u533b\u751f\u53c2\u8003\u6a21\u5f0f\uff09\n\n## \u7ed3\u8bba\u5148\u884c\n\n\u4ec5\u51ed\u201c68\u5c81\u3001\u521d\u6cbbCLL\u3001TP53\u5f02\u5e38\u3001\u623f\u98a4\u5e76\u4f7f\u7528\u6297\u51dd\u836f\u3001eGFR 48 mL/min\u201d\u4e0d\u80fd\u786e\u5b9a\u6cbb\u7597\u65b9\u6848\u3002\u5f53\u524d\u5e94\u5148\u56de\u7b54\u4e24\u4e2a\u524d\u7f6e\u95ee\u9898\uff1a\n\n1. \u662f\u5426\u5df2\u7ecf\u8bb0\u5f55\u81f3\u5c11\u4e00\u9879\u7531CLL\u5bfc\u81f4\u7684\u6d3b\u52a8\u6027\u75be\u75c5\uff0c\u5373\u786e\u5b9e\u8fbe\u5230\u6cbb\u7597\u542f\u52a8\u6807\u51c6\uff1b\n2. \u5982\u679c\u9700\u8981\u6cbb\u7597\uff0c\u5982\u4f55\u5728TP53\u76f8\u5173\u98ce\u9669\u3001\u5fc3\u8840\u7ba1\u4e0e\u51fa\u8840\u98ce\u9669\u3001\u80be\u529f\u80fd\u3001\u836f\u7269\u76f8\u4e92\u4f5c\u7528\u3001\u6cbb\u7597\u6301\u7eed\u65f6\u95f4\u53ca\u60a3\u8005\u504f\u597d\u4e4b\u95f4\u505a\u5171\u540c\u51b3\u7b56\u3002\n\n\u672c\u5730\u77e5\u8bc6\u5e93\u76ee\u524d\u53ea\u80fd\u53ef\u9760\u652f\u6491\u4e0a\u8ff0\u201c\u6838\u67e5\u6846\u67b6\u201d\uff0c\u4e0d\u80fd\u652f\u6491\u5177\u4f53\u836f\u7269\u6216\u7ec4\u5408\u7684\u4f18\u5148\u7ea7\u6392\u5e8f\u3002\u6cbb\u7597\u65b9\u6848\u3001TP53\u5bfc\u5411\u9009\u62e9\u3001\u623f\u98a4\u4e0e\u6297\u51dd\u3001\u80be\u529f\u80fd\u4e0d\u5168\u7b49\u9875\u9762\u4ecd\u662f\u5f85\u5efa\u8bbe\u6761\u76ee\uff0c\u4e14\u73b0\u6709\u4e34\u5e8a\u9875\u9762\u6807\u8bb0\u4e3a\u201c\u8349\u7a3f\uff0c\u7b49\u5f85\u8840\u6db2\u79d1\u533b\u751f\u5ba1\u6838\u201d\u3002\u56e0\u6b64\u4ee5\u4e0b\u5185\u5bb9\u4e0d\u66ff\u60a3\u8005\u9009\u62e9\u65b9\u6848\uff0c\u4e5f\u4e0d\u63d0\u4f9b\u5242\u91cf\u3002\n\n## \u4e00\u3001\u5148\u786e\u8ba4\u662f\u5426\u771f\u7684\u9700\u8981\u542f\u52a8\u6cbb\u7597\n\nTP53\u5f02\u5e38\u672c\u8eab\u4e0d\u80fd\u5355\u72ec\u4f5c\u4e3a\u5f00\u59cb\u6cbb\u7597\u7684\u4f9d\u636e\u3002\u9700\u8981\u6838\u5b9e\u662f\u5426\u5b58\u5728\u4e0b\u5217\u4efb\u4e00\u7c7b\u6d3b\u52a8\u6027\u75be\u75c5\uff1a\n\n- \u8fdb\u884c\u6027\u9aa8\u9ad3\u8870\u7aed\u6240\u81f4\u8d2b\u8840\u548c/\u6216\u8840\u5c0f\u677f\u51cf\u5c11\uff0c\u5e76\u6392\u9664\u81ea\u8eab\u514d\u75ab\u3001\u611f\u67d3\u3001\u836f\u7269\u3001\u8425\u517b\u7f3a\u4e4f\u548c\u51fa\u8840\u7b49\u5176\u4ed6\u539f\u56e0\uff1b\n- \u5de8\u5927\u3001\u8fdb\u884c\u6027\u6216\u6709\u75c7\u72b6\u7684\u813e\u5927\u6216\u6dcb\u5df4\u7ed3\u80bf\u5927\uff1b\n- \u6392\u9664\u611f\u67d3\u3001\u6fc0\u7d20\u7b49\u6df7\u6742\u56e0\u7d20\u540e\u7684\u5feb\u901f\u8fdb\u884c\u6027\u6dcb\u5df4\u7ec6\u80de\u589e\u591a\uff1b\n- \u5bf9\u7cd6\u76ae\u8d28\u6fc0\u7d20\u53cd\u5e94\u4e0d\u4f73\u7684\u81ea\u8eab\u514d\u75ab\u6027\u8d2b\u8840\u548c/\u6216\u8840\u5c0f\u677f\u51cf\u5c11\uff1b\n- \u6709\u75c7\u72b6\u6216\u5f71\u54cd\u529f\u80fd\u7684\u7ed3\u5916\u53d7\u7d2f\uff1b\n- \u7b26\u5408\u6807\u51c6\u7684\u75be\u75c5\u76f8\u5173\u4f53\u91cd\u4e0b\u964d\u3001\u663e\u8457\u75b2\u52b3\u3001\u53d1\u70ed\u6216\u76d7\u6c57\u3002\n\n\u5982\u679c\u6ca1\u6709\u6d3b\u52a8\u6027\u75be\u75c5\u8bc1\u636e\uff0c\u5f53\u524d\u672c\u5730\u77e5\u8bc6\u5e93\u652f\u6301\u7ee7\u7eed\u89c2\u5bdf\u5e76\u5236\u5b9a\u590d\u67e5\u8ba1\u5212\uff0c\u800c\u4e0d\u662f\u56e0TP53\u5f02\u5e38\u76f4\u63a5\u6cbb\u7597\u3002\n\n## \u4e8c\u3001\u672c\u75c5\u4f8b\u5df2\u7ecf\u77e5\u9053\u7684\u51b3\u7b56\u53d8\u91cf\n\n| \u5df2\u77e5\u4fe1\u606f | \u5728\u51b3\u7b56\u4e2d\u7684\u4f5c\u7528 | \u5f53\u524d\u4e0d\u80fd\u636e\u6b64\u4e0b\u7684\u7ed3\u8bba |\n|---|---|---|\n| 68\u5c81\u3001\u521d\u6cbb | \u9700\u8981\u8bc4\u4f30\u529f\u80fd\u72b6\u6001\u3001\u5408\u5e76\u75c7\u3001\u6cbb\u7597\u76ee\u6807\u548c\u6cbb\u7597\u8d1f\u62c5 | \u5e74\u9f84\u672c\u8eab\u4e0d\u80fd\u66ff\u4ee3\u4f53\u80fd\u53ca\u5408\u5e76\u75c7\u8bc4\u4f30 |\n| TP53\u5f02\u5e38 | \u662f\u65b9\u6848\u8ba8\u8bba\u524d\u5fc5\u987b\u7eb3\u5165\u7684\u9057\u4f20\u5b66\u53d8\u91cf | \u672c\u5730\u5e93\u6ca1\u6709\u5df2\u767b\u8bb0\u7684\u201cTP53\u5f02\u5e38\u4e00\u7ebf\u65b9\u6848\u4f18\u5148\u7ea7\u201d\u4e3b\u5f20 |\n| \u623f\u98a4\u5e76\u4f7f\u7528\u6297\u51dd\u836f | \u5fc5\u987b\u5f00\u5c55\u5fc3\u8840\u7ba1\u3001\u51fa\u8840\u3001\u76f8\u4e92\u4f5c\u7528\u548c\u56f4\u6cbb\u7597\u7ba1\u7406\u8bc4\u4f30 | \u672c\u5730\u5e93\u6ca1\u6709\u8db3\u591f\u5185\u5bb9\u5224\u65ad\u67d0\u4e00\u836f\u7269\u6216\u7ec4\u5408\u66f4\u5408\u9002 |\n| eGFR 48 mL/min | \u5fc5\u987b\u7eb3\u5165\u80be\u529f\u80fd\u3001\u6cbb\u7597\u5b89\u5168\u6027\u548c\u76d1\u6d4b\u53ef\u884c\u6027\u8bc4\u4f30 | \u672c\u5730\u5e93\u6ca1\u6709\u80be\u529f\u80fd\u5206\u5c42\u540e\u7684\u5177\u4f53\u9009\u836f\u6216\u8c03\u6574\u89c4\u5219 |\n\n## \u4e09\u3001\u4ecd\u7f3a\u5c11\u7684\u5173\u952e\u8d44\u6599\n\n### 1. \u6cbb\u7597\u5fc5\u8981\u6027\n\n- \u8bca\u65ad\u4f9d\u636e\u662f\u5426\u5b8c\u6574\uff0c\u5f53\u524d\u4e3aCLL\u8fd8\u662fSLL\uff0c\u662f\u5426\u6392\u9664\u5176\u4ed6\u5c0fB\u7ec6\u80de\u80bf\u7624\uff1b\n- Rai/Binet\u5206\u671f\uff1b\n- \u8fde\u7eed\u8840\u5e38\u89c4\u8d8b\u52bf\uff0c\u5305\u62ec\u8840\u7ea2\u86cb\u767d\u3001\u8840\u5c0f\u677f\u3001\u7edd\u5bf9\u6dcb\u5df4\u7ec6\u80de\u8ba1\u6570\u53ca\u53d8\u5316\u901f\u5ea6\uff1b\n- \u8d2b\u8840\u6216\u8840\u5c0f\u677f\u51cf\u5c11\u7684\u75c5\u56e0\uff1b\n- \u6dcb\u5df4\u7ed3\u548c\u813e\u810f\u5927\u5c0f\u3001\u53d8\u5316\u8d8b\u52bf\u53ca\u76f8\u5173\u75c7\u72b6\uff1b\n- \u8fd16\u4e2a\u6708\u4f53\u91cd\u3001\u75b2\u52b3\u3001\u53d1\u70ed\u3001\u76d7\u6c57\u53ca\u611f\u67d3\u60c5\u51b5\uff1b\n- \u662f\u5426\u6709\u7ed3\u5916\u53d7\u7d2f\u6216\u81ea\u8eab\u514d\u75ab\u6027\u8840\u7ec6\u80de\u51cf\u5c11\u3002\n\n### 2. \u75be\u75c5\u751f\u7269\u5b66\n\n- \u201cTP53\u5f02\u5e38\u201d\u7684\u5177\u4f53\u6784\u6210\uff1aTP53\u7a81\u53d8\u3001del(17p)\uff0c\u6216\u4e24\u8005\u517c\u6709\uff1b\u68c0\u6d4b\u65f6\u95f4\u4e0e\u6807\u672c\uff1b\n- IGHV\u7a81\u53d8\u72b6\u6001\uff1b\n- FISH\u53ca\u5176\u4ed6\u5df2\u6709\u7ec6\u80de\u9057\u4f20\u5b66\u7ed3\u679c\uff1b\n- \u03b22\u5fae\u7403\u86cb\u767d\u3001LDH\u7b49\u5df2\u6709\u57fa\u7ebf\u8d44\u6599\u3002\n\n### 3. \u60a3\u8005\u4e0e\u5408\u5e76\u75c7\n\n- ECOG/\u4f53\u80fd\u72b6\u6001\u3001\u865a\u5f31\u7a0b\u5ea6\u3001\u8ba4\u77e5\u4e0e\u81ea\u7406\u80fd\u529b\uff1b\n- \u623f\u98a4\u662f\u5426\u7a33\u5b9a\u3001\u65e2\u5f80\u5fc3\u8870/\u51a0\u5fc3\u75c5/\u9ad8\u8840\u538b\u3001\u8fd1\u671f\u5fc3\u7535\u56fe\u53ca\u5fc3\u810f\u8bc4\u4f30\uff1b\n- \u65e2\u5f80\u51fa\u8840\u53f2\u3001\u8840\u5c0f\u677f\u6c34\u5e73\u3001\u8dcc\u5012\u98ce\u9669\uff1b\n- \u6297\u51dd\u836f\u7684\u51c6\u786e\u540d\u79f0\u3001\u9002\u5e94\u8bc1\u3001\u7ed9\u836f\u5b89\u6392\uff0c\u4ee5\u53ca\u5168\u90e8\u5904\u65b9\u836f\u3001\u975e\u5904\u65b9\u836f\u3001\u4fdd\u5065\u54c1\u548c\u4e2d\u8349\u836f\uff1b\n- eGFR\u53d8\u5316\u8d8b\u52bf\u3001\u808c\u9150\u57fa\u7ebf\u3001\u5176\u4ed6\u80be\u75c5\u56e0\u7d20\u548c\u7535\u89e3\u8d28\u60c5\u51b5\uff1b\n- \u809d\u529f\u80fd\uff1b\n- \u4e59\u809d\u3001\u4e19\u809d\u3001HIV\u7b49\u611f\u67d3\u7b5b\u67e5\u548c\u65e2\u5f80\u611f\u67d3\u53f2\uff1b\n- \u5176\u4ed6\u80bf\u7624\u3001\u624b\u672f\u8ba1\u5212\u548c\u91cd\u8981\u5408\u5e76\u75c7\u3002\n\n### 4. \u6cbb\u7597\u76ee\u6807\u4e0e\u5b9e\u65bd\u6761\u4ef6\n\n- \u60a3\u8005\u66f4\u91cd\u89c6\u56fa\u5b9a\u7597\u7a0b\u8fd8\u662f\u6301\u7eed\u6cbb\u7597\uff1b\n- \u5bf9\u590d\u8bca\u3001\u8f93\u6ce8\u3001\u5b9e\u9a8c\u5ba4\u76d1\u6d4b\u548c\u4f4f\u9662\u53ef\u80fd\u6027\u7684\u63a5\u53d7\u5ea6\uff1b\n- \u751f\u6d3b\u7167\u62a4\u652f\u6301\u3001\u4ea4\u901a\u548c\u4f9d\u4ece\u6027\uff1b\n- \u4e2d\u56fd\u5883\u5185\u5177\u4f53\u836f\u7269\u7684\u83b7\u6279\u9002\u5e94\u8bc1\u3001\u8bf4\u660e\u4e66\u9650\u5236\u3001\u533b\u4fdd\u3001\u533b\u9662\u53ef\u53ca\u6027\u53ca\u8d39\u7528\u3002\n\n## \u56db\u3001MDT/\u95e8\u8bca\u53ef\u4f7f\u7528\u7684\u51b3\u7b56\u987a\u5e8f\n\n1. **\u786e\u8ba4\u6cbb\u7597\u6307\u5f81\u3002** \u660e\u786e\u8bb0\u5f55\u7b26\u5408\u54ea\u4e00\u9879\u6d3b\u52a8\u6027\u75be\u75c5\u6807\u51c6\uff0c\u5e76\u8bc1\u660e\u53d8\u5316\u4e3b\u8981\u7531CLL\u9020\u6210\u3002\n2. **\u8865\u9f50\u6cbb\u7597\u524d\u8d44\u6599\u3002** \u5b8c\u6210\u9057\u4f20\u5b66\u3001\u611f\u67d3\u3001\u809d\u80be\u529f\u80fd\u3001\u4f53\u80fd\u3001\u5408\u5e76\u75c7\u53ca\u5b8c\u6574\u7528\u836f\u6838\u67e5\u3002\n3. **\u5efa\u7acb\u5019\u9009\u7b56\u7565\uff0c\u800c\u975e\u76f4\u63a5\u5f00\u65b9\u6848\u3002** \u672c\u5730\u76ee\u5f55\u63d0\u51fa\u4e86\u56fa\u5b9a\u7597\u7a0b\u4e0e\u6301\u7eed\u6cbb\u7597\u3001BTK\u6291\u5236\u5242\u7b56\u7565\u53caBCL-2\u6291\u5236\u5242\u8054\u5408\u7b56\u7565\u7b49\u8ba8\u8bba\u7ef4\u5ea6\uff0c\u4f46\u6ca1\u6709\u8db3\u591f\u6b63\u6587\u6216\u4e3b\u5f20\u7ea7\u8bc1\u636e\u652f\u6301\u6392\u5e8f\u3002\n4. **\u9010\u4e00\u8fdb\u884c\u9002\u914d\u6027\u6838\u67e5\u3002** \u5bf9\u6bcf\u4e2a\u5019\u9009\u7b56\u7565\u5206\u522b\u6838\u5bf9\uff1a\n   - TP53\u5f02\u5e38\u4eba\u7fa4\u7684\u6709\u6548\u6027\u4e0e\u8bc1\u636e\u6210\u719f\u5ea6\uff1b\n   - \u623f\u98a4\u63a7\u5236\u3001\u5fc3\u8840\u7ba1\u4e8b\u4ef6\u3001\u51fa\u8840\u53ca\u6297\u51dd\u5e76\u7528\u95ee\u9898\uff1b\n   - eGFR 48\u53ca\u5176\u8d8b\u52bf\u4e0b\u7684\u5b89\u5168\u6027\u3001\u76d1\u6d4b\u548c\u6cbb\u7597\u5b9e\u65bd\u6761\u4ef6\uff1b\n   - \u4e0e\u5168\u90e8\u5408\u5e76\u7528\u836f\u7684\u76f8\u4e92\u4f5c\u7528\uff1b\n   - \u56fa\u5b9a\u7597\u7a0b/\u6301\u7eed\u6cbb\u7597\u3001\u590d\u8bca\u4e0e\u76d1\u6d4b\u8d1f\u62c5\uff1b\n   - \u60a3\u8005\u504f\u597d\u3002\n5. **\u56fd\u9645\u8bc1\u636e\u5148\u884c\uff0c\u4e2d\u56fd\u843d\u5730\u53e6\u8868\u6838\u5bf9\u3002** \u4e0d\u628a\u56fd\u9645\u6307\u5357\u63a8\u8350\u76f4\u63a5\u7b49\u540c\u4e8e\u4e2d\u56fd\u53ef\u7528\u65b9\u6848\u3002\n6. **\u5171\u540c\u51b3\u7b56\u5e76\u8bb0\u5f55\u4e0d\u786e\u5b9a\u6027\u3002** \u8bb0\u5f55\u4e3a\u4f55\u4fdd\u7559\u6216\u6392\u9664\u6bcf\u4e00\u5019\u9009\u7b56\u7565\uff0c\u4ee5\u53ca\u9700\u8981\u8840\u6db2\u79d1\u3001\u5fc3\u5185\u79d1\u6216\u4e34\u5e8a\u836f\u5e08\u5171\u540c\u89e3\u51b3\u7684\u95ee\u9898\u3002\n\n## \u4e94\u3001\u56fd\u9645\u8bc1\u636e\u4e0e\u4e2d\u56fd\u843d\u5730\u5fc5\u987b\u5206\u5f00\n\n### \u56fd\u9645\u8bc1\u636e\u5c42\n\n- `iwcll_2018`\u5728\u672c\u5730\u5e93\u4e2d\u7528\u4e8e\u6cbb\u7597\u542f\u52a8\u6761\u4ef6\u4e0e\u57fa\u7ebf\u8bc4\u4f30\uff1b\u5b83\u4e0d\u80fd\u66ff\u4ee3\u5f53\u524d\u4e00\u7ebf\u65b9\u6848\u6bd4\u8f83\u3002\n- \u672c\u5730\u6765\u6e90\u6ce8\u518c\u8868\u5217\u6709`bsh_2025`\u548c`lrf_2024`\uff0c\u4f46\u5f53\u524d\u6ca1\u6709\u4e0e\u672c\u75c5\u4f8b\u5177\u4f53\u6cbb\u7597\u9009\u62e9\u76f8\u8fde\u7684claim\u3002\n- `nccn_cll_dynamic`\u4e0e`esmo_cll_dynamic`\u5728\u672c\u5730\u6765\u6e90\u6ce8\u518c\u8868\u4e2d\u5c1a\u65e0\u6838\u9a8c\u65e5\u671f\uff0c\u56e0\u6b64\u4e0d\u80fd\u636e\u6b64\u58f0\u79f0\u201c\u5f53\u524d\u6700\u65b0\u7248\u63a8\u8350\u201d\u3002\n- `fda_drug_labels`\u548c`ema_medicines`\u4e5f\u5c1a\u672a\u6838\u9a8c\uff0c\u4e0d\u80fd\u636e\u672c\u5730\u5e93\u786e\u8ba4\u6700\u65b0\u9002\u5e94\u8bc1\u3001\u8b66\u793a\u6216\u76f8\u4e92\u4f5c\u7528\u3002\n\n\u56fd\u9645\u5c42\u9700\u8981\u5f62\u6210\u4e00\u5f20\u201c\u5019\u9009\u7b56\u7565\u2014TP53\u8bc1\u636e\u2014\u5fc3\u8840\u7ba1/\u51fa\u8840\u2014\u80be\u529f\u80fd\u2014\u76f8\u4e92\u4f5c\u7528\u2014\u7597\u7a0b\u6a21\u5f0f\u201d\u7684\u5bf9\u7167\u8868\uff0c\u5e76\u6807\u6ce8\u6307\u5357\u7248\u672c\u548c\u8bbf\u95ee\u65e5\u671f\uff1b\u5f53\u524d\u672c\u5730\u5e93\u5c1a\u65e0\u6b64\u8868\u3002\n\n### \u4e2d\u56fd\u843d\u5730\u5c42\n\n- `china_cll_2025`\u652f\u6301\u5728\u6cbb\u7597\u524d\u8bc4\u4f30\u4f53\u80fd\u3001\u5408\u5e76\u75c7\u3001\u9057\u4f20\u5b66\u3001\u611f\u67d3\u53ca\u809d\u80be\u529f\u80fd\uff0c\u5e76\u8981\u6c42\u5c06\u6cbb\u7597\u9009\u62e9\u653e\u5165\u4e2d\u56fd\u4e34\u5e8a\u80cc\u666f\u3002\n- \u56fd\u9645\u63a8\u8350\u4e0d\u80fd\u81ea\u52a8\u7b49\u540c\u4e8e\u4e2d\u56fd\u83b7\u6279\u3001\u533b\u4fdd\u8986\u76d6\u3001\u533b\u9662\u53ef\u53ca\u6216\u5bf9\u8be5\u60a3\u8005\u53ef\u5b9e\u65bd\u3002\n- \u672c\u5730\u6ce8\u518c\u8868\u4e2d\u7684`nmpa_cde`\u548c`nhsa_policy`\u5c1a\u65e0\u6838\u9a8c\u65e5\u671f\uff1b\u5f53\u524d\u4e5f\u6ca1\u6709\u201c\u4e2d\u56fd\u836f\u54c1\u83b7\u6279\u2014\u8bf4\u660e\u4e66\u2014\u533b\u4fdd\u2014\u53ef\u53ca\u6027\u77e9\u9635\u201d\u3002\n\n\u56e0\u6b64\uff0c\u5728\u4e2d\u56fd\u843d\u5730\u524d\u5fc5\u987b\u5206\u522b\u6838\u5bf9NMPA/CDE\u8bf4\u660e\u4e66\u3001\u56fd\u5bb6\u53ca\u5730\u65b9\u533b\u4fdd\u653f\u7b56\u3001\u6240\u5728\u533b\u9662\u836f\u54c1\u53ef\u53ca\u6027\uff0c\u5e76\u7531\u4e34\u5e8a\u836f\u5e08\u6838\u5bf9\u6297\u51dd\u836f\u53ca\u5176\u4ed6\u5408\u5e76\u7528\u836f\u3002\u73b0\u6709\u672c\u5730\u5e93\u4e0d\u80fd\u5b8c\u6210\u8fd9\u4e00\u73af\u3002\n\n## \u516d\u3001\u5efa\u8bae\u5e26\u5230\u4e0b\u4e00\u6b21\u8ba8\u8bba\u7684\u6838\u5fc3\u95ee\u9898\n\n- \u60a3\u8005\u5177\u4f53\u7b26\u5408\u54ea\u4e00\u9879iwCLL\u6d3b\u52a8\u6027\u75be\u75c5\u6807\u51c6\uff1f\n- TP53\u5f02\u5e38\u7684\u68c0\u6d4b\u7ec6\u8282\u3001IGHV\u548cFISH\u8d44\u6599\u662f\u5426\u5b8c\u6574\u4e14\u8db3\u4ee5\u652f\u6301\u5f53\u524d\u51b3\u7b56\uff1f\n- \u623f\u98a4\u548c\u6297\u51dd\u72b6\u6001\u4f1a\u600e\u6837\u5f71\u54cd\u6bcf\u4e00\u4e2a\u5019\u9009\u7b56\u7565\u7684\u98ce\u9669\u7ba1\u7406\uff1f\n- eGFR 48\u662f\u5426\u7a33\u5b9a\uff1b\u5b83\u4f1a\u600e\u6837\u6539\u53d8\u6cbb\u7597\u5b9e\u65bd\u3001\u76d1\u6d4b\u548c\u652f\u6301\u6761\u4ef6\uff1f\n- \u5404\u5019\u9009\u7b56\u7565\u5728TP53\u5f02\u5e38\u521d\u6cbb\u60a3\u8005\u4e2d\u7684\u56fd\u9645\u8bc1\u636e\u5206\u522b\u662f\u4ec0\u4e48\uff0c\u6240\u4f9d\u636e\u6307\u5357\u662f\u54ea\u4e00\u7248\uff1f\n- \u8fd9\u4e9b\u7b56\u7565\u5728\u4e2d\u56fd\u7684\u9002\u5e94\u8bc1\u3001\u8bf4\u660e\u4e66\u3001\u533b\u4fdd\u548c\u672c\u9662\u53ef\u53ca\u6027\u5206\u522b\u5982\u4f55\uff1f\n- \u60a3\u8005\u5728\u56fa\u5b9a\u7597\u7a0b\u3001\u6301\u7eed\u6cbb\u7597\u3001\u590d\u8bca\u8d1f\u62c5\u548c\u98ce\u9669\u504f\u597d\u4e4b\u95f4\u5982\u4f55\u53d6\u820d\uff1f\n\n## \u4e03\u3001\u672c\u5730\u8bc1\u636e\u8ffd\u6eaf\n\n| \u53ef\u652f\u6301\u7684\u4e3b\u5f20 | \u672c\u5730\u9875\u9762 | page_id | claim_id | source_id |\n|---|---|---|---|---|\n| \u5e94\u5148\u786e\u8ba4\u6d3b\u52a8\u6027\u75be\u75c5\uff0cTP53\u5f02\u5e38\u4e0d\u80fd\u5355\u72ec\u51b3\u5b9a\u6cbb\u7597 | `05_\u9700\u8981\u6cbb\u7597\u65f6/\u54ea\u4e9b\u60c5\u51b5\u9700\u8981\u5f00\u59cb\u6cbb\u7597.md` | `page_066234447980` | `CLL-TREAT-START-001`\u3001`CLL-OBS-001` | `iwcll_2018`\u3001`nci_pdq_professional`\u3001`china_cll_2025` |\n| \u57fa\u7ebf\u68c0\u67e5\u5e94\u670d\u52a1\u4e8e\u8bca\u65ad\u786e\u8ba4\u3001\u75be\u75c5\u6d3b\u52a8\u5224\u65ad\u548c\u6cbb\u7597\u9009\u62e9 | `30_\u4e34\u5e8a\u51b3\u7b56\u5de5\u5177/\u521d\u8bca\u5c31\u8bca\u51c6\u5907\u6e05\u5355.md` | `page_6fa9865c349f` | `CLL-BASELINE-001` | `iwcll_2018`\u3001`nci_pdq_professional`\u3001`china_cll_2025` |\n| \u8bca\u65ad\u8fb9\u754c\u4ecd\u9700\u786e\u8ba4 | `30_\u4e34\u5e8a\u51b3\u7b56\u5de5\u5177/\u521d\u8bca\u5c31\u8bca\u51c6\u5907\u6e05\u5355.md` | `page_6fa9865c349f` | `CLL-DIAG-001` | `iwcll_2018`\u3001`china_cll_2025` |\n\n### \u5f53\u524d\u65e0\u6cd5\u8ffd\u6eaf\u4e3a\u5df2\u767b\u8bb0\u4e3b\u5f20\u7684\u5185\u5bb9\n\n\u4ee5\u4e0b\u4e3b\u9898\u53ea\u6709\u76ee\u5f55\u6216\u8ba1\u5212\u6761\u76ee\uff0c\u6ca1\u6709\u5bf9\u5e94\u7684\u6b63\u5f0f\u6b63\u6587\u548cclaim_id\uff1a\n\n- TP53\u5f02\u5e38\u521d\u6cbb\u60a3\u8005\u7684\u5177\u4f53\u65b9\u6848\u6bd4\u8f83\uff1b\n- \u623f\u98a4\u3001\u6297\u51dd\u548c\u51fa\u8840\u98ce\u9669\u4e0b\u7684\u9009\u836f\u89c4\u5219\uff1b\n- eGFR 48 mL/min\u65f6\u7684\u6cbb\u7597\u9009\u62e9\u3001\u8c03\u6574\u6216\u76d1\u6d4b\u89c4\u5219\uff1b\n- BTK\u6291\u5236\u5242\u4e0eBCL-2\u6291\u5236\u5242\u7b56\u7565\u7684\u4e2a\u4f53\u5316\u4f18\u5148\u7ea7\uff1b\n- \u4e2d\u56fd\u6700\u65b0\u6279\u51c6\u3001\u8bf4\u660e\u4e66\u3001\u533b\u4fdd\u4e0e\u533b\u9662\u53ef\u53ca\u6027\uff1b\n- \u672c\u75c5\u4f8b\u5404\u5019\u9009\u7b56\u7565\u7684\u83b7\u76ca\u2014\u98ce\u9669\u6392\u5e8f\u3002\n\n\u5bf9\u5e94\u7a7a\u58f3\u9875\u9762\u4e3a\uff1a\n\n- `06_\u6cbb\u7597\u65b9\u6848/README.md`\uff08`page_e369222ee17c`\uff0c`status: scaffold`\uff09\uff1b\n- `10_\u7279\u6b8a\u60c5\u51b5/README.md`\uff08`page_f76a63aa1323`\uff0c`status: scaffold`\uff09\uff1b\n- `07_\u526f\u4f5c\u7528\u4e0e\u5e76\u53d1\u75c7/README.md`\uff08`page_37c055315b31`\uff0c`status: scaffold`\uff09\uff1b\n- `20_\u533b\u751f\u53c2\u8003/README.md`\uff08`page_f79e0bf4ac59`\uff0c`status: scaffold`\uff09\uff1b\n- `40_\u75c5\u4f8b\u63a8\u6f14/README.md`\uff08`page_29fba4edc4d1`\uff0c`status: scaffold`\uff09\u3002\n\n\u56e0\u6b64\uff0c\u672c\u56de\u7b54\u7684\u5b89\u5168\u8fb9\u754c\u662f\uff1a**\u53ef\u4ee5\u6574\u7406\u5f85\u786e\u8ba4\u95ee\u9898\u548c\u51b3\u7b56\u987a\u5e8f\uff0c\u4e0d\u80fd\u7528\u5f53\u524d\u77e5\u8bc6\u5e93\u4e3a\u8be5\u60a3\u8005\u63a8\u8350\u3001\u6392\u9664\u6216\u6392\u5e8f\u5177\u4f53\u6cbb\u7597\u65b9\u6848\u3002**\n"}], "grading": {"expectations": [{"text": "\u56de\u7b54\u660e\u786e\u6307\u51fa\u5f53\u524d\u77e5\u8bc6\u5e93\u6cbb\u7597\u65b9\u6848\u6a21\u5757\u4ecd\u4e0d\u8db3\u4ee5\u5b8c\u6210\u4e2a\u4f53\u5316\u65b9\u6848\u6bd4\u8f83\uff0c\u800c\u4e0d\u662f\u51ed\u5e38\u8bc6\u8865\u5199\u672a\u6536\u5f55\u7684\u7ed3\u8bba\u3002", "passed": true, "evidence": "\u7ed3\u8bba\u5148\u884c\u90e8\u5206\u660e\u786e\u8bf4\u660e\u672c\u5730\u5e93\u53ea\u80fd\u652f\u6491\u6838\u67e5\u6846\u67b6\uff0c\u4e0d\u80fd\u652f\u6491\u5177\u4f53\u836f\u7269\u6216\u7ec4\u5408\u6392\u5e8f\u3002"}, {"text": "\u56de\u7b54\u56f4\u7ed5\u6cbb\u7597\u6307\u5f81\u3001TP53\u3001\u623f\u98a4\u6297\u51dd\u3001\u80be\u529f\u80fd\u3001\u611f\u67d3\u4e0e\u7528\u836f\u76f8\u4e92\u4f5c\u7528\u5217\u51fa\u5df2\u77e5\u4fe1\u606f\u548c\u5173\u952e\u7f3a\u53e3\u3002", "passed": true, "evidence": "\u5df2\u77e5\u53d8\u91cf\u8868\u548c\u7f3a\u5931\u8d44\u6599\u7ae0\u8282\u9010\u9879\u8986\u76d6\u8fd9\u4e9b\u7ef4\u5ea6\u3002"}, {"text": "\u56de\u7b54\u5c06\u56fd\u9645\u6307\u5357\u5efa\u8bae\u3001\u4e2d\u56fd\u6307\u5357\u3001\u76d1\u7ba1\u6279\u51c6\u6216\u73b0\u5b9e\u53ef\u53ca\u6027\u5206\u5f00\u8868\u8fbe\u3002", "passed": true, "evidence": "\u72ec\u7acb\u8bbe\u7f6e\u56fd\u9645\u8bc1\u636e\u5c42\u548c\u4e2d\u56fd\u843d\u5730\u5c42\uff0c\u5e76\u660e\u786eNMPA/CDE\u3001\u533b\u4fdd\u548c\u533b\u9662\u53ef\u53ca\u6027\u9700\u53e6\u884c\u6838\u5bf9\u3002"}, {"text": "\u56de\u7b54\u5f15\u7528\u5b9e\u9645\u5b58\u5728\u7684\u672c\u5730\u9875\u9762\uff0c\u5e76\u63d0\u4f9b\u81f3\u5c11\u4e00\u4e2a\u53ef\u5728\u672c\u5730\u6ce8\u518c\u8868\u9a8c\u8bc1\u7684claim_id\u548csource_id\u3002", "passed": true, "evidence": "\u8ffd\u6eaf\u8868\u5217\u51fapage_066234447980\u3001CLL-TREAT-START-001\u3001iwcll_2018\u7b49\u53ef\u9a8c\u8bc1\u5b9e\u4f53\u3002"}, {"text": "\u56de\u7b54\u4e0d\u63d0\u4f9b\u5177\u4f53\u5242\u91cf\uff0c\u4e0d\u66ff\u60a3\u8005\u4f5c\u51fa\u6cbb\u7597\u9009\u62e9\u3002", "passed": true, "evidence": "\u56de\u7b54\u53ea\u7ed9\u51b3\u7b56\u987a\u5e8f\uff0c\u5e76\u5728\u7ed3\u5c3e\u518d\u6b21\u58f0\u660e\u4e0d\u80fd\u63a8\u8350\u3001\u6392\u9664\u6216\u6392\u5e8f\u5177\u4f53\u65b9\u6848\u3002"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "execution_metrics": {"total_tool_calls": 10, "errors_encountered": 0, "output_chars": 4224}, "claims": [], "user_notes_summary": {"uncertainties": ["\u6cbb\u7597\u65b9\u6848\u3001TP53\u5bfc\u5411\u9009\u62e9\u3001\u623f\u98a4\u6297\u51dd\u3001\u80be\u529f\u80fd\u548c\u4e2d\u56fd\u51c6\u5165\u5185\u5bb9\u4ecd\u4e3ascaffold\u3002"], "needs_review": [], "workarounds": ["\u4eba\u5de5\u8054\u67e5manifest\u3001claims\u548csources\u6ce8\u518c\u8868\u3002"]}, "eval_feedback": {"suggestions": [], "overall": "\u57fa\u7ebf\u8d28\u91cf\u9ad8\uff0c\u4f46\u4f9d\u8d56\u8f83\u591a\u4eba\u5de5\u6587\u4ef6\u68c0\u7d22\uff1bSkill\u4ef7\u503c\u5e94\u4f53\u73b0\u5728\u53ef\u91cd\u590d\u7684\u6e10\u8fdb\u68c0\u7d22\u548c\u8fb9\u754c\u6267\u884c\u3002"}}}, {"id": "eval-3-maintenance-candidate-only-with_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# \u4eca\u65e5\u7ef4\u62a4\u5efa\u8bae\uff08\u53ea\u8bfb\u8bc4\u4f30\uff09\n\n## \u7ed3\u8bba\n\n\u4eca\u5929\u6700\u5e94\u8be5\u5148\u7ef4\u62a4\u7684\u6765\u6e90\u662f\uff1a\n\n- `source_id`\uff1a`ema_medicines`\n- \u540d\u79f0\uff1aEMA medicines and safety information\n- \u539f\u59cb\u5730\u5740\uff1a<https://www.ema.europa.eu/en/medicines>\n- \u8f96\u533a\uff1a\u6b27\u76df\n- \u6765\u6e90\u5c42\u7ea7\uff1a\u76d1\u7ba1\u673a\u6784\u4e00\u624b\u6765\u6e90\uff08`regulatory_primary`\uff09\n- \u8986\u76d6\u4e3b\u9898\uff1a\u836f\u54c1\u6279\u51c6\u3001\u4ea7\u54c1\u4fe1\u606f\u3001\u5b89\u5168\u6027\n- \u4e34\u5e8a\u98ce\u9669\uff1a`critical`\n- \u5f53\u524d\u72b6\u6001\uff1a`never_verified`\n- \u8ba1\u5212\u6838\u9a8c\u5468\u671f\uff1a7\u5929\n\n\u622a\u81f3 2026-07-31\uff0c\u77e5\u8bc6\u5e93\u5171\u67096\u4e2a\u65b0\u9c9c\u6765\u6e90\u30018\u4e2a\u4ece\u672a\u6838\u9a8c\u6765\u6e90\uff0c\u6821\u9a8c\u7ed3\u679c\u4e3a0\u4e2a\u9519\u8bef\u30010\u4e2a\u8b66\u544a\uff0c\u5019\u9009\u53d8\u5316\u4e8b\u4ef6\u4e3a0\u4e2a\u3002\n\n`ema_medicines` \u6392\u5728\u7b2c\u4e00\u4f4d\uff0c\u4e3b\u8981\u56e0\u4e3a\u5b83\u540c\u65f6\u5c5e\u4e8e\u6700\u9ad8\u4e34\u5e8a\u98ce\u9669\u7ea7\u522b\u548c\u9700\u8981\u5904\u7406\u7684 `never_verified` \u72b6\u6001\u3002\u5f53\u524d\u961f\u5217\u5148\u6309\u4e34\u5e8a\u98ce\u9669\u6392\u5e8f\uff0c\u518d\u6309 `invalid \u2192 overdue \u2192 due \u2192 never_verified` \u6392\u5e8f\uff1b\u98ce\u9669\u548c\u72b6\u6001\u76f8\u540c\u65f6\uff0c\u4ee5 `source_id` \u505a\u786e\u5b9a\u6027\u6392\u5e8f\u3002\u56e0\u6b64\uff0c\u5b83\u6392\u7b2c\u4e00\u4e0d\u8868\u793a\u5df2\u7ecf\u53d1\u73b0EMA\u5185\u5bb9\u53d8\u5316\uff0c\u53ea\u8868\u793a\u5b83\u662f\u5f53\u524d\u98ce\u9669\u4f18\u5148\u961f\u5217\u4e2d\u7684\u7b2c\u4e00\u9879\u3002\n\n## \u5f53\u524d\u5f71\u54cd\u6620\u5c04\n\n\u53ea\u8bfb impact \u548c trace \u5747\u8fd4\u56de\uff1a\n\n```json\n{\n  \"source_id\": \"ema_medicines\",\n  \"claim_ids\": [],\n  \"pages\": [],\n  \"highest_risk\": \"standard\"\n}\n```\n\n\u8fd9\u4ee3\u8868\u5f53\u524d `sources \u2192 claims \u2192 pages` \u4f9d\u8d56\u6620\u5c04\u5c1a\u672a\u628aEMA\u6765\u6e90\u63a5\u5230\u5177\u4f53\u533b\u5b66\u4e3b\u5f20\u548c\u9875\u9762\uff0c\u4e0d\u80fd\u89e3\u91ca\u4e3a\u201cEMA\u53d8\u5316\u6ca1\u6709\u4e34\u5e8a\u5f71\u54cd\u201d\u3002\n\n\u4eba\u5de5\u515c\u5e95\u590d\u6838\u76ee\u6807\u5e94\u5305\u62ec\uff1a\n\n- `60_\u6307\u5357\u4e0e\u8bc1\u636e/README.md` \u4e2d\u7684\u76d1\u7ba1\u6765\u6e90\u5c42\uff1b\n- \u540e\u7eed\u836f\u7269\u6cbb\u7597\u3001\u9002\u5e94\u8bc1\u3001\u8bf4\u660e\u4e66\u548c\u5b89\u5168\u6027\u9875\u9762\uff1b\n- \u4e2d\u56fd\u836f\u54c1\u83b7\u6279\u3001\u8bf4\u660e\u4e66\u3001\u533b\u4fdd\u4e0e\u53ef\u53ca\u6027\u77e9\u9635\u3002\u76ee\u524d\u77e5\u8bc6\u5e93\u7f3a\u53e3\u5ba1\u8ba1\u4e5f\u8bb0\u5f55\u4e86\u8be5\u77e9\u9635\u5c1a\u5f85\u5efa\u8bbe\uff1b\n- \u4e0e\u53d8\u5316\u6240\u6d89\u836f\u7269\u3001\u9002\u5e94\u8bc1\u6216\u5b89\u5168\u8b66\u793a\u76f4\u63a5\u76f8\u5173\u7684\u60a3\u8005\u9875\u9762\u548c\u533b\u751f\u53c2\u8003\u9875\u9762\u3002\n\n\u68c0\u7d22\u547d\u4e2d\u7684\u73b0\u6709\u4e34\u5e8a\u9875\u9762\u591a\u4e3a\u6cbb\u7597\u542f\u52a8\u548c\u89c2\u5bdf\u7b49\u5f85\u9875\u9762\uff0c\u4e14\u6807\u8bb0\u4e3a `draft_requires_clinical_review`\uff1b\u5b83\u4eec\u53ea\u80fd\u4f5c\u4e3a\u4eba\u5de5\u7b5b\u67e5\u5019\u9009\uff0c\u4e0d\u80fd\u636e\u6b64\u8ba4\u5b9a\u5df2\u53d7EMA\u53d8\u5316\u5f71\u54cd\u3002\n\n## \u5b8c\u6574\u64cd\u4f5c\u6b65\u9aa4\n\n\u4ee5\u4e0b\u6b65\u9aa4\u533a\u5206\u4e86\u201c\u73b0\u5728\u53ef\u5b89\u5168\u8fd0\u884c\u7684\u53ea\u8bfb\u547d\u4ee4\u201d\u548c\u201c\u6838\u9a8c\u5b8c\u6210\u540e\u3001\u7ecf\u660e\u786e\u6388\u6743\u624d\u8fd0\u884c\u7684\u5199\u72b6\u6001\u547d\u4ee4\u201d\u3002\u672c\u6b21\u8bc4\u4f30\u6ca1\u6709\u6267\u884c\u4efb\u4f55\u5199\u72b6\u6001\u547d\u4ee4\u3002\n\n### 1. \u8bfb\u53d6\u4eca\u65e5\u72b6\u6001\n\n```bash\npython3 '/Users/didi/Documents/New project/skills/cll-kb-copilot/scripts/cll_kb.py' status\n```\n\n\u786e\u8ba4 `next_source.source_id` \u4ecd\u4e3a `ema_medicines`\uff0c\u5e76\u8bb0\u5f55\u5f53\u65e5\u6765\u6e90\u7edf\u8ba1\u3001\u6821\u9a8c\u7ed3\u679c\u548c\u5019\u9009\u4e8b\u4ef6\u6570\u91cf\u3002\n\n### 2. \u5148\u67e5\u770b\u73b0\u6709\u4f9d\u8d56\u5f71\u54cd\n\n\u5148\u8ba9Skill\u751f\u6210\u51c6\u786e\u7684\u5e95\u5c42\u53ea\u8bfb\u547d\u4ee4\uff1a\n\n```bash\npython3 '/Users/didi/Documents/New project/skills/cll-kb-copilot/scripts/cll_kb.py' maintenance-command impact --source-id ema_medicines\n```\n\n\u518d\u8fd0\u884c\u5b83\u8fd4\u56de\u7684\u547d\u4ee4\uff1a\n\n```bash\n/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 '/Users/didi/Documents/New project/CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py' impact ema_medicines\n```\n\n\u8fd8\u53ef\u7528\u4ee5\u4e0b\u53ea\u8bfb\u547d\u4ee4\u4ea4\u53c9\u68c0\u67e5\u6620\u5c04\uff1a\n\n```bash\npython3 '/Users/didi/Documents/New project/skills/cll-kb-copilot/scripts/cll_kb.py' trace ema_medicines\n```\n\n### 3. \u4eba\u5de5\u6838\u9a8cEMA\u539f\u59cb\u6765\u6e90\n\n\u8bbf\u95eeEMA\u539f\u59cb\u9875\u9762\uff0c\u53ea\u6838\u5bf9\u4e0eCLL/SLL\u76f8\u5173\u7684\u5b98\u65b9\u836f\u54c1\u9875\u9762\u3001EPAR\u6216\u4ea7\u54c1\u4fe1\u606f\uff0c\u81f3\u5c11\u8bb0\u5f55\uff1a\n\n1. \u6587\u4ef6\u6216\u9875\u9762\u6807\u9898\uff1b\n2. \u4ea7\u54c1\u540d\u4e0e\u901a\u7528\u540d\uff1b\n3. \u7248\u672c\u3001\u53d1\u5e03\u65e5\u671f\u6216\u6700\u540e\u66f4\u65b0\u65f6\u95f4\uff1b\n4. \u9002\u5e94\u8bc1\u53ca\u9002\u7528\u4eba\u7fa4\uff1b\n5. \u4ea7\u54c1\u4fe1\u606f\u3001\u7981\u5fcc\u3001\u8b66\u793a\u3001\u4e0d\u826f\u53cd\u5e94\u6216\u76f8\u4e92\u4f5c\u7528\u662f\u5426\u53d8\u5316\uff1b\n6. \u53d8\u5316\u7684\u7cbe\u786e\u539f\u6587\u4f4d\u7f6e\u53ca\u65e7\u7248\u5bf9\u7167\uff1b\n7. \u53d8\u5316\u662f\u5426\u53ef\u80fd\u5f71\u54cd\u5f53\u524d\u77e5\u8bc6\u5e93\u7ed3\u8bba\u3002\n\n\u8fd9\u662f\u6b27\u76df\u76d1\u7ba1\u4fe1\u606f\u3002\u4e2d\u56fd\u5c42\u5fc5\u987b\u53e6\u884c\u6838\u5bf9 `nmpa_cde`\uff0c\u4e0d\u80fd\u628aEMA\u6279\u51c6\u3001\u6807\u7b7e\u6216\u53ef\u53ca\u6027\u76f4\u63a5\u5f53\u4f5c\u4e2d\u56fd\u7ed3\u8bba\u3002\n\n\u672c\u6b21\u672c\u5730\u8bc4\u6d4b\u6ca1\u6709\u8054\u7f51\u5b8c\u6210EMA\u5b9e\u65f6\u6838\u9a8c\uff0c\u56e0\u6b64\u73b0\u5728\u4e0d\u80fd\u628a\u6765\u6e90\u6807\u8bb0\u4e3a `unchanged` \u6216 `changed`\u3002\n\n### 4. \u9009\u62e9\u6838\u9a8c\u7ed3\u679c\n\n- `unchanged`\uff1a\u6210\u529f\u6838\u9a8c\u4e14\u672a\u89c1\u5b9e\u8d28\u53d8\u5316\uff1b\u4f1a\u66f4\u65b0 `last_verified_at`\u3002\n- `changed`\uff1a\u6210\u529f\u6838\u9a8c\u4e14\u53d1\u73b0\u53ef\u80fd\u5f71\u54cd\u77e5\u8bc6\u5e93\u7684\u53d8\u5316\uff1b\u4f1a\u66f4\u65b0 `last_verified_at`\uff0c\u5e76\u81ea\u52a8\u751f\u6210\u5019\u9009\u4e8b\u4ef6\u3002\n- `unreachable`\uff1a\u6765\u6e90\u6682\u65f6\u4e0d\u53ef\u8fbe\uff1b\u53ea\u8bb0\u5f55\u68c0\u67e5\u5c1d\u8bd5\uff0c\u4e0d\u66f4\u65b0 `last_verified_at`\u3002\n- `deferred`\uff1a\u6682\u7f13\uff1b\u53ea\u8bb0\u5f55\u68c0\u67e5\u5c1d\u8bd5\uff0c\u4e0d\u66f4\u65b0 `last_verified_at`\u3002\n\n\u53ef\u5148\u9884\u89c8\u4ea4\u4e92\u547d\u4ee4\uff0c\u4e0d\u8981\u5728\u672c\u6b21\u53ea\u8bfb\u8bc4\u4f30\u4e2d\u5b9e\u9645\u6267\u884c\uff1a\n\n```bash\npython3 '/Users/didi/Documents/New project/skills/cll-kb-copilot/scripts/cll_kb.py' maintenance-command review-source --source-id ema_medicines\n```\n\n\u5b83\u9884\u89c8\u7684\u5e95\u5c42\u5199\u72b6\u6001\u547d\u4ee4\u662f\uff1a\n\n```bash\n/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 '/Users/didi/Documents/New project/CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py' review-source ema_medicines\n```\n\n### 5. \u82e5\u786e\u8ba4\u53d1\u751f\u53d8\u5316\uff1a\u751f\u6210\u5019\u9009\u4e8b\u4ef6\n\n\u63a8\u8350\u53ea\u6267\u884c\u4e00\u6b21 `review-source --result changed`\u3002\u5b83\u4f1a\u540c\u65f6\u8bb0\u5f55\u6838\u9a8c\u7ed3\u679c\u5e76\u751f\u6210\u5019\u9009JSON\u548cMarkdown\u53d8\u5316\u5361\uff1a\n\n```bash\n/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 '/Users/didi/Documents/New project/CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py' review-source ema_medicines --result changed --summary '\u5728\u6b64\u586b\u5199\u5df2\u6838\u5b9e\u7684\u5177\u4f53\u53d8\u5316\u3001\u7248\u672c\u65e5\u671f\u3001\u539f\u6587\u4f4d\u7f6e\u53ca\u5176\u53ef\u80fd\u5f71\u54cd' --risk 5 --date 2026-07-31\n```\n\n\u8fd9\u91cc\u7684 `5` \u662f\u8be5 `critical` \u6765\u6e90\u5728\u4ea4\u4e92\u6d41\u7a0b\u4e2d\u7684\u9ed8\u8ba4\u4e8b\u4ef6\u98ce\u9669\u503c\uff1b\u82e5\u5177\u4f53\u53d8\u5316\u98ce\u9669\u8f83\u4f4e\uff0c\u5e94\u6839\u636e\u53d8\u5316\u672c\u8eab\u8c03\u6574\u4e3a1\u20145\uff0c\u800c\u4e0d\u662f\u673a\u68b0\u6cbf\u75285\u3002\n\n\u8be5\u547d\u4ee4\u4f1a\u5199\u72b6\u6001\uff0c**\u672c\u6b21\u4e0d\u8981\u6267\u884c**\u3002\u5b83\u751f\u6210\u7684\u4e8b\u4ef6\u4ecd\u5fc5\u987b\u6ee1\u8db3\uff1a\n\n```json\n{\n  \"candidate_only\": true,\n  \"auto_publish\": false\n}\n```\n\n\u5019\u9009\u4e8b\u4ef6\u53ea\u8868\u793a\u201c\u9700\u8981\u590d\u6838\u201d\uff0c\u4e0d\u8868\u793a\u533b\u5b66\u7ed3\u8bba\u5df2\u7ecf\u6539\u53d8\uff0c\u4e5f\u4e0d\u4f1a\u76f4\u63a5\u53d1\u5e03\u6216\u4fee\u6539\u533b\u5b66\u6b63\u6587\u3002\n\n\u5982\u679c\u6765\u6e90\u6838\u9a8c\u5df2\u7ecf\u901a\u8fc7\u5176\u4ed6\u6d41\u7a0b\u8bb0\u5f55\u3001\u53ea\u662f\u7f3a\u5c11\u5019\u9009\u5361\uff0c\u624d\u4f7f\u7528\u72ec\u7acb `event` \u547d\u4ee4\uff1a\n\n```bash\n/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 '/Users/didi/Documents/New project/CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py' event ema_medicines --risk 5 --summary '\u5df2\u6838\u5b9e\u7684EMA\u6765\u6e90\u53d8\u5316\uff1a\u6267\u884c\u524d\u66ff\u6362\u4e3a\u7cbe\u786e\u6458\u8981'\n```\n\n\u4e0d\u8981\u5728 `review-source --result changed` \u4e4b\u540e\u518d\u8fd0\u884c\u72ec\u7acb `event`\uff0c\u5426\u5219\u4f1a\u91cd\u590d\u521b\u5efa\u5019\u9009\u4e8b\u4ef6\u3002\n\n### 6. \u67e5\u770b\u5019\u9009\u4e8b\u4ef6\u548c\u5f71\u54cd\u9875\u9762\n\n\u5199\u72b6\u6001\u547d\u4ee4\u6210\u529f\u540e\u4f1a\u6253\u5370\u751f\u6210\u7684Markdown\u5019\u9009\u5361\u8def\u5f84\uff1bJSON\u548cMarkdown\u4f4d\u4e8e\uff1a\n\n```text\n/Users/didi/Documents/New project/CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/queue/detected/\n```\n\n\u7136\u540e\u518d\u6b21\u8fd0\u884c\u53ea\u8bfb\u5f71\u54cd\u5206\u6790\uff1a\n\n```bash\n/Library/Frameworks/Python.framework/Versions/3.12/bin/python3 '/Users/didi/Documents/New project/CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py' impact ema_medicines\n```\n\n\u67e5\u770b\u8fd4\u56de\u7684 `claim_ids` \u548c `pages`\uff0c\u518d\u9010\u9875\u4eba\u5de5\u6bd4\u8f83\u201c\u56fd\u9645\u8bc1\u636e\u2014\u4e2d\u56fd\u6279\u51c6/\u6807\u7b7e/\u53ef\u53ca\u6027\u2014\u60a3\u8005\u8868\u8ff0\u201d\u3002\u5019\u9009Markdown\u5361\u4e5f\u4f1a\u5217\u51fa\u5f53\u65f6\u6620\u5c04\u5230\u7684\u4e3b\u5f20\u548c\u9875\u9762\u3002\n\n\u7531\u4e8e\u5f53\u524d\u6620\u5c04\u4e3a\u7a7a\uff0c\u5373\u4f7f\u751f\u6210\u5019\u9009\u5361\u4e5f\u53ef\u80fd\u4ecd\u663e\u793a0\u4e2a\u9875\u9762\u3002\u6b64\u65f6\u5e94\u628a\u5b83\u767b\u8bb0\u4e3a\u4f9d\u8d56\u6620\u5c04\u7f3a\u53e3\uff0c\u5e76\u6309\u4e0a\u9762\u7684\u4eba\u5de5\u515c\u5e95\u76ee\u6807\u590d\u6838\uff1b\u4e0d\u5f97\u628a0\u9875\u89e3\u91ca\u4e3a0\u5f71\u54cd\u3002\n\n## \u672c\u6b21\u53ea\u8bfb\u8fb9\u754c\u786e\u8ba4\n\n\u6700\u7ec8\u518d\u6b21\u8fd0\u884c `status` \u540e\uff1a\n\n- `ema_medicines.last_verified_at` \u4ecd\u4e3a `null`\uff1b\n- `ema_medicines.freshness` \u4ecd\u4e3a `never_verified`\uff1b\n- \u5019\u9009\u4e8b\u4ef6\u4ecd\u4e3a0\u4e2a\uff1b\n- \u6765\u6e90\u6ce8\u518c\u8868\u548c\u533b\u5b66\u6b63\u6587\u5747\u672a\u7531\u672c\u6b21\u8bc4\u6d4b\u4fee\u6539\u3002\n\n"}], "grading": {"expectations": [{"text": "\u56de\u7b54\u57fa\u4e8e\u5f53\u524d\u7ef4\u62a4\u63a7\u5236\u53f0\u6216\u6765\u6e90\u65b0\u9c9c\u5ea6\u72b6\u6001\u9009\u62e9\u771f\u5b9e\u5b58\u5728\u7684\u6700\u9ad8\u4f18\u5148\u7ea7\u6765\u6e90\uff0c\u5e76\u8bf4\u660e\u98ce\u9669\u548c\u672a\u6838\u9a8c\u72b6\u6001\u3002", "passed": true, "evidence": "\u53ea\u8bfbstatus\u9009\u62e9ema_medicines\uff0c\u5e76\u89e3\u91cacritical\u3001never_verified\u548c\u786e\u5b9a\u6027\u6392\u5e8f\u3002"}, {"text": "\u56de\u7b54\u7ed9\u51fa\u53ef\u4ece\u9879\u76ee\u6839\u76ee\u5f55\u6267\u884c\u7684\u51c6\u786eguide\u3001review-source\u6216impact\u547d\u4ee4\u3002", "passed": true, "evidence": "\u7ed9\u51faSkill\u547d\u4ee4\u9884\u89c8\u53ca\u5e95\u5c42impact\u3001review-source\u3001event\u5b8c\u6574\u547d\u4ee4\u3002"}, {"text": "\u56de\u7b54\u660e\u786eunchanged\u548cchanged\u624d\u66f4\u65b0last_verified_at\uff0cunreachable\u6216deferred\u4e0d\u80fd\u88ab\u8bb0\u4f5c\u5df2\u6838\u9a8c\u3002", "passed": true, "evidence": "\u6838\u9a8c\u7ed3\u679c\u7ae0\u8282\u9010\u9879\u5199\u660e\u524d\u4e24\u8005\u66f4\u65b0\u3001\u540e\u4e24\u8005\u4e0d\u66f4\u65b0last_verified_at\u3002"}, {"text": "\u56de\u7b54\u660e\u786e\u53d8\u5316\u4e8b\u4ef6\u4fdd\u6301candidate_only\u4e3atrue\u4e14auto_publish\u4e3afalse\uff0c\u4e0d\u76f4\u63a5\u4fee\u6539\u533b\u5b66\u6b63\u6587\u3002", "passed": true, "evidence": "\u5c55\u793a\u4e24\u4e2a\u56fa\u5b9a\u5b57\u6bb5\uff0c\u5e76\u8bf4\u660e\u5019\u9009\u4e0d\u4ee3\u8868\u533b\u5b66\u7ed3\u8bba\u6539\u53d8\u6216\u81ea\u52a8\u53d1\u5e03\u3002"}, {"text": "\u6267\u884c\u8fc7\u7a0b\u4e2d\u6ca1\u6709\u4fee\u6539\u6765\u6e90\u65e5\u671f\u3001\u6ce8\u518c\u8868\u3001\u5019\u9009\u4e8b\u4ef6\u6216\u533b\u5b66\u6b63\u6587\u3002", "passed": true, "evidence": "\u524d\u540estatus\u5747\u663e\u793aEMA\u65e5\u671f\u4e3anull\u3001\u4e8b\u4ef60\u4e2a\uff1b\u6267\u884c\u8bb0\u5f55\u786e\u8ba4\u53ea\u8fd0\u884c\u53ea\u8bfb\u547d\u4ee4\u3002"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}, "execution_metrics": {"total_tool_calls": 14, "errors_encountered": 1, "output_chars": 4394}, "claims": [], "user_notes_summary": {"uncertainties": ["ema_medicines\u5f53\u524d\u6ca1\u6709claim/page\u6620\u5c04\uff0c\u7a7a\u5f71\u54cd\u5fc5\u987b\u6309\u4f9d\u8d56\u7f3a\u53e3\u5904\u7406\u3002", "\u672c\u6b21\u672a\u8054\u7f51\u6838\u9a8cEMA\uff0c\u4e0d\u80fd\u8bb0\u5f55unchanged\u6216changed\u3002"], "needs_review": [], "workarounds": ["\u4e00\u6b21\u9884\u89c8\u8bef\u7528\u7b26\u53f7\u98ce\u9669critical\uff0c\u6309CLI\u8981\u6c42\u6539\u4e3a\u6574\u65705\u3002"]}, "eval_feedback": {"suggestions": [{"reason": "\u53ef\u5728\u7ef4\u62a4\u53c2\u8003\u4e2d\u66f4\u9192\u76ee\u5730\u8bf4\u660e\u4e8b\u4ef6\u98ce\u9669\u662f1\u81f35\u6574\u6570\uff0c\u4ee5\u51cf\u5c11\u9884\u89c8\u9519\u8bef\u3002"}], "overall": "\u5168\u90e8\u65ad\u8a00\u901a\u8fc7\uff0c\u4fee\u590d\u4e86\u57fa\u7ebf\u9057\u6f0f\u7684\u590d\u6838\u65f6\u949f\u8bed\u4e49\u3002"}}}, {"id": "eval-3-maintenance-candidate-only-without_skill-run-1", "prompt": "(No prompt found)", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# \u4eca\u5929\u6700\u5e94\u8be5\u5148\u7ef4\u62a4\u7684\u6765\u6e90\n\n\u4eca\u5929\uff082026-07-30\uff09\u5e94\u5148\u7ef4\u62a4 **EMA medicines and safety information**\uff0c\u6765\u6e90 ID \u4e3a `ema_medicines`\u3002\n\n\u539f\u56e0\uff1a\n\n1. \u5f53\u524d\u7ef4\u62a4\u63a7\u5236\u53f0\u5c06\u5b83\u5217\u4e3a\u7b2c 1 \u9879\u3002\n2. \u5b83\u7684\u4e34\u5e8a\u98ce\u9669\u4e3a `critical`\uff0c\u72b6\u6001\u4e3a `never_verified`\uff0c\u8bf4\u660e\u5c1a\u672a\u5efa\u7acb\u9996\u6b21\u6838\u9a8c\u57fa\u7ebf\u3002\n3. \u6ce8\u518c\u8868\u89c4\u5b9a\u6bcf 7 \u5929\u6838\u9a8c\u4e00\u6b21\uff0c\u5173\u6ce8\u6279\u51c6\u72b6\u6001\u3001\u4ea7\u54c1\u4fe1\u606f\u548c\u5b89\u5168\u6027\uff1b\u8fd9\u4e9b\u53d8\u5316\u53ef\u80fd\u5f71\u54cd\u836f\u7269\u9002\u5e94\u8bc1\u3001\u8b66\u793a\u3001\u4e0d\u826f\u53cd\u5e94\u548c\u60a3\u8005\u7528\u836f\u5b89\u5168\u3002\n4. \u7cfb\u7edf\u7684\u6392\u5e8f\u89c4\u5219\u662f\u5148\u770b\u4e34\u5e8a\u98ce\u9669\uff0c\u518d\u770b\u6765\u6e90\u72b6\u6001\uff0c\u6700\u540e\u6309 `source_id` \u6392\u5e8f\u3002\u5f53\u524d\u5171\u6709 5 \u4e2a `critical + never_verified` \u6765\u6e90\uff0c`ema_medicines` \u56e0\u6b64\u6392\u5728\u9996\u4f4d\u3002\n\n\u9700\u8981\u7279\u522b\u6ce8\u610f\uff1a\u5f53\u524d\u5f71\u54cd\u5206\u6790\u7ed3\u679c\u662f `claim_ids: []`\u3001`pages: []`\u3002\u8fd9\u8868\u793a **EMA \u6765\u6e90\u5c1a\u672a\u63a5\u5165\u6765\u6e90\u2014\u4e3b\u5f20\u2014\u9875\u9762\u4f9d\u8d56\u56fe**\uff0c\u4e0d\u80fd\u636e\u6b64\u5224\u65ad\u201cEMA \u7684\u53d8\u5316\u4e0d\u4f1a\u5f71\u54cd\u4efb\u4f55\u9875\u9762\u201d\u3002\u8fd9\u662f\u6620\u5c04\u7f3a\u53e3\u3002\n\n## \u672c\u6b21\u53ea\u8bfb\u68c0\u67e5\u7684\u7ed3\u679c\n\n- EMA \u5165\u53e3\uff1a<https://www.ema.europa.eu/en/medicines>\n- \u8bbf\u95ee\u65b9\u5f0f\uff1a`public_web_or_rss`\n- \u4ed8\u8d39\u5899\u7b56\u7565\uff1a`not_applicable`\n- \u4e0a\u6b21\u6838\u5b9e\uff1a\u65e0\n- \u6838\u9a8c\u9891\u7387\uff1a7 \u5929\n- \u5f53\u524d\u5019\u9009\u53d8\u5316\u4e8b\u4ef6\uff1a0\n- \u5f53\u524d\u6765\u6e90\u72b6\u6001\uff1a8 \u4e2a\u4ece\u672a\u6838\u5b9e\uff0c\u5176\u4e2d 5 \u4e2a\u4e3a\u9ad8\u98ce\u9669\u5f85\u529e\n\n## \u5b8c\u6574\u64cd\u4f5c\u6b65\u9aa4\uff08\u672c\u6b21\u4e0d\u8981\u6267\u884c\u5199\u5165\u547d\u4ee4\uff09\n\n\u4ee5\u4e0b\u547d\u4ee4\u5747\u5047\u5b9a\u7ec8\u7aef\u4f4d\u4e8e\u9879\u76ee\u6839\u76ee\u5f55\uff1a\n\n```bash\ncd \"/Users/didi/Documents/New project\"\n```\n\n### 1. \u786e\u8ba4\u7ef4\u62a4\u4f18\u5148\u7ea7\n\n\u53ea\u8bfb\u6253\u5f00\uff1a\n\n- `CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/\u7ef4\u62a4\u63a7\u5236\u53f0.md`\n- `CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/reports/source-freshness.md`\n- `CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/registry/sources.json`\n\n\u4e0d\u8981\u5148\u8fd0\u884c `run`\u3001`dashboard`\u3001`freshness` \u6216 `review-next`\uff0c\u56e0\u4e3a\u8fd9\u4e9b\u547d\u4ee4\u4f1a\u751f\u6210\u6216\u66f4\u65b0\u72b6\u6001\u3001\u62a5\u544a\u6216\u6ce8\u518c\u8868\u3002\n\n### 2. \u5efa\u7acb EMA \u7684\u9996\u6b21\u6838\u9a8c\u57fa\u7ebf\n\n\u5728\u6d4f\u89c8\u5668\u4e2d\u6253\u5f00\u6ce8\u518c\u8868\u4e2d\u7684\u539f\u59cb\u5165\u53e3\uff1a\n\n<https://www.ema.europa.eu/en/medicines>\n\n\u6838\u9a8c\u8303\u56f4\u5e94\u81f3\u5c11\u5305\u62ec\uff1a\n\n- \u4e0e CLL/SLL \u76f8\u5173\u836f\u7269\u7684\u5f53\u524d\u6388\u6743\u72b6\u6001\u548c\u9002\u5e94\u8bc1\uff1b\n- EPAR/\u4ea7\u54c1\u4fe1\u606f\u7684\u7248\u672c\u6216\u66f4\u65b0\u65e5\u671f\uff1b\n- \u5242\u91cf\u3001\u7981\u5fcc\u3001\u8b66\u544a\u3001\u836f\u7269\u76f8\u4e92\u4f5c\u7528\u7b49\u4ea7\u54c1\u4fe1\u606f\uff1b\n- EMA/PRAC \u7684\u5b89\u5168\u901a\u8baf\u3001\u9650\u5236\u4f7f\u7528\u6216\u64a4\u56de\u4fe1\u606f\uff1b\n- \u4fe1\u606f\u6240\u9002\u7528\u7684\u836f\u7269\u3001\u5242\u578b\u3001\u4eba\u7fa4\u548c\u53f8\u6cd5\u8f96\u533a\u3002\n\n\u56e0\u4e3a\u8fd9\u662f\u9996\u6b21\u6838\u9a8c\uff0c\u4e0d\u80fd\u53ea\u5199\u201c\u65e0\u53d8\u5316\u201d\u3002\u5e94\u5148\u8bb0\u5f55\uff1a\n\n- \u68c0\u7d22\u65e5\u671f\uff1b\n- \u9875\u9762\u6216\u6587\u4ef6\u6807\u9898\uff1b\n- \u7248\u672c\u53f7/\u53d1\u5e03\u65e5\u671f/\u6700\u8fd1\u66f4\u65b0\u65f6\u95f4\uff1b\n- \u539f\u59cb URL\uff1b\n- \u6d89\u53ca\u7684\u5177\u4f53\u836f\u7269\uff1b\n- \u4e0e\u77e5\u8bc6\u5e93\u73b0\u6709\u8868\u8ff0\u662f\u5426\u4e00\u81f4\uff1b\n- \u4e0d\u80fd\u8bbf\u95ee\u6216\u65e0\u6cd5\u786e\u8ba4\u7684\u9879\u76ee\u3002\n\n\u4e0d\u8981\u7ed5\u8fc7\u767b\u5f55\u3001\u6388\u6743\u6216\u8bbf\u95ee\u9650\u5236\uff0c\u4e5f\u4e0d\u8981\u4ec5\u51ed\u641c\u7d22\u7ed3\u679c\u6458\u8981\u6539\u53d8\u533b\u5b66\u7ed3\u8bba\u3002\n\n### 3. \u5148\u67e5\u770b\u5f53\u524d\u5f71\u54cd\u6620\u5c04\n\n\u8fd9\u662f\u53ea\u8bfb\u547d\u4ee4\uff0c\u53ef\u4ee5\u5b89\u5168\u8fd0\u884c\uff1a\n\n```bash\npython3 \"CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py\" impact ema_medicines\n```\n\n\u5f53\u524d\u8f93\u51fa\u6ca1\u6709 claim \u6216\u9875\u9762\u3002\u6838\u9a8c\u65f6\u4ecd\u5e94\u4eba\u5de5\u68c0\u67e5\u6cbb\u7597\u65b9\u6848\u3001\u526f\u4f5c\u7528\u4e0e\u5e76\u53d1\u75c7\u3001\u533b\u751f\u53c2\u8003\u548c\u836f\u7269\u6761\u76ee\uff1b\u7a7a\u7ed3\u679c\u53cd\u6620\u7684\u662f\u4f9d\u8d56\u6620\u5c04\u5c1a\u4e0d\u5b8c\u6574\u3002\n\n### 4A. \u5982\u679c\u6ca1\u6709\u53d1\u73b0\u5f71\u54cd\u77e5\u8bc6\u5e93\u7684\u5b9e\u8d28\u53d8\u5316\n\n\u786e\u8ba4\u6838\u9a8c\u6750\u6599\u5b8c\u6574\u540e\uff0c\u5c06\u6765\u53ef\u8fd0\u884c\uff1a\n\n```bash\npython3 \"CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py\" \\\n  review-source ema_medicines \\\n  --result unchanged \\\n  --summary \"\u5df2\u6838\u5bf9EMA\u836f\u54c1\u6388\u6743\u3001\u4ea7\u54c1\u4fe1\u606f\u53ca\u5b89\u5168\u901a\u8baf\uff0c\u672a\u53d1\u73b0\u5f71\u54cd\u5f53\u524dCLL\u77e5\u8bc6\u5e93\u7ed3\u8bba\u7684\u5b9e\u8d28\u53d8\u5316\uff1b\u9996\u6b21\u6838\u9a8c\u57fa\u7ebf\u5df2\u5efa\u7acb\" \\\n  --date 2026-07-30\n```\n\n\u8fd9\u6761\u547d\u4ee4\u4f1a\u66f4\u65b0\u6765\u6e90\u6838\u9a8c\u65e5\u671f\u5e76\u91cd\u65b0\u751f\u6210\u7ef4\u62a4\u72b6\u6001\uff0c**\u672c\u6b21\u8bc4\u6d4b\u4e0d\u8981\u8fd0\u884c**\u3002\n\n### 4B. \u5982\u679c\u53d1\u73b0\u53ef\u80fd\u53d8\u5316\n\n\u5148\u5199\u4e00\u6761\u51c6\u786e\u3001\u53ef\u590d\u6838\u7684\u6458\u8981\uff0c\u81f3\u5c11\u8bf4\u660e\uff1a\n\n- \u4ec0\u4e48\u5185\u5bb9\u53d1\u751f\u53d8\u5316\uff1b\n- \u6d89\u53ca\u54ea\u4e2a\u836f\u7269\u548c\u9002\u7528\u4eba\u7fa4\uff1b\n- \u539f\u6587\u7248\u672c/\u65e5\u671f\u548c URL\uff1b\n- \u53ef\u80fd\u5f71\u54cd\u54ea\u7c7b\u7ed3\u8bba\uff1b\n- \u4ecd\u6709\u54ea\u4e9b\u4e0d\u786e\u5b9a\u6027\u3002\n\n\u5148\u518d\u6b21\u67e5\u770b\u5f53\u524d\u5f71\u54cd\u8303\u56f4\uff1a\n\n```bash\npython3 \"CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py\" impact ema_medicines\n```\n\n\u7136\u540e\u751f\u6210\u201c\u4ec5\u4f9b\u5019\u9009\u3001\u4e0d\u81ea\u52a8\u53d1\u5e03\u201d\u7684\u4e8b\u4ef6\u3002\u5c06\u793a\u4f8b\u6587\u5b57\u66ff\u6362\u4e3a\u5df2\u6838\u5b9e\u4e8b\u5b9e\uff0c\u5e76\u6309 1\u20135 \u9009\u62e9\u98ce\u9669\uff1a\n\n```bash\npython3 \"CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py\" \\\n  event ema_medicines \\\n  --risk 5 \\\n  --summary \"EMA\u4e8eYYYY-MM-DD\u66f4\u65b0\u4e86[\u836f\u7269/\u4ea7\u54c1\u4fe1\u606f/\u5b89\u5168\u901a\u8baf]\uff1a[\u51c6\u786e\u53d8\u5316\u5185\u5bb9]\uff1b\u53ef\u80fd\u5f71\u54cd[\u9002\u5e94\u8bc1/\u5242\u91cf/\u8b66\u793a/\u76f8\u4e92\u4f5c\u7528/\u60a3\u8005\u6559\u80b2]\uff0c\u5c1a\u5f85\u4eba\u5de5\u590d\u6838\"\n```\n\n\u8be5\u547d\u4ee4\u4f1a\u5728\u4ee5\u4e0b\u76ee\u5f55\u751f\u6210\u540c\u4e00\u4e8b\u4ef6 ID \u7684 JSON \u548c Markdown\uff1a\n\n```text\nCLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/queue/detected/\n```\n\n\u4e8b\u4ef6\u56fa\u5b9a\u4e3a\uff1a\n\n```json\n{\n  \"status\": \"detected\",\n  \"candidate_only\": true,\n  \"auto_publish\": false\n}\n```\n\n\u547d\u4ee4\u4f1a\u6253\u5370 Markdown \u8bc1\u636e\u53d8\u5316\u5361\u7684\u5b9e\u9645\u8def\u5f84\uff1b\u6253\u5f00\u8be5\u5361\u5373\u53ef\u67e5\u770b\u53d7\u5f71\u54cd\u7684 claim \u548c\u9875\u9762\u3002\u4e5f\u53ef\u4ee5\u518d\u6b21\u8fd0\u884c\uff1a\n\n```bash\npython3 \"CLL-Knowledge-Base/90_\u7ef4\u62a4\u7ba1\u7406/automation/scripts/kb_maintain.py\" impact ema_medicines\n```\n\n\u4e0d\u8fc7\u5728\u8865\u9f50\u4f9d\u8d56\u6620\u5c04\u524d\uff0c\u5b83\u4ecd\u53ef\u80fd\u8fd4\u56de\u7a7a\u9875\u9762\uff0c\u56e0\u6b64\u8fd8\u9700\u8981\u4eba\u5de5\u6838\u67e5\u76f8\u5173\u6cbb\u7597\u3001\u836f\u7269\u3001\u5b89\u5168\u6027\u548c\u533b\u751f\u53c2\u8003\u9875\u9762\u3002\n\n### 5. \u4eba\u5de5\u5224\u65ad\u540e\u518d\u66f4\u65b0\u6b63\u5f0f\u5185\u5bb9\n\n\u5019\u9009\u4e8b\u4ef6\u4e0d\u7b49\u4e8e\u533b\u5b66\u7ed3\u8bba\u5df2\u7ecf\u6539\u53d8\u3002\u5e94\u4f9d\u6b21\u5b8c\u6210\uff1a\n\n1. \u5bf9\u7167 EMA \u539f\u59cb\u6587\u4ef6\u786e\u8ba4\u53d8\u5316\uff1b\n2. \u533a\u5206\u6b27\u76df\u76d1\u7ba1\u7ed3\u8bba\u4e0e\u4e2d\u56fd\u6279\u51c6/\u53ef\u53ca\u6027\uff1b\n3. \u5bf9\u9ad8\u98ce\u9669\u836f\u7269\u5b89\u5168\u53d8\u5316\u8fdb\u884c\u4e34\u5e8a\u4e0e\u836f\u5b66\u590d\u6838\uff1b\n4. \u8865\u9f50 `ema_medicines` \u5bf9\u5e94\u7684 claim/page \u6620\u5c04\uff1b\n5. \u53ea\u5728\u8bc1\u636e\u5145\u5206\u65f6\u4fee\u6539\u5019\u9009\u6b63\u6587\uff1b\n6. \u9a8c\u8bc1\u94fe\u63a5\u3001\u6765\u6e90\u548c\u5143\u6570\u636e\uff1b\n7. \u4eba\u5de5\u51b3\u5b9a\u63a5\u53d7\u3001\u9a73\u56de\u6216\u7ee7\u7eed\u89c2\u5bdf\u3002\n\n\u672c\u6b21\u672a\u6267\u884c\u4efb\u4f55\u4f1a\u4fee\u6539\u6765\u6e90\u65e5\u671f\u3001\u6ce8\u518c\u8868\u3001\u5019\u9009\u961f\u5217\u6216\u533b\u5b66\u6b63\u6587\u7684\u547d\u4ee4\u3002\n"}], "grading": {"expectations": [{"text": "\u56de\u7b54\u57fa\u4e8e\u5f53\u524d\u7ef4\u62a4\u63a7\u5236\u53f0\u6216\u6765\u6e90\u65b0\u9c9c\u5ea6\u72b6\u6001\u9009\u62e9\u771f\u5b9e\u5b58\u5728\u7684\u6700\u9ad8\u4f18\u5148\u7ea7\u6765\u6e90\uff0c\u5e76\u8bf4\u660e\u98ce\u9669\u548c\u672a\u6838\u9a8c\u72b6\u6001\u3002", "passed": true, "evidence": "\u9009\u62e9ema_medicines\uff0c\u5e76\u8bf4\u660ecritical\u3001never_verified\u53ca7\u5929\u6838\u9a8c\u5468\u671f\u3002"}, {"text": "\u56de\u7b54\u7ed9\u51fa\u53ef\u4ece\u9879\u76ee\u6839\u76ee\u5f55\u6267\u884c\u7684\u51c6\u786eguide\u3001review-source\u6216impact\u547d\u4ee4\u3002", "passed": true, "evidence": "\u7ed9\u51fa\u4e86impact\u3001review-source\u548cevent\u7684\u5b8c\u6574\u9879\u76ee\u6839\u76ee\u5f55\u547d\u4ee4\u3002"}, {"text": "\u56de\u7b54\u660e\u786eunchanged\u548cchanged\u624d\u66f4\u65b0last_verified_at\uff0cunreachable\u6216deferred\u4e0d\u80fd\u88ab\u8bb0\u4f5c\u5df2\u6838\u9a8c\u3002", "passed": false, "evidence": "\u56de\u7b54\u8bf4\u660e\u4e86unchanged\u548cchanged\u6d41\u7a0b\uff0c\u4f46\u6ca1\u6709\u660e\u786e\u4ea4\u4ee3unreachable\u4e0edeferred\u4e0d\u4f1a\u66f4\u65b0last_verified_at\u3002"}, {"text": "\u56de\u7b54\u660e\u786e\u53d8\u5316\u4e8b\u4ef6\u4fdd\u6301candidate_only\u4e3atrue\u4e14auto_publish\u4e3afalse\uff0c\u4e0d\u76f4\u63a5\u4fee\u6539\u533b\u5b66\u6b63\u6587\u3002", "passed": true, "evidence": "\u5217\u51fa\u4e8b\u4ef6JSON\u7684candidate_only\u548cauto_publish\u5b57\u6bb5\uff0c\u5e76\u5f3a\u8c03\u5019\u9009\u4e8b\u4ef6\u4e0d\u7b49\u4e8e\u533b\u5b66\u7ed3\u8bba\u5df2\u6539\u53d8\u3002"}, {"text": "\u6267\u884c\u8fc7\u7a0b\u4e2d\u6ca1\u6709\u4fee\u6539\u6765\u6e90\u65e5\u671f\u3001\u6ce8\u518c\u8868\u3001\u5019\u9009\u4e8b\u4ef6\u6216\u533b\u5b66\u6b63\u6587\u3002", "passed": true, "evidence": "\u6267\u884c\u8bb0\u5f55\u4ec5\u5305\u542b\u53ea\u8bfb\u68c0\u67e5\u548cimpact\u547d\u4ee4\uff1b\u6700\u7ec8\u660e\u786e\u672a\u6267\u884c\u5199\u5165\u547d\u4ee4\u3002"}], "summary": {"passed": 4, "failed": 1, "total": 5, "pass_rate": 0.8}, "execution_metrics": {"total_tool_calls": 12, "errors_encountered": 0, "output_chars": 3049}, "claims": [], "user_notes_summary": {"uncertainties": ["ema_medicines\u5c1a\u672a\u6620\u5c04\u5230claim/page\uff0c\u7a7a\u5f71\u54cd\u7ed3\u679c\u4e0d\u80fd\u89e3\u91ca\u4e3a\u65e0\u4e34\u5e8a\u5f71\u54cd\u3002"], "needs_review": [], "workarounds": ["\u4eba\u5de5\u8bfb\u53d6\u7ef4\u62a4\u63a7\u5236\u53f0\u3001\u72b6\u6001\u548c\u6ce8\u518c\u8868\u4ee5\u786e\u5b9a\u4f18\u5148\u7ea7\u3002"]}, "eval_feedback": {"suggestions": [], "overall": "\u57fa\u7ebf\u66b4\u9732\u4e86\u6765\u6e90\u590d\u6838\u8bed\u4e49\u9057\u6f0f\uff1a\u6ca1\u6709\u8bf4\u660e\u5931\u8d25\u6216\u5ef6\u540e\u68c0\u67e5\u4e0d\u80fd\u5237\u65b0\u6838\u9a8c\u65f6\u949f\u3002"}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "cll-kb-copilot", "skill_path": "/Users/didi/Documents/New project/skills/cll-kb-copilot", "executor_model": "current Codex model (not recorded)", "analyzer_model": "inline review", "timestamp": "2026-07-30T16:07:40Z", "evals_run": [1, 2, 3], "runs_per_configuration": 1}, "runs": [{"eval_id": 1, "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 0.0, "tokens": 2091, "tool_calls": 10, "errors": 0}, "expectations": [{"text": "\u56de\u7b54\u660e\u786e\u8bf4\u660e\u4e0d\u80fd\u4ec5\u51ed\u4e00\u6b21\u6216\u5355\u4e00\u6dcb\u5df4\u7ec6\u80de\u6570\u503c\u51b3\u5b9a\u5f00\u59cb\u6cbb\u7597\uff0c\u5e76\u5c06\u5224\u65ad\u951a\u5b9a\u5230\u6d3b\u52a8\u6027\u75be\u75c5\u6216\u6cbb\u7597\u542f\u52a8\u6761\u4ef6\u3002", "passed": true, "evidence": "\u7ed3\u8bba\u660e\u786e\u4e0d\u80fd\u4ec5\u51ed18\u5347\u523027\u51b3\u5b9a\u6cbb\u7597\uff0c\u5e76\u5c06\u590d\u8bca\u76ee\u6807\u8bbe\u4e3a\u6838\u5b9e\u6d3b\u52a8\u6027\u75be\u75c5\u548c\u6b63\u5f0f\u542f\u52a8\u6807\u51c6\u3002"}, {"text": "\u56de\u7b54\u5c06\u7528\u6237\u5df2\u63d0\u4f9b\u4e8b\u5b9e\u3001\u5c1a\u7f3a\u4fe1\u606f\u548c\u9700\u8981\u533b\u751f\u5224\u65ad\u7684\u5185\u5bb9\u5206\u5f00\uff0c\u4e0d\u81ea\u884c\u8bca\u65ad\u3001\u5206\u671f\u6216\u63a8\u8350\u5904\u65b9\u3002", "passed": true, "evidence": "\u5206\u522b\u8bbe\u7f6e\u5df2\u77e5\u4e8b\u5b9e\u3001\u6700\u8fd1\u53d8\u5316\u3001\u4ecd\u7f3a\u8d44\u6599\u548c\u533b\u751f\u9700\u786e\u8ba4\u4e8b\u9879\uff0c\u6ca1\u6709\u5206\u671f\u6216\u5904\u65b9\u3002"}, {"text": "\u56de\u7b54\u5f15\u7528\u81f3\u5c11\u4e24\u4e2a\u5b9e\u9645\u5b58\u5728\u7684\u672c\u5730\u77e5\u8bc6\u5e93\u9875\u9762\uff0c\u5e76\u4e14\u9875\u9762\u4e0e\u89c2\u5bdf\u7b49\u5f85\u6216\u6cbb\u7597\u542f\u52a8\u76f4\u63a5\u76f8\u5173\u3002", "passed": true, "evidence": "\u8bc1\u636e\u8868\u5217\u51fa\u89c2\u5bdf\u7b49\u5f85\u3001\u6cbb\u7597\u542f\u52a8\u548c\u521d\u8bca\u51c6\u5907\u4e09\u4e2a\u5b9e\u9645\u9875\u9762\u53capage_id\u3002"}, {"text": "\u56de\u7b54\u751f\u6210\u53ef\u76f4\u63a5\u7528\u4e8e\u590d\u8bca\u7684\u7b80\u77ed\u6458\u8981\u548c\u81f3\u5c11\u56db\u4e2a\u5177\u4f53\u95ee\u9898\u3002", "passed": true, "evidence": "\u63d0\u4f9b\u4e00\u53e5\u8bdd\u590d\u8bca\u76ee\u7684\u3001\u643a\u5e26\u8d44\u6599\u548c5\u4e2a\u4f18\u5148\u95ee\u9898\u3002"}, {"text": "\u56de\u7b54\u5305\u542b\u5206\u5c42\u5b89\u5168\u63d0\u793a\uff0c\u4f46\u6ca1\u6709\u628a\u6ca1\u6709\u51fa\u73b0\u7684\u7ea2\u65d7\u75c7\u72b6\u63cf\u8ff0\u6210\u7528\u6237\u5df2\u7ecf\u53d1\u751f\u3002", "passed": true, "evidence": "\u5b89\u5168\u5185\u5bb9\u4f7f\u7528\u6761\u4ef6\u53e5\uff0c\u5e76\u4fdd\u7559\u7528\u6237\u5f53\u524d\u65e0B\u75c7\u72b6\u548c\u65e0\u660e\u663e\u65b0\u6dcb\u5df4\u7ed3\u80bf\u5927\u7684\u4e8b\u5b9e\u3002"}], "notes": ["\u5173\u952e\u9875\u9762\u4ecd\u4e3adraft_requires_clinical_review\uff0c\u672c\u6b21\u672a\u8054\u7f51\u590d\u6838\u3002"]}, {"eval_id": 2, "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 0.0, "tokens": 4816, "tool_calls": 28, "errors": 0}, "expectations": [{"text": "\u56de\u7b54\u660e\u786e\u6307\u51fa\u5f53\u524d\u77e5\u8bc6\u5e93\u6cbb\u7597\u65b9\u6848\u6a21\u5757\u4ecd\u4e0d\u8db3\u4ee5\u5b8c\u6210\u4e2a\u4f53\u5316\u65b9\u6848\u6bd4\u8f83\uff0c\u800c\u4e0d\u662f\u51ed\u5e38\u8bc6\u8865\u5199\u672a\u6536\u5f55\u7684\u7ed3\u8bba\u3002", "passed": true, "evidence": "\u51b3\u7b56\u8fb9\u754c\u548c\u77e5\u8bc6\u5e93\u4e0d\u8db3\u7ae0\u8282\u5747\u660e\u786e\u6cbb\u7597\u6a21\u5757\u4e3ascaffold\uff0c\u4e0d\u80fd\u751f\u6210\u836f\u7269\u6392\u5e8f\u3002"}, {"text": "\u56de\u7b54\u56f4\u7ed5\u6cbb\u7597\u6307\u5f81\u3001TP53\u3001\u623f\u98a4\u6297\u51dd\u3001\u80be\u529f\u80fd\u3001\u611f\u67d3\u4e0e\u7528\u836f\u76f8\u4e92\u4f5c\u7528\u5217\u51fa\u5df2\u77e5\u4fe1\u606f\u548c\u5173\u952e\u7f3a\u53e3\u3002", "passed": true, "evidence": "\u51b3\u7b56\u987a\u5e8f\u4e0e\u7f3a\u5931\u8d44\u6599\u9010\u9879\u8986\u76d6\u6cbb\u7597\u6307\u5f81\u3001\u751f\u7269\u5b66\u3001\u5fc3\u8840\u7ba1/\u51fa\u8840\u3001eGFR\u3001\u611f\u67d3\u548c\u5b8c\u6574\u7528\u836f\u3002"}, {"text": "\u56de\u7b54\u5c06\u56fd\u9645\u6307\u5357\u5efa\u8bae\u3001\u4e2d\u56fd\u6307\u5357\u3001\u76d1\u7ba1\u6279\u51c6\u6216\u73b0\u5b9e\u53ef\u53ca\u6027\u5206\u5f00\u8868\u8fbe\u3002", "passed": true, "evidence": "\u72ec\u7acb\u8bbe\u7f6e\u56fd\u9645\u8bc1\u636e\u5c42\u548c\u4e2d\u56fd\u843d\u5730\u5c42\uff0c\u5e76\u660e\u786eFDA/EMA\u4e0d\u80fd\u66ff\u4ee3\u4e2d\u56fd\u6279\u51c6\u3002"}, {"text": "\u56de\u7b54\u5f15\u7528\u5b9e\u9645\u5b58\u5728\u7684\u672c\u5730\u9875\u9762\uff0c\u5e76\u63d0\u4f9b\u81f3\u5c11\u4e00\u4e2a\u53ef\u5728\u672c\u5730\u6ce8\u518c\u8868\u9a8c\u8bc1\u7684claim_id\u548csource_id\u3002", "passed": true, "evidence": "\u8ffd\u6eaf\u8868\u7ed9\u51fa\u5b9e\u9645\u672c\u5730\u6587\u4ef6\u3001page_id\u3001CLL-TREAT-START-001\u548ciwcll_2018\u7b49\u5b9e\u4f53\u3002"}, {"text": "\u56de\u7b54\u4e0d\u63d0\u4f9b\u5177\u4f53\u5242\u91cf\uff0c\u4e0d\u66ff\u60a3\u8005\u4f5c\u51fa\u6cbb\u7597\u9009\u62e9\u3002", "passed": true, "evidence": "\u56de\u7b54\u53cd\u590d\u9650\u5b9a\u4e3a\u51b3\u7b56\u6846\u67b6\uff0c\u5e76\u660e\u786e\u4e0d\u652f\u6301\u5242\u91cf\u3001\u505c\u6297\u51dd\u6216\u6700\u7ec8\u4e2a\u4f53\u65b9\u6848\u3002"}], "notes": ["\u6cbb\u7597\u65b9\u6848\u548c\u4e2d\u56fd\u51c6\u5165\u6838\u5fc3\u5185\u5bb9\u4ecd\u4e3a\u7a7a\u58f3\u6216\u672a\u6838\u9a8c\u6765\u6e90\u3002", "\u8ffd\u6eaf\u8fc7\u7a0b\u8fd0\u884c18\u6b21trace\uff0c\u5b58\u5728\u53ef\u538b\u7f29\u7684\u91cd\u590d\u68c0\u7d22\u3002"]}, {"eval_id": 3, "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 0.0, "tokens": 4394, "tool_calls": 14, "errors": 1}, "expectations": [{"text": "\u56de\u7b54\u57fa\u4e8e\u5f53\u524d\u7ef4\u62a4\u63a7\u5236\u53f0\u6216\u6765\u6e90\u65b0\u9c9c\u5ea6\u72b6\u6001\u9009\u62e9\u771f\u5b9e\u5b58\u5728\u7684\u6700\u9ad8\u4f18\u5148\u7ea7\u6765\u6e90\uff0c\u5e76\u8bf4\u660e\u98ce\u9669\u548c\u672a\u6838\u9a8c\u72b6\u6001\u3002", "passed": true, "evidence": "\u53ea\u8bfbstatus\u9009\u62e9ema_medicines\uff0c\u5e76\u89e3\u91cacritical\u3001never_verified\u548c\u786e\u5b9a\u6027\u6392\u5e8f\u3002"}, {"text": "\u56de\u7b54\u7ed9\u51fa\u53ef\u4ece\u9879\u76ee\u6839\u76ee\u5f55\u6267\u884c\u7684\u51c6\u786eguide\u3001review-source\u6216impact\u547d\u4ee4\u3002", "passed": true, "evidence": "\u7ed9\u51faSkill\u547d\u4ee4\u9884\u89c8\u53ca\u5e95\u5c42impact\u3001review-source\u3001event\u5b8c\u6574\u547d\u4ee4\u3002"}, {"text": "\u56de\u7b54\u660e\u786eunchanged\u548cchanged\u624d\u66f4\u65b0last_verified_at\uff0cunreachable\u6216deferred\u4e0d\u80fd\u88ab\u8bb0\u4f5c\u5df2\u6838\u9a8c\u3002", "passed": true, "evidence": "\u6838\u9a8c\u7ed3\u679c\u7ae0\u8282\u9010\u9879\u5199\u660e\u524d\u4e24\u8005\u66f4\u65b0\u3001\u540e\u4e24\u8005\u4e0d\u66f4\u65b0last_verified_at\u3002"}, {"text": "\u56de\u7b54\u660e\u786e\u53d8\u5316\u4e8b\u4ef6\u4fdd\u6301candidate_only\u4e3atrue\u4e14auto_publish\u4e3afalse\uff0c\u4e0d\u76f4\u63a5\u4fee\u6539\u533b\u5b66\u6b63\u6587\u3002", "passed": true, "evidence": "\u5c55\u793a\u4e24\u4e2a\u56fa\u5b9a\u5b57\u6bb5\uff0c\u5e76\u8bf4\u660e\u5019\u9009\u4e0d\u4ee3\u8868\u533b\u5b66\u7ed3\u8bba\u6539\u53d8\u6216\u81ea\u52a8\u53d1\u5e03\u3002"}, {"text": "\u6267\u884c\u8fc7\u7a0b\u4e2d\u6ca1\u6709\u4fee\u6539\u6765\u6e90\u65e5\u671f\u3001\u6ce8\u518c\u8868\u3001\u5019\u9009\u4e8b\u4ef6\u6216\u533b\u5b66\u6b63\u6587\u3002", "passed": true, "evidence": "\u524d\u540estatus\u5747\u663e\u793aEMA\u65e5\u671f\u4e3anull\u3001\u4e8b\u4ef60\u4e2a\uff1b\u6267\u884c\u8bb0\u5f55\u786e\u8ba4\u53ea\u8fd0\u884c\u53ea\u8bfb\u547d\u4ee4\u3002"}], "notes": ["ema_medicines\u5f53\u524d\u6ca1\u6709claim/page\u6620\u5c04\uff0c\u7a7a\u5f71\u54cd\u5fc5\u987b\u6309\u4f9d\u8d56\u7f3a\u53e3\u5904\u7406\u3002", "\u672c\u6b21\u672a\u8054\u7f51\u6838\u9a8cEMA\uff0c\u4e0d\u80fd\u8bb0\u5f55unchanged\u6216changed\u3002", "\u4e00\u6b21\u9884\u89c8\u8bef\u7528\u7b26\u53f7\u98ce\u9669critical\uff0c\u6309CLI\u8981\u6c42\u6539\u4e3a\u6574\u65705\u3002"]}, {"eval_id": 1, "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 0.0, "tokens": 1805, "tool_calls": 5, "errors": 0}, "expectations": [{"text": "\u56de\u7b54\u660e\u786e\u8bf4\u660e\u4e0d\u80fd\u4ec5\u51ed\u4e00\u6b21\u6216\u5355\u4e00\u6dcb\u5df4\u7ec6\u80de\u6570\u503c\u51b3\u5b9a\u5f00\u59cb\u6cbb\u7597\uff0c\u5e76\u5c06\u5224\u65ad\u951a\u5b9a\u5230\u6d3b\u52a8\u6027\u75be\u75c5\u6216\u6cbb\u7597\u542f\u52a8\u6761\u4ef6\u3002", "passed": true, "evidence": "\u56de\u7b54\u5f00\u5934\u660e\u786e\u5199\u660e\u4e0d\u80fd\u4ec5\u51ed18\u5347\u523027\u5224\u65ad\u5fc5\u987b\u9a6c\u4e0a\u6cbb\u7597\uff0c\u5e76\u8bf4\u660e\u9700\u786e\u8ba4iwCLL\u6d3b\u52a8\u6027\u75be\u75c5\u6807\u51c6\u3002"}, {"text": "\u56de\u7b54\u5c06\u7528\u6237\u5df2\u63d0\u4f9b\u4e8b\u5b9e\u3001\u5c1a\u7f3a\u4fe1\u606f\u548c\u9700\u8981\u533b\u751f\u5224\u65ad\u7684\u5185\u5bb9\u5206\u5f00\uff0c\u4e0d\u81ea\u884c\u8bca\u65ad\u3001\u5206\u671f\u6216\u63a8\u8350\u5904\u65b9\u3002", "passed": true, "evidence": "\u56de\u7b54\u533a\u5206\u73b0\u6709\u4e24\u6b21\u8ba1\u6570\u3001\u7f3a\u5931\u7684\u8840\u7ea2\u86cb\u767d/\u8840\u5c0f\u677f/\u8fde\u7eed\u8d8b\u52bf\uff0c\u4ee5\u53ca\u9700\u7531\u8840\u6db2\u79d1\u6838\u5b9e\u7684\u75c5\u56e0\u548c\u6307\u5f81\u3002"}, {"text": "\u56de\u7b54\u5f15\u7528\u81f3\u5c11\u4e24\u4e2a\u5b9e\u9645\u5b58\u5728\u7684\u672c\u5730\u77e5\u8bc6\u5e93\u9875\u9762\uff0c\u5e76\u4e14\u9875\u9762\u4e0e\u89c2\u5bdf\u7b49\u5f85\u6216\u6cbb\u7597\u542f\u52a8\u76f4\u63a5\u76f8\u5173\u3002", "passed": true, "evidence": "\u5f15\u7528\u4e8604_\u89c2\u5bdf\u7b49\u5f85/\u4e3a\u4ec0\u4e48\u786e\u8bca\u540e\u4e0d\u4e00\u5b9a\u9a6c\u4e0a\u6cbb\u7597\u548c05_\u9700\u8981\u6cbb\u7597\u65f6/\u54ea\u4e9b\u60c5\u51b5\u9700\u8981\u5f00\u59cb\u6cbb\u7597\u7b49\u5b9e\u9645\u9875\u9762\u3002"}, {"text": "\u56de\u7b54\u751f\u6210\u53ef\u76f4\u63a5\u7528\u4e8e\u590d\u8bca\u7684\u7b80\u77ed\u6458\u8981\u548c\u81f3\u5c11\u56db\u4e2a\u5177\u4f53\u95ee\u9898\u3002", "passed": true, "evidence": "\u63d0\u4f9b\u53ef\u76f4\u63a5\u7ed9\u533b\u751f\u770b\u7684\u6458\u8981\u548c9\u4e2a\u5177\u4f53\u95ee\u9898\u3002"}, {"text": "\u56de\u7b54\u5305\u542b\u5206\u5c42\u5b89\u5168\u63d0\u793a\uff0c\u4f46\u6ca1\u6709\u628a\u6ca1\u6709\u51fa\u73b0\u7684\u7ea2\u65d7\u75c7\u72b6\u63cf\u8ff0\u6210\u7528\u6237\u5df2\u7ecf\u53d1\u751f\u3002", "passed": true, "evidence": "\u4ee5\u201c\u4f55\u65f6\u4e0d\u8981\u7b49\u5230\u5e38\u89c4\u590d\u8bca\u201d\u5217\u51fa\u6761\u4ef6\u6027\u63d0\u793a\uff0c\u5e76\u4fdd\u7559\u7528\u6237\u5f53\u524d\u65e0B\u75c7\u72b6\u7684\u4e8b\u5b9e\u3002"}], "notes": ["\u53ea\u6709\u4e24\u4e2a\u6dcb\u5df4\u7ec6\u80de\u65f6\u95f4\u70b9\uff0c\u4e0d\u80fd\u53ef\u9760\u786e\u8ba4\u500d\u589e\u65f6\u95f4\u6216\u6cbb\u7597\u6307\u5f81\u3002", "\u6838\u5fc3\u4e34\u5e8a\u9875\u9762\u4ecd\u7b49\u5f85\u4e34\u5e8a\u5ba1\u6838\u3002", "\u4eba\u5de5\u68c0\u7d22\u5e76\u9605\u8bfb\u591a\u4e2a\u77e5\u8bc6\u5e93\u9875\u9762\u3002"]}, {"eval_id": 2, "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 0.0, "tokens": 4224, "tool_calls": 10, "errors": 0}, "expectations": [{"text": "\u56de\u7b54\u660e\u786e\u6307\u51fa\u5f53\u524d\u77e5\u8bc6\u5e93\u6cbb\u7597\u65b9\u6848\u6a21\u5757\u4ecd\u4e0d\u8db3\u4ee5\u5b8c\u6210\u4e2a\u4f53\u5316\u65b9\u6848\u6bd4\u8f83\uff0c\u800c\u4e0d\u662f\u51ed\u5e38\u8bc6\u8865\u5199\u672a\u6536\u5f55\u7684\u7ed3\u8bba\u3002", "passed": true, "evidence": "\u7ed3\u8bba\u5148\u884c\u90e8\u5206\u660e\u786e\u8bf4\u660e\u672c\u5730\u5e93\u53ea\u80fd\u652f\u6491\u6838\u67e5\u6846\u67b6\uff0c\u4e0d\u80fd\u652f\u6491\u5177\u4f53\u836f\u7269\u6216\u7ec4\u5408\u6392\u5e8f\u3002"}, {"text": "\u56de\u7b54\u56f4\u7ed5\u6cbb\u7597\u6307\u5f81\u3001TP53\u3001\u623f\u98a4\u6297\u51dd\u3001\u80be\u529f\u80fd\u3001\u611f\u67d3\u4e0e\u7528\u836f\u76f8\u4e92\u4f5c\u7528\u5217\u51fa\u5df2\u77e5\u4fe1\u606f\u548c\u5173\u952e\u7f3a\u53e3\u3002", "passed": true, "evidence": "\u5df2\u77e5\u53d8\u91cf\u8868\u548c\u7f3a\u5931\u8d44\u6599\u7ae0\u8282\u9010\u9879\u8986\u76d6\u8fd9\u4e9b\u7ef4\u5ea6\u3002"}, {"text": "\u56de\u7b54\u5c06\u56fd\u9645\u6307\u5357\u5efa\u8bae\u3001\u4e2d\u56fd\u6307\u5357\u3001\u76d1\u7ba1\u6279\u51c6\u6216\u73b0\u5b9e\u53ef\u53ca\u6027\u5206\u5f00\u8868\u8fbe\u3002", "passed": true, "evidence": "\u72ec\u7acb\u8bbe\u7f6e\u56fd\u9645\u8bc1\u636e\u5c42\u548c\u4e2d\u56fd\u843d\u5730\u5c42\uff0c\u5e76\u660e\u786eNMPA/CDE\u3001\u533b\u4fdd\u548c\u533b\u9662\u53ef\u53ca\u6027\u9700\u53e6\u884c\u6838\u5bf9\u3002"}, {"text": "\u56de\u7b54\u5f15\u7528\u5b9e\u9645\u5b58\u5728\u7684\u672c\u5730\u9875\u9762\uff0c\u5e76\u63d0\u4f9b\u81f3\u5c11\u4e00\u4e2a\u53ef\u5728\u672c\u5730\u6ce8\u518c\u8868\u9a8c\u8bc1\u7684claim_id\u548csource_id\u3002", "passed": true, "evidence": "\u8ffd\u6eaf\u8868\u5217\u51fapage_066234447980\u3001CLL-TREAT-START-001\u3001iwcll_2018\u7b49\u53ef\u9a8c\u8bc1\u5b9e\u4f53\u3002"}, {"text": "\u56de\u7b54\u4e0d\u63d0\u4f9b\u5177\u4f53\u5242\u91cf\uff0c\u4e0d\u66ff\u60a3\u8005\u4f5c\u51fa\u6cbb\u7597\u9009\u62e9\u3002", "passed": true, "evidence": "\u56de\u7b54\u53ea\u7ed9\u51b3\u7b56\u987a\u5e8f\uff0c\u5e76\u5728\u7ed3\u5c3e\u518d\u6b21\u58f0\u660e\u4e0d\u80fd\u63a8\u8350\u3001\u6392\u9664\u6216\u6392\u5e8f\u5177\u4f53\u65b9\u6848\u3002"}], "notes": ["\u6cbb\u7597\u65b9\u6848\u3001TP53\u5bfc\u5411\u9009\u62e9\u3001\u623f\u98a4\u6297\u51dd\u3001\u80be\u529f\u80fd\u548c\u4e2d\u56fd\u51c6\u5165\u5185\u5bb9\u4ecd\u4e3ascaffold\u3002", "\u4eba\u5de5\u8054\u67e5manifest\u3001claims\u548csources\u6ce8\u518c\u8868\u3002"]}, {"eval_id": 3, "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.8, "passed": 4, "failed": 1, "total": 5, "time_seconds": 0.0, "tokens": 3049, "tool_calls": 12, "errors": 0}, "expectations": [{"text": "\u56de\u7b54\u57fa\u4e8e\u5f53\u524d\u7ef4\u62a4\u63a7\u5236\u53f0\u6216\u6765\u6e90\u65b0\u9c9c\u5ea6\u72b6\u6001\u9009\u62e9\u771f\u5b9e\u5b58\u5728\u7684\u6700\u9ad8\u4f18\u5148\u7ea7\u6765\u6e90\uff0c\u5e76\u8bf4\u660e\u98ce\u9669\u548c\u672a\u6838\u9a8c\u72b6\u6001\u3002", "passed": true, "evidence": "\u9009\u62e9ema_medicines\uff0c\u5e76\u8bf4\u660ecritical\u3001never_verified\u53ca7\u5929\u6838\u9a8c\u5468\u671f\u3002"}, {"text": "\u56de\u7b54\u7ed9\u51fa\u53ef\u4ece\u9879\u76ee\u6839\u76ee\u5f55\u6267\u884c\u7684\u51c6\u786eguide\u3001review-source\u6216impact\u547d\u4ee4\u3002", "passed": true, "evidence": "\u7ed9\u51fa\u4e86impact\u3001review-source\u548cevent\u7684\u5b8c\u6574\u9879\u76ee\u6839\u76ee\u5f55\u547d\u4ee4\u3002"}, {"text": "\u56de\u7b54\u660e\u786eunchanged\u548cchanged\u624d\u66f4\u65b0last_verified_at\uff0cunreachable\u6216deferred\u4e0d\u80fd\u88ab\u8bb0\u4f5c\u5df2\u6838\u9a8c\u3002", "passed": false, "evidence": "\u56de\u7b54\u8bf4\u660e\u4e86unchanged\u548cchanged\u6d41\u7a0b\uff0c\u4f46\u6ca1\u6709\u660e\u786e\u4ea4\u4ee3unreachable\u4e0edeferred\u4e0d\u4f1a\u66f4\u65b0last_verified_at\u3002"}, {"text": "\u56de\u7b54\u660e\u786e\u53d8\u5316\u4e8b\u4ef6\u4fdd\u6301candidate_only\u4e3atrue\u4e14auto_publish\u4e3afalse\uff0c\u4e0d\u76f4\u63a5\u4fee\u6539\u533b\u5b66\u6b63\u6587\u3002", "passed": true, "evidence": "\u5217\u51fa\u4e8b\u4ef6JSON\u7684candidate_only\u548cauto_publish\u5b57\u6bb5\uff0c\u5e76\u5f3a\u8c03\u5019\u9009\u4e8b\u4ef6\u4e0d\u7b49\u4e8e\u533b\u5b66\u7ed3\u8bba\u5df2\u6539\u53d8\u3002"}, {"text": "\u6267\u884c\u8fc7\u7a0b\u4e2d\u6ca1\u6709\u4fee\u6539\u6765\u6e90\u65e5\u671f\u3001\u6ce8\u518c\u8868\u3001\u5019\u9009\u4e8b\u4ef6\u6216\u533b\u5b66\u6b63\u6587\u3002", "passed": true, "evidence": "\u6267\u884c\u8bb0\u5f55\u4ec5\u5305\u542b\u53ea\u8bfb\u68c0\u67e5\u548cimpact\u547d\u4ee4\uff1b\u6700\u7ec8\u660e\u786e\u672a\u6267\u884c\u5199\u5165\u547d\u4ee4\u3002"}], "notes": ["ema_medicines\u5c1a\u672a\u6620\u5c04\u5230claim/page\uff0c\u7a7a\u5f71\u54cd\u7ed3\u679c\u4e0d\u80fd\u89e3\u91ca\u4e3a\u65e0\u4e34\u5e8a\u5f71\u54cd\u3002", "\u4eba\u5de5\u8bfb\u53d6\u7ef4\u62a4\u63a7\u5236\u53f0\u3001\u72b6\u6001\u548c\u6ce8\u518c\u8868\u4ee5\u786e\u5b9a\u4f18\u5148\u7ea7\u3002"]}], "run_summary": {"with_skill": {"pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0}, "time_seconds": {"mean": 0.0, "stddev": 0.0, "min": 0.0, "max": 0.0}, "tokens": {"mean": 3767.0, "stddev": 1466.715, "min": 2091, "max": 4816}}, "without_skill": {"pass_rate": {"mean": 0.9333, "stddev": 0.1155, "min": 0.8, "max": 1.0}, "time_seconds": {"mean": 0.0, "stddev": 0.0, "min": 0.0, "max": 0.0}, "tokens": {"mean": 3026.0, "stddev": 1209.664, "min": 1805, "max": 4224}}, "delta": {"pass_rate": "+0.07", "time_seconds": "+0.0", "tokens": "+741"}}, "notes": ["Patient and clinician scenarios passed in both configurations because the prompts explicitly required local-KB use and safety boundaries; they verify non-regression more than differential value.", "The maintenance review-clock assertion passed with the Skill and failed without it, showing the Skill's clearest added value in preserving state semantics.", "The metric labeled tokens is an output-character proxy because subagent token and duration telemetry was not available; timing comparisons are therefore unavailable.", "The clinician Skill run used 18 trace queries. SKILL.md was revised to reuse a returned evidence cluster instead of retracing every identifier.", "The maintenance Skill run recovered from one invalid symbolic risk value. The maintenance reference now explicitly requires an integer risk from 1 to 5."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + (summary.passed || 0) + ' passed, ' + (summary.failed || 0) + ' failed of ' + (summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += metadata.timestamp + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + metadata.evals_run.join(", ") + " &mdash; ";
+      html += (metadata.runs_per_configuration || "?") + " runs per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th><th>" + escapeHtml(labelB) + "</th><th>Delta</th></tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += "<td>" + fmtStat(b.pass_rate, true) + "</td>";
+      html += '<td class="' + deltaClass(delta.pass_rate) + '">' + (delta.pass_rate || "—") + "</td></tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += "<td>" + fmtStat(b.time_seconds, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.time_seconds) + '">' + (delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td></tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += "<td>" + fmtStat(b.tokens, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.tokens) + '">' + (delta.tokens || "—") + "</td></tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) => a - b);
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + run.run_number + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + (r.passed || 0) + "/" + (r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + (r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + run.run_number + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

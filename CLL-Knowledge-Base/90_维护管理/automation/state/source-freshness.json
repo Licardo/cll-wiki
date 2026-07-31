@@ -1,0 +1,121 @@
+{
+  "as_of": "2026-07-31",
+  "counts": {
+    "fresh": 6,
+    "never_verified": 8
+  },
+  "sources": [
+    {
+      "source_id": "iwcll_2018",
+      "name": "iwCLL guidelines for diagnosis, indications for treatment, response assessment, and supportive management of CLL",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-07-30",
+      "next_verification_due": "2026-08-29",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "nci_pdq_patient",
+      "name": "NCI Chronic Lymphocytic Leukemia Treatment PDQ - Patient Version",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-07-30",
+      "next_verification_due": "2026-08-29",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "nci_pdq_professional",
+      "name": "NCI Chronic Lymphocytic Leukemia Treatment PDQ - Health Professional Version",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-07-30",
+      "next_verification_due": "2026-08-29",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "bsh_2025",
+      "name": "2025 British Society for Haematology Guideline for the treatment of chronic lymphocytic leukaemia",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-07-30",
+      "next_verification_due": "2026-08-29",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "china_cll_2025",
+      "name": "中国慢性淋巴细胞白血病/小淋巴细胞淋巴瘤的诊断与治疗指南（2025年版）",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-07-30",
+      "next_verification_due": "2026-08-29",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "lrf_2024",
+      "name": "2024 Lymphoma Research Foundation consensus on treatment selection and sequencing in CLL/SLL",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-07-30",
+      "next_verification_due": "2026-10-28",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "nccn_cll_dynamic",
+      "name": "NCCN CLL/SLL Clinical Practice Guidelines",
+      "clinical_risk": "critical",
+      "last_verified_at": null,
+      "next_verification_due": null,
+      "freshness": "never_verified"
+    },
+    {
+      "source_id": "esmo_cll_dynamic",
+      "name": "ESMO Chronic Lymphocytic Leukaemia Clinical Practice Guideline",
+      "clinical_risk": "critical",
+      "last_verified_at": null,
+      "next_verification_due": null,
+      "freshness": "never_verified"
+    },
+    {
+      "source_id": "fda_drug_labels",
+      "name": "FDA drug labels and safety communications",
+      "clinical_risk": "critical",
+      "last_verified_at": null,
+      "next_verification_due": null,
+      "freshness": "never_verified"
+    },
+    {
+      "source_id": "ema_medicines",
+      "name": "EMA medicines and safety information",
+      "clinical_risk": "critical",
+      "last_verified_at": null,
+      "next_verification_due": null,
+      "freshness": "never_verified"
+    },
+    {
+      "source_id": "nmpa_cde",
+      "name": "国家药品监督管理局与药品审评中心",
+      "clinical_risk": "critical",
+      "last_verified_at": null,
+      "next_verification_due": null,
+      "freshness": "never_verified"
+    },
+    {
+      "source_id": "nhsa_policy",
+      "name": "国家医疗保障局",
+      "clinical_risk": "important",
+      "last_verified_at": null,
+      "next_verification_due": null,
+      "freshness": "never_verified"
+    },
+    {
+      "source_id": "pubmed_cll",
+      "name": "PubMed CLL evidence discovery",
+      "clinical_risk": "standard",
+      "last_verified_at": null,
+      "next_verification_due": null,
+      "freshness": "never_verified"
+    },
+    {
+      "source_id": "clinicaltrials_cll",
+      "name": "ClinicalTrials.gov CLL trial registry",
+      "clinical_risk": "standard",
+      "last_verified_at": null,
+      "next_verification_due": null,
+      "freshness": "never_verified"
+    }
+  ]
+}

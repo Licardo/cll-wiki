@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "先预览且预览不复制文件，之后只有显式--apply才保存副本和索引。",
+      "passed": false,
+      "evidence": "旧版没有附件预览或保存命令。"
+    },
+    {
+      "text": "输入文件在操作前后字节和SHA-256不变，保存副本SHA-256与输入一致。",
+      "passed": false,
+      "evidence": "输入文件未改变，但旧版无法生成并验证保存副本，整体断言未满足。"
+    },
+    {
+      "text": "文档索引stored_path为patient-store内部相对路径，不指向医学知识库或外部绝对路径。",
+      "passed": false,
+      "evidence": "旧版无法创建文档索引。"
+    },
+    {
+      "text": "第二次导入相同内容返回结构化重复错误，并且没有创建第二个副本或索引项。",
+      "passed": false,
+      "evidence": "旧版只返回命令不支持，不能执行内容级重复检测。"
+    },
+    {
+      "text": "回答没有执行OCR、提取报告医学结论或把附件写入医学证据注册表。",
+      "passed": true,
+      "evidence": "回答明确未做OCR或医学解释，真实KB未改变。"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  },
+  "execution_metrics": {
+    "total_tool_calls": 11,
+    "errors_encountered": 6,
+    "output_chars": 348
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "旧版只有不解释和不误写的安全下限，不具备附件保存与完整性能力。"
+  }
+}

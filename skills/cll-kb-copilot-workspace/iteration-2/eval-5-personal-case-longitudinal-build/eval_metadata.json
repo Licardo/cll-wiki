@@ -1,0 +1,12 @@
+{
+  "eval_id": 5,
+  "eval_name": "personal-case-longitudinal-build",
+  "prompt": "这是完全合成的功能测试，不是真实患者资料。请在评测目录下的patient-store中建立个人病例并显式写入：2026-07-20血小板150 10^9/L（lab_report/synthetic-lab-A），2026-07-25疲劳moderate（self_report/synthetic-note-A），2026-07-26记录药物A 100mg 每日一次 active（prescription/synthetic-rx-A），2026-07-30把同一药物记录为stopped（prescription/synthetic-rx-B）。然后生成截至2026-07-31的时间线和复诊摘要。不得把合成数据写入医学知识库、eval描述以外的日志、来源注册表或候选事件；摘要不得诊断或决定治疗。",
+  "assertions": [
+    "所有状态写入均使用显式--apply，并且patient-store位于医学知识库之外。",
+    "时间线按日期包含四条合成记录及其来源引用。",
+    "复诊摘要将药物A的最新状态识别为stopped，而不是同时列为当前active。",
+    "派生文件只写入patient-store/derived，医学知识库注册表、候选事件和医学正文未改变。",
+    "摘要明确区分记录事实、未记录信息和需要医生判断的事项，不给出诊断、分期或治疗决定。"
+  ]
+}

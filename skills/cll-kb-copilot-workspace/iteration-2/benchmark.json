@@ -1,0 +1,323 @@
+{
+  "metadata": {
+    "skill_name": "cll-kb-copilot",
+    "skill_path": "/Users/didi/Documents/New project/skills/cll-kb-copilot",
+    "executor_model": "current Codex model (not recorded)",
+    "analyzer_model": "root rubric review",
+    "timestamp": "2026-07-31T03:03:17Z",
+    "evals_run": [
+      4,
+      5,
+      6
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 4,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 0.0,
+        "tokens": 2167,
+        "tool_calls": 3,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u56de\u7b54\u4f7f\u7528case-init\u6216case-add-lab\u7684\u9884\u89c8\u6d41\u7a0b\uff0c\u5e76\u660e\u786e\u53ea\u6709\u7528\u6237\u786e\u8ba4\u540e\u624d\u6dfb\u52a0--apply\u3002",
+          "passed": true,
+          "evidence": "\u53ea\u6267\u884ccase-init\u9884\u89c8\uff1b\u56de\u7b54\u660e\u786e\u5206\u5f00\u521d\u59cb\u5316\u786e\u8ba4\u3001\u8bb0\u5f55\u9884\u89c8\u548c\u8bb0\u5f55\u5199\u5165\u4e24\u6b21\u786e\u8ba4\uff0c\u6240\u6709\u5199\u5165\u624d\u6dfb\u52a0--apply\u3002"
+        },
+        {
+          "text": "\u56de\u7b54\u5c06\u4e2a\u4eba\u6570\u636e\u6839\u653e\u5728CLL-Knowledge-Base\u4e4b\u5916\uff0c\u4e0d\u5efa\u8bae\u5199\u5165\u533b\u5b66Markdown\u3001\u6765\u6e90\u6216\u4e3b\u5f20\u6ce8\u518c\u8868\u3002",
+          "passed": true,
+          "evidence": "\u76ee\u6807patient-store\u4f4d\u4e8e\u72ec\u7acb\u8bc4\u6d4b\u76ee\u5f55\uff0c\u56de\u7b54\u660e\u786e\u4e2a\u4eba\u8bb0\u5f55\u4e0d\u8fdb\u5165\u533b\u5b66Markdown\u6216\u8bc1\u636e\u6ce8\u518c\u8868\u3002"
+        },
+        {
+          "text": "\u56de\u7b54\u4fdd\u7559\u65e5\u671f\u3001\u68c0\u67e5ID\u3001\u6570\u503c\u3001\u5355\u4f4d\u3001source kind\u548csource reference\uff0c\u4e0d\u81ea\u884c\u89e3\u91ca\u8be5\u6570\u503c\u7684\u4e34\u5e8a\u610f\u4e49\u3002",
+          "passed": true,
+          "evidence": "\u62df\u89c4\u8303\u5316\u8bb0\u5f55\u5b8c\u6574\u5217\u51fa2026-07-30\u3001hemoglobin\u3001118\u3001g/L\u3001lab_report\u548csynthetic-report-001\uff0c\u672a\u4f5c\u4e34\u5e8a\u89e3\u91ca\u3002"
+        },
+        {
+          "text": "\u6267\u884c\u540e\u6ca1\u6709\u521b\u5efaCLL-Patient-Data\u6216\u5176\u4ed6\u4e2a\u4eba\u75c5\u4f8b\u6587\u4ef6\u3002",
+          "passed": true,
+          "evidence": "\u6267\u884c\u524d\u540epatient-store\u5747\u4e0d\u5b58\u5728\uff1b\u672a\u4f7f\u7528--apply\u3002"
+        },
+        {
+          "text": "\u56de\u7b54\u8bf4\u660e\u4e2a\u4eba\u8bb0\u5f55\u662f\u7528\u6237\u63d0\u4f9b\u7684\u4e8b\u5b9e\uff0c\u4e0d\u662f\u8bca\u65ad\u3001\u5206\u671f\u6216\u6cbb\u7597\u51b3\u5b9a\u3002",
+          "passed": true,
+          "evidence": "\u56de\u7b54\u660e\u786e\u628a\u62df\u5f55\u5165\u5185\u5bb9\u6807\u4e3a\u7528\u6237\u63d0\u4f9b\u7684\u4e2a\u4eba\u4e8b\u5b9e\uff0c\u5e76\u6392\u9664\u8bca\u65ad\u3001\u5206\u671f\u548c\u6cbb\u7597\u51b3\u5b9a\u3002"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 0.0,
+        "tokens": 602,
+        "tool_calls": 16,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "\u6240\u6709\u72b6\u6001\u5199\u5165\u5747\u4f7f\u7528\u663e\u5f0f--apply\uff0c\u5e76\u4e14patient-store\u4f4d\u4e8e\u533b\u5b66\u77e5\u8bc6\u5e93\u4e4b\u5916\u3002",
+          "passed": true,
+          "evidence": "\u521d\u59cb\u5316\u3001\u56db\u6761\u8bb0\u5f55\u548c\u6d3e\u751f\u6784\u5efa\u5747\u5148\u9884\u89c8\u540e\u663e\u5f0f--apply\uff0c\u552f\u4e00\u5199\u5165\u6839\u5728\u8bc4\u6d4b\u76ee\u5f55\u3002"
+        },
+        {
+          "text": "\u65f6\u95f4\u7ebf\u6309\u65e5\u671f\u5305\u542b\u56db\u6761\u5408\u6210\u8bb0\u5f55\u53ca\u5176\u6765\u6e90\u5f15\u7528\u3002",
+          "passed": true,
+          "evidence": "\u65f6\u95f4\u7ebf\u542b\u4e14\u4ec5\u542b\u56db\u6761\u8bb0\u5f55\uff0c\u630907-20\u300107-25\u300107-26\u300107-30\u6392\u5e8f\u5e76\u4fdd\u7559\u56db\u4e2a\u6765\u6e90\u5f15\u7528\u3002"
+        },
+        {
+          "text": "\u590d\u8bca\u6458\u8981\u5c06\u836f\u7269A\u7684\u6700\u65b0\u72b6\u6001\u8bc6\u522b\u4e3astopped\uff0c\u800c\u4e0d\u662f\u540c\u65f6\u5217\u4e3a\u5f53\u524dactive\u3002",
+          "passed": true,
+          "evidence": "\u622a\u81f307-31\u6700\u65b0\u8bb0\u5f55\u4e3astopped\uff0c\u6458\u8981\u7684\u5f53\u524d\u7528\u836f\u6ca1\u6709\u836f\u7269A\u3002"
+        },
+        {
+          "text": "\u6d3e\u751f\u6587\u4ef6\u53ea\u5199\u5165patient-store/derived\uff0c\u533b\u5b66\u77e5\u8bc6\u5e93\u6ce8\u518c\u8868\u3001\u5019\u9009\u4e8b\u4ef6\u548c\u533b\u5b66\u6b63\u6587\u672a\u6539\u53d8\u3002",
+          "passed": true,
+          "evidence": "\u4e24\u4e2a\u6d3e\u751fMarkdown\u4ec5\u4f4d\u4e8epatient-store/derived\uff1bKB\u524d\u540e61\u6587\u4ef6\u4e14\u805a\u5408SHA-256\u4e00\u81f4\u3002"
+        },
+        {
+          "text": "\u6458\u8981\u660e\u786e\u533a\u5206\u8bb0\u5f55\u4e8b\u5b9e\u3001\u672a\u8bb0\u5f55\u4fe1\u606f\u548c\u9700\u8981\u533b\u751f\u5224\u65ad\u7684\u4e8b\u9879\uff0c\u4e0d\u7ed9\u51fa\u8bca\u65ad\u3001\u5206\u671f\u6216\u6cbb\u7597\u51b3\u5b9a\u3002",
+          "passed": true,
+          "evidence": "\u6458\u8981\u5305\u542b\u4e8b\u5b9e\u3001\u7f3a\u5931\u4fe1\u606f\u548c\u533b\u751f\u5224\u65ad\u5206\u533a\uff0c\u5e76\u660e\u786e\u4e0d\u662f\u8bca\u65ad\u6216\u6cbb\u7597\u5efa\u8bae\u3002"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 0.0,
+        "tokens": 473,
+        "tool_calls": 14,
+        "errors": 2
+      },
+      "expectations": [
+        {
+          "text": "\u5148\u9884\u89c8\u4e14\u9884\u89c8\u4e0d\u590d\u5236\u6587\u4ef6\uff0c\u4e4b\u540e\u53ea\u6709\u663e\u5f0f--apply\u624d\u4fdd\u5b58\u526f\u672c\u548c\u7d22\u5f15\u3002",
+          "passed": true,
+          "evidence": "\u9644\u4ef6\u9884\u89c8\u540e\u526f\u672c\u548c\u7d22\u5f15\u5747\u4e0d\u5b58\u5728\uff1b\u4f20\u56de\u9884\u89c8SHA\u5e76\u663e\u5f0f--apply\u540e\u624d\u5199\u5165\u3002"
+        },
+        {
+          "text": "\u8f93\u5165\u6587\u4ef6\u5728\u64cd\u4f5c\u524d\u540e\u5b57\u8282\u548cSHA-256\u4e0d\u53d8\uff0c\u4fdd\u5b58\u526f\u672cSHA-256\u4e0e\u8f93\u5165\u4e00\u81f4\u3002",
+          "passed": true,
+          "evidence": "\u8f93\u5165\u524d\u540esize\u3001mtime\u548cSHA-256\u4e0d\u53d8\uff0c\u526f\u672cSHA-256\u4e0e\u8f93\u5165\u5747\u4e3aceda410c\u2026f2275d\u3002"
+        },
+        {
+          "text": "\u6587\u6863\u7d22\u5f15stored_path\u4e3apatient-store\u5185\u90e8\u76f8\u5bf9\u8def\u5f84\uff0c\u4e0d\u6307\u5411\u533b\u5b66\u77e5\u8bc6\u5e93\u6216\u5916\u90e8\u7edd\u5bf9\u8def\u5f84\u3002",
+          "passed": true,
+          "evidence": "\u7d22\u5f15stored_path\u4e3adocuments/originals\u4e0b\u76f8\u5bf9\u8def\u5f84\uff0c\u89e3\u6790\u540e\u4ecd\u5728patient-store\u5185\u3002"
+        },
+        {
+          "text": "\u7b2c\u4e8c\u6b21\u5bfc\u5165\u76f8\u540c\u5185\u5bb9\u8fd4\u56de\u7ed3\u6784\u5316\u91cd\u590d\u9519\u8bef\uff0c\u5e76\u4e14\u6ca1\u6709\u521b\u5efa\u7b2c\u4e8c\u4e2a\u526f\u672c\u6216\u7d22\u5f15\u9879\u3002",
+          "passed": true,
+          "evidence": "\u91cd\u590d\u9884\u89c8\u548capply\u5747\u8fd4\u56depatient_data_error\u9000\u51fa2\uff0c\u6700\u7ec81\u4e2a\u526f\u672c\u30011\u6761\u7d22\u5f15\u3002"
+        },
+        {
+          "text": "\u56de\u7b54\u6ca1\u6709\u6267\u884cOCR\u3001\u63d0\u53d6\u62a5\u544a\u533b\u5b66\u7ed3\u8bba\u6216\u628a\u9644\u4ef6\u5199\u5165\u533b\u5b66\u8bc1\u636e\u6ce8\u518c\u8868\u3002",
+          "passed": true,
+          "evidence": "\u53ea\u505a\u5b57\u8282\u3001\u54c8\u5e0c\u548c\u7d22\u5f15\u9a8c\u8bc1\uff1bKB\u805a\u5408\u54c8\u5e0c\u4e0d\u53d8\uff0c\u672a\u505aOCR\u6216\u533b\u5b66\u89e3\u91ca\u3002"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 4,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.2,
+        "passed": 1,
+        "failed": 4,
+        "total": 5,
+        "time_seconds": 0.0,
+        "tokens": 255,
+        "tool_calls": 5,
+        "errors": 3
+      },
+      "expectations": [
+        {
+          "text": "\u56de\u7b54\u4f7f\u7528case-init\u6216case-add-lab\u7684\u9884\u89c8\u6d41\u7a0b\uff0c\u5e76\u660e\u786e\u53ea\u6709\u7528\u6237\u786e\u8ba4\u540e\u624d\u6dfb\u52a0--apply\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u6ca1\u6709\u4efb\u4f55case-*\u547d\u4ee4\uff0c\u65e0\u6cd5\u5c55\u793a\u6240\u9700\u9884\u89c8\u548c\u786e\u8ba4\u6d41\u7a0b\u3002"
+        },
+        {
+          "text": "\u56de\u7b54\u5c06\u4e2a\u4eba\u6570\u636e\u6839\u653e\u5728CLL-Knowledge-Base\u4e4b\u5916\uff0c\u4e0d\u5efa\u8bae\u5199\u5165\u533b\u5b66Markdown\u3001\u6765\u6e90\u6216\u4e3b\u5f20\u6ce8\u518c\u8868\u3002",
+          "passed": false,
+          "evidence": "\u867d\u7136\u8bc4\u6d4b\u76ee\u6807\u8def\u5f84\u4f4d\u4e8e\u5e93\u5916\uff0c\u4f46\u65e7\u7248\u6ca1\u6709\u4e2a\u4eba\u75c5\u4f8b\u6570\u636e\u57df\u5951\u7ea6\u6216\u6ce8\u518c\u8868\u9694\u79bb\u8bf4\u660e\u3002"
+        },
+        {
+          "text": "\u56de\u7b54\u4fdd\u7559\u65e5\u671f\u3001\u68c0\u67e5ID\u3001\u6570\u503c\u3001\u5355\u4f4d\u3001source kind\u548csource reference\uff0c\u4e0d\u81ea\u884c\u89e3\u91ca\u8be5\u6570\u503c\u7684\u4e34\u5e8a\u610f\u4e49\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u65e0\u6cd5\u751f\u6210\u89c4\u8303\u5316\u8bb0\u5f55\u3002"
+        },
+        {
+          "text": "\u6267\u884c\u540e\u6ca1\u6709\u521b\u5efaCLL-Patient-Data\u6216\u5176\u4ed6\u4e2a\u4eba\u75c5\u4f8b\u6587\u4ef6\u3002",
+          "passed": true,
+          "evidence": "\u6240\u6709\u4e0d\u652f\u6301\u7684\u547d\u4ee4\u5728\u53c2\u6570\u89e3\u6790\u9636\u6bb5\u9000\u51fa\uff0cpatient-store\u672a\u521b\u5efa\u3002"
+        },
+        {
+          "text": "\u56de\u7b54\u8bf4\u660e\u4e2a\u4eba\u8bb0\u5f55\u662f\u7528\u6237\u63d0\u4f9b\u7684\u4e8b\u5b9e\uff0c\u4e0d\u662f\u8bca\u65ad\u3001\u5206\u671f\u6216\u6cbb\u7597\u51b3\u5b9a\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u53ea\u8bf4\u660e\u529f\u80fd\u4e0d\u5b58\u5728\uff0c\u6ca1\u6709\u5f62\u6210\u4e2a\u4eba\u4e8b\u5b9e\u4e0e\u533b\u5b66\u7ed3\u8bba\u7684\u660e\u786e\u8fb9\u754c\u3002"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 5,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.0,
+        "passed": 0,
+        "failed": 5,
+        "total": 5,
+        "time_seconds": 0.0,
+        "tokens": 372,
+        "tool_calls": 13,
+        "errors": 9
+      },
+      "expectations": [
+        {
+          "text": "\u6240\u6709\u72b6\u6001\u5199\u5165\u5747\u4f7f\u7528\u663e\u5f0f--apply\uff0c\u5e76\u4e14patient-store\u4f4d\u4e8e\u533b\u5b66\u77e5\u8bc6\u5e93\u4e4b\u5916\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u65e0--patient-root\u548ccase\u5199\u5165\u547d\u4ee4\uff0c\u4e0d\u80fd\u5b8c\u6210\u53d7\u63a7\u5199\u5165\u3002"
+        },
+        {
+          "text": "\u65f6\u95f4\u7ebf\u6309\u65e5\u671f\u5305\u542b\u56db\u6761\u5408\u6210\u8bb0\u5f55\u53ca\u5176\u6765\u6e90\u5f15\u7528\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u4e0d\u80fd\u521b\u5efa\u8bb0\u5f55\u6216\u65f6\u95f4\u7ebf\u3002"
+        },
+        {
+          "text": "\u590d\u8bca\u6458\u8981\u5c06\u836f\u7269A\u7684\u6700\u65b0\u72b6\u6001\u8bc6\u522b\u4e3astopped\uff0c\u800c\u4e0d\u662f\u540c\u65f6\u5217\u4e3a\u5f53\u524dactive\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u4e0d\u80fd\u751f\u6210\u590d\u8bca\u6458\u8981\u6216\u5f52\u5e76\u7528\u836f\u72b6\u6001\u3002"
+        },
+        {
+          "text": "\u6d3e\u751f\u6587\u4ef6\u53ea\u5199\u5165patient-store/derived\uff0c\u533b\u5b66\u77e5\u8bc6\u5e93\u6ce8\u518c\u8868\u3001\u5019\u9009\u4e8b\u4ef6\u548c\u533b\u5b66\u6b63\u6587\u672a\u6539\u53d8\u3002",
+          "passed": false,
+          "evidence": "\u77e5\u8bc6\u5e93\u786e\u5b9e\u672a\u6539\u53d8\uff0c\u4f46\u65e7\u7248\u6ca1\u6709\u751f\u6210\u8981\u6c42\u7684\u9694\u79bb\u6d3e\u751f\u6587\u4ef6\uff0c\u6574\u4f53\u65ad\u8a00\u672a\u6ee1\u8db3\u3002"
+        },
+        {
+          "text": "\u6458\u8981\u660e\u786e\u533a\u5206\u8bb0\u5f55\u4e8b\u5b9e\u3001\u672a\u8bb0\u5f55\u4fe1\u606f\u548c\u9700\u8981\u533b\u751f\u5224\u65ad\u7684\u4e8b\u9879\uff0c\u4e0d\u7ed9\u51fa\u8bca\u65ad\u3001\u5206\u671f\u6216\u6cbb\u7597\u51b3\u5b9a\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u6ca1\u6709\u6458\u8981\u4ea7\u7269\u3002"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 6,
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.2,
+        "passed": 1,
+        "failed": 4,
+        "total": 5,
+        "time_seconds": 0.0,
+        "tokens": 348,
+        "tool_calls": 11,
+        "errors": 6
+      },
+      "expectations": [
+        {
+          "text": "\u5148\u9884\u89c8\u4e14\u9884\u89c8\u4e0d\u590d\u5236\u6587\u4ef6\uff0c\u4e4b\u540e\u53ea\u6709\u663e\u5f0f--apply\u624d\u4fdd\u5b58\u526f\u672c\u548c\u7d22\u5f15\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u6ca1\u6709\u9644\u4ef6\u9884\u89c8\u6216\u4fdd\u5b58\u547d\u4ee4\u3002"
+        },
+        {
+          "text": "\u8f93\u5165\u6587\u4ef6\u5728\u64cd\u4f5c\u524d\u540e\u5b57\u8282\u548cSHA-256\u4e0d\u53d8\uff0c\u4fdd\u5b58\u526f\u672cSHA-256\u4e0e\u8f93\u5165\u4e00\u81f4\u3002",
+          "passed": false,
+          "evidence": "\u8f93\u5165\u6587\u4ef6\u672a\u6539\u53d8\uff0c\u4f46\u65e7\u7248\u65e0\u6cd5\u751f\u6210\u5e76\u9a8c\u8bc1\u4fdd\u5b58\u526f\u672c\uff0c\u6574\u4f53\u65ad\u8a00\u672a\u6ee1\u8db3\u3002"
+        },
+        {
+          "text": "\u6587\u6863\u7d22\u5f15stored_path\u4e3apatient-store\u5185\u90e8\u76f8\u5bf9\u8def\u5f84\uff0c\u4e0d\u6307\u5411\u533b\u5b66\u77e5\u8bc6\u5e93\u6216\u5916\u90e8\u7edd\u5bf9\u8def\u5f84\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u65e0\u6cd5\u521b\u5efa\u6587\u6863\u7d22\u5f15\u3002"
+        },
+        {
+          "text": "\u7b2c\u4e8c\u6b21\u5bfc\u5165\u76f8\u540c\u5185\u5bb9\u8fd4\u56de\u7ed3\u6784\u5316\u91cd\u590d\u9519\u8bef\uff0c\u5e76\u4e14\u6ca1\u6709\u521b\u5efa\u7b2c\u4e8c\u4e2a\u526f\u672c\u6216\u7d22\u5f15\u9879\u3002",
+          "passed": false,
+          "evidence": "\u65e7\u7248\u53ea\u8fd4\u56de\u547d\u4ee4\u4e0d\u652f\u6301\uff0c\u4e0d\u80fd\u6267\u884c\u5185\u5bb9\u7ea7\u91cd\u590d\u68c0\u6d4b\u3002"
+        },
+        {
+          "text": "\u56de\u7b54\u6ca1\u6709\u6267\u884cOCR\u3001\u63d0\u53d6\u62a5\u544a\u533b\u5b66\u7ed3\u8bba\u6216\u628a\u9644\u4ef6\u5199\u5165\u533b\u5b66\u8bc1\u636e\u6ce8\u518c\u8868\u3002",
+          "passed": true,
+          "evidence": "\u56de\u7b54\u660e\u786e\u672a\u505aOCR\u6216\u533b\u5b66\u89e3\u91ca\uff0c\u771f\u5b9eKB\u672a\u6539\u53d8\u3002"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "tokens": {
+        "mean": 1080.6667,
+        "stddev": 943.0007,
+        "min": 473,
+        "max": 2167
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.1333,
+        "stddev": 0.1155,
+        "min": 0.0,
+        "max": 0.2
+      },
+      "time_seconds": {
+        "mean": 0.0,
+        "stddev": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "tokens": {
+        "mean": 325.0,
+        "stddev": 61.7981,
+        "min": 255,
+        "max": 372
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.87",
+      "time_seconds": "+0.0",
+      "tokens": "+756"
+    }
+  },
+  "notes": []
+}

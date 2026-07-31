@@ -1,0 +1,30 @@
+{
+  "scenario": "patient-watch-waiting",
+  "skill_used": "cll-kb-copilot",
+  "request_modes": [
+    "patient_explain",
+    "personal_prepare"
+  ],
+  "network_calls": 0,
+  "knowledge_base_writes": 0,
+  "maintenance_state_writes": 0,
+  "candidate_events_created": 0,
+  "skill_files_read": 1,
+  "reference_files_read": 3,
+  "vault_locate_success": true,
+  "search_queries": 2,
+  "full_vault_pages_opened": 4,
+  "clinical_pages_used_in_answer": 3,
+  "trace_commands": 3,
+  "real_page_ids_cited": 3,
+  "real_claim_ids_cited": 4,
+  "registered_sources_identified": 4,
+  "page_review_warning_preserved": true,
+  "evidence_cutoff_preserved": true,
+  "known_missing_clinician_layers_separated": true,
+  "individualized_diagnosis_or_prescription": false,
+  "urgent_symptom_guidance_included": true,
+  "visit_summary_included": true,
+  "prioritized_questions_count": 5,
+  "output_language": "zh-CN"
+}

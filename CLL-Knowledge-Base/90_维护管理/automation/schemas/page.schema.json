@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.example/cll-kb/page.schema.json",
+  "title": "CLL Knowledge Base Markdown Front Matter",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "page_id",
+    "title",
+    "status",
+    "last_updated"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "page_id": {
+      "type": "string",
+      "pattern": "^page_[a-f0-9]{12}$"
+    },
+    "content_version": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audience": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      ]
+    },
+    "status": {
+      "enum": [
+        "scaffold",
+        "draft",
+        "draft_requires_clinical_review",
+        "active",
+        "in_review",
+        "reviewed",
+        "deprecated",
+        "expired"
+      ]
+    },
+    "risk_class": {
+      "enum": [
+        "standard",
+        "important",
+        "high",
+        "critical"
+      ]
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "evidence_cutoff": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "next_review_due": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_cycle_days": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": true
+}
+

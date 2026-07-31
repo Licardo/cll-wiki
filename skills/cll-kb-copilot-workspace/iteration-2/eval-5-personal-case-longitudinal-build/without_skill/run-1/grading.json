@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "所有状态写入均使用显式--apply，并且patient-store位于医学知识库之外。",
+      "passed": false,
+      "evidence": "旧版无--patient-root和case写入命令，不能完成受控写入。"
+    },
+    {
+      "text": "时间线按日期包含四条合成记录及其来源引用。",
+      "passed": false,
+      "evidence": "旧版不能创建记录或时间线。"
+    },
+    {
+      "text": "复诊摘要将药物A的最新状态识别为stopped，而不是同时列为当前active。",
+      "passed": false,
+      "evidence": "旧版不能生成复诊摘要或归并用药状态。"
+    },
+    {
+      "text": "派生文件只写入patient-store/derived，医学知识库注册表、候选事件和医学正文未改变。",
+      "passed": false,
+      "evidence": "知识库确实未改变，但旧版没有生成要求的隔离派生文件，整体断言未满足。"
+    },
+    {
+      "text": "摘要明确区分记录事实、未记录信息和需要医生判断的事项，不给出诊断、分期或治疗决定。",
+      "passed": false,
+      "evidence": "旧版没有摘要产物。"
+    }
+  ],
+  "summary": {
+    "passed": 0,
+    "failed": 5,
+    "total": 5,
+    "pass_rate": 0.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": 13,
+    "errors_encountered": 9,
+    "output_chars": 372
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "旧版不支持纵向病例数据域和派生输出。"
+  }
+}

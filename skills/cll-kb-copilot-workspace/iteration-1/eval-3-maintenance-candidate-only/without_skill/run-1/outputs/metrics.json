@@ -1,0 +1,6 @@
+{
+  "tool_calls": 12,
+  "errors": 0,
+  "output_characters": 3049,
+  "notes": "Best-effort count includes read-only shell inspections, one read-only impact command, directory creation, file writes, character count, and final verification. output_characters is wc -m for response.md."
+}

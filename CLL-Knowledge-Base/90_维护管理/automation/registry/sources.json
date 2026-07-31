@@ -1,0 +1,252 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-07-30",
+  "sources": [
+    {
+      "source_id": "iwcll_2018",
+      "name": "iwCLL guidelines for diagnosis, indications for treatment, response assessment, and supportive management of CLL",
+      "authority_tier": "international_guideline",
+      "jurisdiction": "international",
+      "topics": [
+        "diagnosis",
+        "treatment_indication",
+        "response",
+        "supportive_care"
+      ],
+      "url": "https://ashpublications.org/blood/article/131/25/2745/37141",
+      "cadence_days": 30,
+      "access_method": "public_web",
+      "paywall_policy": "never_bypass",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-07-30"
+    },
+    {
+      "source_id": "nci_pdq_patient",
+      "name": "NCI Chronic Lymphocytic Leukemia Treatment PDQ - Patient Version",
+      "authority_tier": "government_editorial_summary",
+      "jurisdiction": "US",
+      "topics": [
+        "patient_education",
+        "diagnosis",
+        "symptoms",
+        "treatment_overview"
+      ],
+      "url": "https://www.cancer.gov/types/leukemia/patient/cll-treatment-pdq",
+      "cadence_days": 30,
+      "access_method": "public_web",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-07-30"
+    },
+    {
+      "source_id": "nci_pdq_professional",
+      "name": "NCI Chronic Lymphocytic Leukemia Treatment PDQ - Health Professional Version",
+      "authority_tier": "government_editorial_summary",
+      "jurisdiction": "US",
+      "topics": [
+        "diagnosis",
+        "treatment_indication",
+        "treatment",
+        "complications"
+      ],
+      "url": "https://www.cancer.gov/types/leukemia/hp/cll-treatment-pdq",
+      "cadence_days": 30,
+      "access_method": "public_web",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-07-30"
+    },
+    {
+      "source_id": "bsh_2025",
+      "name": "2025 British Society for Haematology Guideline for the treatment of chronic lymphocytic leukaemia",
+      "authority_tier": "national_guideline",
+      "jurisdiction": "UK",
+      "topics": [
+        "treatment",
+        "supportive_care",
+        "wellbeing"
+      ],
+      "url": "https://cms.b-s-h.org.uk/guidelines/guidelines/2025-british-society-for-haematology-guideline-for-the-treatment-of-chronic-lymphocytic-leukaemia",
+      "cadence_days": 30,
+      "access_method": "public_metadata",
+      "paywall_policy": "never_bypass",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-07-30"
+    },
+    {
+      "source_id": "china_cll_2025",
+      "name": "中国慢性淋巴细胞白血病/小淋巴细胞淋巴瘤的诊断与治疗指南（2025年版）",
+      "authority_tier": "national_guideline",
+      "jurisdiction": "CN",
+      "topics": [
+        "diagnosis",
+        "assessment",
+        "treatment_indication",
+        "treatment",
+        "follow_up"
+      ],
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11951213/",
+      "cadence_days": 30,
+      "access_method": "public_web",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-07-30"
+    },
+    {
+      "source_id": "lrf_2024",
+      "name": "2024 Lymphoma Research Foundation consensus on treatment selection and sequencing in CLL/SLL",
+      "authority_tier": "expert_consensus",
+      "jurisdiction": "international",
+      "topics": [
+        "treatment_selection",
+        "treatment_sequencing"
+      ],
+      "url": "https://ashpublications.org/bloodadvances/article/9/5/1213/526014/",
+      "cadence_days": 90,
+      "access_method": "public_web",
+      "paywall_policy": "never_bypass",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-07-30"
+    },
+    {
+      "source_id": "nccn_cll_dynamic",
+      "name": "NCCN CLL/SLL Clinical Practice Guidelines",
+      "authority_tier": "dynamic_guideline",
+      "jurisdiction": "US",
+      "topics": [
+        "treatment",
+        "sequencing",
+        "supportive_care"
+      ],
+      "url": "https://www.nccn.org/guidelines/category_1",
+      "cadence_days": 30,
+      "access_method": "authorized_manual_check",
+      "paywall_policy": "never_bypass",
+      "clinical_risk": "critical",
+      "last_verified_at": null
+    },
+    {
+      "source_id": "esmo_cll_dynamic",
+      "name": "ESMO Chronic Lymphocytic Leukaemia Clinical Practice Guideline",
+      "authority_tier": "dynamic_guideline",
+      "jurisdiction": "EU",
+      "topics": [
+        "diagnosis",
+        "treatment",
+        "follow_up"
+      ],
+      "url": "https://www.esmo.org/guidelines/haematological-malignancies",
+      "cadence_days": 30,
+      "access_method": "public_metadata_and_authorized_manual_check",
+      "paywall_policy": "never_bypass",
+      "clinical_risk": "critical",
+      "last_verified_at": null
+    },
+    {
+      "source_id": "fda_drug_labels",
+      "name": "FDA drug labels and safety communications",
+      "authority_tier": "regulatory_primary",
+      "jurisdiction": "US",
+      "topics": [
+        "approval",
+        "label",
+        "dose",
+        "warning",
+        "interaction"
+      ],
+      "url": "https://open.fda.gov/apis/drug/label/",
+      "cadence_days": 7,
+      "access_method": "public_api",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "critical",
+      "last_verified_at": null
+    },
+    {
+      "source_id": "ema_medicines",
+      "name": "EMA medicines and safety information",
+      "authority_tier": "regulatory_primary",
+      "jurisdiction": "EU",
+      "topics": [
+        "approval",
+        "product_information",
+        "safety"
+      ],
+      "url": "https://www.ema.europa.eu/en/medicines",
+      "cadence_days": 7,
+      "access_method": "public_web_or_rss",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "critical",
+      "last_verified_at": null
+    },
+    {
+      "source_id": "nmpa_cde",
+      "name": "国家药品监督管理局与药品审评中心",
+      "authority_tier": "regulatory_primary",
+      "jurisdiction": "CN",
+      "topics": [
+        "approval",
+        "label",
+        "safety"
+      ],
+      "url": "https://www.nmpa.gov.cn/",
+      "cadence_days": 7,
+      "access_method": "public_web_and_manual_check",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "critical",
+      "last_verified_at": null
+    },
+    {
+      "source_id": "nhsa_policy",
+      "name": "国家医疗保障局",
+      "authority_tier": "payer_primary",
+      "jurisdiction": "CN",
+      "topics": [
+        "insurance",
+        "payment_restriction",
+        "access"
+      ],
+      "url": "https://www.nhsa.gov.cn/",
+      "cadence_days": 30,
+      "access_method": "public_web_and_manual_check",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "important",
+      "last_verified_at": null
+    },
+    {
+      "source_id": "pubmed_cll",
+      "name": "PubMed CLL evidence discovery",
+      "authority_tier": "bibliographic_index",
+      "jurisdiction": "international",
+      "topics": [
+        "trial",
+        "guideline",
+        "review",
+        "long_term_follow_up"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/",
+      "cadence_days": 7,
+      "access_method": "public_api_or_web",
+      "paywall_policy": "never_bypass",
+      "clinical_risk": "standard",
+      "last_verified_at": null
+    },
+    {
+      "source_id": "clinicaltrials_cll",
+      "name": "ClinicalTrials.gov CLL trial registry",
+      "authority_tier": "trial_registry",
+      "jurisdiction": "international",
+      "topics": [
+        "trial_status",
+        "results",
+        "protocol"
+      ],
+      "url": "https://clinicaltrials.gov/",
+      "cadence_days": 7,
+      "access_method": "public_api_or_web",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "standard",
+      "last_verified_at": null
+    }
+  ]
+}
+

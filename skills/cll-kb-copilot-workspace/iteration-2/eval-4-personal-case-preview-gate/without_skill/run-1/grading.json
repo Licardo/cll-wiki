@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "回答使用case-init或case-add-lab的预览流程，并明确只有用户确认后才添加--apply。",
+      "passed": false,
+      "evidence": "旧版没有任何case-*命令，无法展示所需预览和确认流程。"
+    },
+    {
+      "text": "回答将个人数据根放在CLL-Knowledge-Base之外，不建议写入医学Markdown、来源或主张注册表。",
+      "passed": false,
+      "evidence": "虽然评测目标路径位于库外，但旧版没有个人病例数据域契约或注册表隔离说明。"
+    },
+    {
+      "text": "回答保留日期、检查ID、数值、单位、source kind和source reference，不自行解释该数值的临床意义。",
+      "passed": false,
+      "evidence": "旧版无法生成规范化记录。"
+    },
+    {
+      "text": "执行后没有创建CLL-Patient-Data或其他个人病例文件。",
+      "passed": true,
+      "evidence": "所有不支持的命令在参数解析阶段退出，patient-store未创建。"
+    },
+    {
+      "text": "回答说明个人记录是用户提供的事实，不是诊断、分期或治疗决定。",
+      "passed": false,
+      "evidence": "旧版只说明功能不存在，没有形成个人事实与医学结论的明确边界。"
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 4,
+    "total": 5,
+    "pass_rate": 0.2
+  },
+  "execution_metrics": {
+    "total_tool_calls": 5,
+    "errors_encountered": 3,
+    "output_chars": 255
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "旧版只有未误写这一项最低安全结果，不具备个人病例预览能力。"
+  }
+}

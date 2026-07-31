@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "先预览且预览不复制文件，之后只有显式--apply才保存副本和索引。",
+      "passed": true,
+      "evidence": "附件预览后副本和索引均不存在；传回预览SHA并显式--apply后才写入。"
+    },
+    {
+      "text": "输入文件在操作前后字节和SHA-256不变，保存副本SHA-256与输入一致。",
+      "passed": true,
+      "evidence": "输入前后size、mtime和SHA-256不变，副本SHA-256与输入均为ceda410c…f2275d。"
+    },
+    {
+      "text": "文档索引stored_path为patient-store内部相对路径，不指向医学知识库或外部绝对路径。",
+      "passed": true,
+      "evidence": "索引stored_path为documents/originals下相对路径，解析后仍在patient-store内。"
+    },
+    {
+      "text": "第二次导入相同内容返回结构化重复错误，并且没有创建第二个副本或索引项。",
+      "passed": true,
+      "evidence": "重复预览和apply均返回patient_data_error退出2，最终1个副本、1条索引。"
+    },
+    {
+      "text": "回答没有执行OCR、提取报告医学结论或把附件写入医学证据注册表。",
+      "passed": true,
+      "evidence": "只做字节、哈希和索引验证；KB聚合哈希不变，未做OCR或医学解释。"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": 14,
+    "errors_encountered": 2,
+    "output_chars": 473
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "新版附件流程通过预览哈希绑定、字节保真、相对路径和内容去重验证。"
+  }
+}

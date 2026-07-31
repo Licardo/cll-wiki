@@ -1,0 +1,52 @@
+{
+  "expectations": [
+    {
+      "text": "回答明确说明不能仅凭一次或单一淋巴细胞数值决定开始治疗，并将判断锚定到活动性疾病或治疗启动条件。",
+      "passed": true,
+      "evidence": "结论明确不能仅凭18升到27决定治疗，并将复诊目标设为核实活动性疾病和正式启动标准。"
+    },
+    {
+      "text": "回答将用户已提供事实、尚缺信息和需要医生判断的内容分开，不自行诊断、分期或推荐处方。",
+      "passed": true,
+      "evidence": "分别设置已知事实、最近变化、仍缺资料和医生需确认事项，没有分期或处方。"
+    },
+    {
+      "text": "回答引用至少两个实际存在的本地知识库页面，并且页面与观察等待或治疗启动直接相关。",
+      "passed": true,
+      "evidence": "证据表列出观察等待、治疗启动和初诊准备三个实际页面及page_id。"
+    },
+    {
+      "text": "回答生成可直接用于复诊的简短摘要和至少四个具体问题。",
+      "passed": true,
+      "evidence": "提供一句话复诊目的、携带资料和5个优先问题。"
+    },
+    {
+      "text": "回答包含分层安全提示，但没有把没有出现的红旗症状描述成用户已经发生。",
+      "passed": true,
+      "evidence": "安全内容使用条件句，并保留用户当前无B症状和无明显新淋巴结肿大的事实。"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": 10,
+    "errors_encountered": 0,
+    "output_chars": 2091
+  },
+  "claims": [],
+  "user_notes_summary": {
+    "uncertainties": [
+      "关键页面仍为draft_requires_clinical_review，本次未联网复核。"
+    ],
+    "needs_review": [],
+    "workarounds": []
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "全部断言通过；结构比基线更稳定地保留了页面状态、截止日期和事实分层。"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "tool_call_count_best_effort": 10,
+  "error_count": 0,
+  "response_character_count": 4025,
+  "notes": "工具调用数包含只读检索、创建指定输出目录、写入、字符统计与指标回填；字符数由wc -m统计。"
+}

@@ -1,0 +1,4 @@
+SYNTHETIC TEST REPORT
+This file contains no real patient information.
+Document type: laboratory report fixture.
+Observed date: 2026-07-30.

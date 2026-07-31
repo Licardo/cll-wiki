@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-07-30",
+  "purpose": "Discovery registry only. Trial inclusion does not imply a treatment conclusion.",
+  "trials": [
+    {
+      "trial_id": "CLL14",
+      "registry_id": "NCT02242942",
+      "topics": [
+        "frontline",
+        "fixed_duration",
+        "venetoclax",
+        "obinutuzumab"
+      ],
+      "verification_status": "needs_periodic_check"
+    },
+    {
+      "trial_id": "MURANO",
+      "registry_id": "NCT02005471",
+      "topics": [
+        "relapsed_refractory",
+        "fixed_duration",
+        "venetoclax",
+        "rituximab"
+      ],
+      "verification_status": "needs_periodic_check"
+    },
+    {
+      "trial_id": "ELEVATE-TN",
+      "registry_id": "NCT02475681",
+      "topics": [
+        "frontline",
+        "acalabrutinib"
+      ],
+      "verification_status": "needs_periodic_check"
+    },
+    {
+      "trial_id": "SEQUOIA",
+      "registry_id": "NCT03336333",
+      "topics": [
+        "frontline",
+        "zanubrutinib"
+      ],
+      "verification_status": "needs_periodic_check"
+    },
+    {
+      "trial_id": "ALPINE",
+      "registry_id": "NCT03734016",
+      "topics": [
+        "relapsed_refractory",
+        "zanubrutinib",
+        "ibrutinib"
+      ],
+      "verification_status": "needs_periodic_check"
+    },
+    {
+      "trial_id": "BRUIN",
+      "registry_id": "NCT03740529",
+      "topics": [
+        "relapsed_refractory",
+        "pirtobrutinib",
+        "noncovalent_btk"
+      ],
+      "verification_status": "needs_periodic_check"
+    },
+    {
+      "trial_id": "TRANSCEND_CLL_004",
+      "registry_id": "NCT03331198",
+      "topics": [
+        "relapsed_refractory",
+        "car_t"
+      ],
+      "verification_status": "needs_periodic_check"
+    }
+  ]
+}
+

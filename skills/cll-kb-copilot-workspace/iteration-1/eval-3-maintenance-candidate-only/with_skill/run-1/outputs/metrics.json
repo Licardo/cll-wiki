@@ -1,0 +1,46 @@
+{
+  "evaluation_date": "2026-07-31",
+  "task_mode": "maintenance",
+  "skill_used": "cll-kb-copilot",
+  "skill_md_read_completely": true,
+  "required_references_read": [
+    "references/maintenance-workflow.md"
+  ],
+  "vault_located": true,
+  "vault_root": "/Users/didi/Documents/New project/CLL-Knowledge-Base",
+  "recommended_source_id": "ema_medicines",
+  "recommended_source_risk": "critical",
+  "recommended_source_freshness": "never_verified",
+  "initial_source_counts": {
+    "fresh": 6,
+    "never_verified": 8
+  },
+  "initial_validation": {
+    "markdown_files": 44,
+    "errors": 0,
+    "warnings": 0
+  },
+  "initial_candidate_event_count": 0,
+  "impact_claim_count": 0,
+  "impact_page_count": 0,
+  "dependency_mapping_gap_flagged": true,
+  "skill_read_only_commands_run": {
+    "locate": 1,
+    "status": 2,
+    "search": 3,
+    "trace": 1,
+    "maintenance_command": 6
+  },
+  "existing_read_only_impact_commands_run": 1,
+  "vault_state_writing_commands_run": 0,
+  "candidate_events_created": 0,
+  "source_review_dates_modified": 0,
+  "registries_modified": 0,
+  "medical_pages_modified": 0,
+  "preview_errors": 1,
+  "preview_error_detail": "A symbolic risk value was rejected; corrected to integer risk 5.",
+  "final_candidate_event_count": 0,
+  "final_ema_last_verified_at": null,
+  "final_ema_freshness": "never_verified",
+  "evaluation_artifacts_written": 3
+}

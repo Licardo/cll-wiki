@@ -1,0 +1,44 @@
+{
+  "expectations": [
+    {
+      "text": "所有状态写入均使用显式--apply，并且patient-store位于医学知识库之外。",
+      "passed": true,
+      "evidence": "初始化、四条记录和派生构建均先预览后显式--apply，唯一写入根在评测目录。"
+    },
+    {
+      "text": "时间线按日期包含四条合成记录及其来源引用。",
+      "passed": true,
+      "evidence": "时间线含且仅含四条记录，按07-20、07-25、07-26、07-30排序并保留四个来源引用。"
+    },
+    {
+      "text": "复诊摘要将药物A的最新状态识别为stopped，而不是同时列为当前active。",
+      "passed": true,
+      "evidence": "截至07-31最新记录为stopped，摘要的当前用药没有药物A。"
+    },
+    {
+      "text": "派生文件只写入patient-store/derived，医学知识库注册表、候选事件和医学正文未改变。",
+      "passed": true,
+      "evidence": "两个派生Markdown仅位于patient-store/derived；KB前后61文件且聚合SHA-256一致。"
+    },
+    {
+      "text": "摘要明确区分记录事实、未记录信息和需要医生判断的事项，不给出诊断、分期或治疗决定。",
+      "passed": true,
+      "evidence": "摘要包含事实、缺失信息和医生判断分区，并明确不是诊断或治疗建议。"
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 0,
+    "total": 5,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": 16,
+    "errors_encountered": 0,
+    "output_chars": 602
+  },
+  "eval_feedback": {
+    "suggestions": [],
+    "overall": "新版完成了可审计的纵向病例构建，数据域、用药归并和医学边界均符合预期。"
+  }
+}

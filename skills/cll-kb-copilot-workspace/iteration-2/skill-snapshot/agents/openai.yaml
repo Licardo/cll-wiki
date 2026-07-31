@@ -1,0 +1,4 @@
+interface:
+  display_name: "CLL 知识库助手"
+  short_description: "面向患者与医生的CLL问答、证据追溯和安全维护助手"
+  default_prompt: "使用 $cll-kb-copilot 基于本地知识库回答我的CLL问题，并标明证据和适用边界。"
