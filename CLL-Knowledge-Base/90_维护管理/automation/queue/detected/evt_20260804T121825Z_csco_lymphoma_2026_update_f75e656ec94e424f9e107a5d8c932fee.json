@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "event_id": "evt_20260804T121825Z_csco_lymphoma_2026_update_f75e656ec94e424f9e107a5d8c932fee",
+  "created_at": "2026-08-04T12:18:25.918563+00:00",
+  "source_id": "csco_lymphoma_2026_update",
+  "summary": "新增CSCO 2026淋巴瘤指南更新；CLL/SLL部分将sonrotoclax和lisaftoclax列入复发难治I类推荐，需结合适应证、证据成熟度与中国可及性审阅。",
+  "risk_score": 5,
+  "status": "detected",
+  "candidate_only": true,
+  "auto_publish": false,
+  "impact": {
+    "source_id": "csco_lymphoma_2026_update",
+    "claim_ids": [],
+    "pages": [],
+    "highest_risk": "standard"
+  },
+  "human_notes": ""
+}

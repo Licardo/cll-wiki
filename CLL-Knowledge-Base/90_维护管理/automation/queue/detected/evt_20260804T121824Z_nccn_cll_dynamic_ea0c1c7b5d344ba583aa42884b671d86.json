@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "event_id": "evt_20260804T121824Z_nccn_cll_dynamic_ea0c1c7b5d344ba583aa42884b671d86",
+  "created_at": "2026-08-04T12:18:24.872288+00:00",
+  "source_id": "nccn_cll_dynamic",
+  "summary": "通过NCCN Guidelines Insights主文献确认CLL/SLL Version 2.2026，更新涉及既往BTKi与BCL2i后匹妥布替尼、liso-cel及Richter转化；完整动态指南仍需授权访问。",
+  "risk_score": 5,
+  "status": "detected",
+  "candidate_only": true,
+  "auto_publish": false,
+  "impact": {
+    "source_id": "nccn_cll_dynamic",
+    "claim_ids": [],
+    "pages": [],
+    "highest_risk": "standard"
+  },
+  "human_notes": ""
+}

@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-07-31",
+  "as_of": "2026-08-04",
   "counts": {
-    "fresh": 6,
-    "never_verified": 8
+    "fresh": 16,
+    "never_verified": 3
   },
   "sources": [
     {
@@ -57,9 +57,9 @@
       "source_id": "nccn_cll_dynamic",
       "name": "NCCN CLL/SLL Clinical Practice Guidelines",
       "clinical_risk": "critical",
-      "last_verified_at": null,
-      "next_verification_due": null,
-      "freshness": "never_verified"
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-09-03",
+      "freshness": "fresh"
     },
     {
       "source_id": "esmo_cll_dynamic",
@@ -73,17 +73,17 @@
       "source_id": "fda_drug_labels",
       "name": "FDA drug labels and safety communications",
       "clinical_risk": "critical",
-      "last_verified_at": null,
-      "next_verification_due": null,
-      "freshness": "never_verified"
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-11",
+      "freshness": "fresh"
     },
     {
       "source_id": "ema_medicines",
       "name": "EMA medicines and safety information",
       "clinical_risk": "critical",
-      "last_verified_at": null,
-      "next_verification_due": null,
-      "freshness": "never_verified"
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-11",
+      "freshness": "fresh"
     },
     {
       "source_id": "nmpa_cde",
@@ -97,25 +97,65 @@
       "source_id": "nhsa_policy",
       "name": "国家医疗保障局",
       "clinical_risk": "important",
-      "last_verified_at": null,
-      "next_verification_due": null,
-      "freshness": "never_verified"
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-09-03",
+      "freshness": "fresh"
     },
     {
       "source_id": "pubmed_cll",
       "name": "PubMed CLL evidence discovery",
       "clinical_risk": "standard",
-      "last_verified_at": null,
-      "next_verification_due": null,
-      "freshness": "never_verified"
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-11",
+      "freshness": "fresh"
     },
     {
       "source_id": "clinicaltrials_cll",
       "name": "ClinicalTrials.gov CLL trial registry",
       "clinical_risk": "standard",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-11",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "china_drug_trials",
+      "name": "中国药物临床试验登记与信息公示平台",
+      "clinical_risk": "standard",
       "last_verified_at": null,
       "next_verification_due": null,
       "freshness": "never_verified"
+    },
+    {
+      "source_id": "eha_cll_2026",
+      "name": "EHA Clinical Practice Guidelines for the Treatment of Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-09-03",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "csco_lymphoma_2026_update",
+      "name": "Updates of CSCO guidelines for diagnosis and treatment of lymphoma: 2026 edition",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-09-03",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "bruin_cll_322_lancet_2026",
+      "name": "Pirtobrutinib plus venetoclax with or without rituximab versus venetoclax and rituximab in relapsed or refractory CLL (BRUIN CLL-322)",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-11-02",
+      "freshness": "fresh"
+    },
+    {
+      "source_id": "orelabrutinib_frontline_phase3_2026",
+      "name": "Orelabrutinib versus chemoimmunotherapy in patients with previously untreated CLL/SLL",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-11-02",
+      "freshness": "fresh"
     }
   ]
 }

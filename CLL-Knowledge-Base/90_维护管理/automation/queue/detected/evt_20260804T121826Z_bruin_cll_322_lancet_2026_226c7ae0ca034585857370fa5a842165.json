@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "event_id": "evt_20260804T121826Z_bruin_cll_322_lancet_2026_226c7ae0ca034585857370fa5a842165",
+  "created_at": "2026-08-04T12:18:26.077136+00:00",
+  "source_id": "bruin_cll_322_lancet_2026",
+  "summary": "新增BRUIN CLL-322随机III期主论文；匹妥布替尼加维奈克拉联合方案较维奈克拉加利妥昔单抗改善PFS，但入组排除了既往非共价BTKi或维奈克拉患者。",
+  "risk_score": 4,
+  "status": "detected",
+  "candidate_only": true,
+  "auto_publish": false,
+  "impact": {
+    "source_id": "bruin_cll_322_lancet_2026",
+    "claim_ids": [],
+    "pages": [],
+    "highest_risk": "standard"
+  },
+  "human_notes": ""
+}

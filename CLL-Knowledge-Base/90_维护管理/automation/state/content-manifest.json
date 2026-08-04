@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-07-31T04:24:39.157518+00:00",
+  "generated_at": "2026-08-04T12:26:57.928522+00:00",
   "root": ".",
-  "page_count": 45,
+  "page_count": 60,
   "duplicates": [],
   "pages": {
     "page_0b2dd7218464": {
@@ -334,17 +334,33 @@
       "next_review_due": null,
       "sha256": "85734b2761ee1e5a90dd366ba97082fada704234e8c0f039bd381945b11d2ebe"
     },
+    "page_1b8bcab27f0a": {
+      "path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "title": "CLL药物可及性与研发状态",
+      "status": "draft_requires_clinical_review",
+      "risk_class": "high",
+      "source_ids": [
+        "nmpa_cde",
+        "nhsa_policy",
+        "clinicaltrials_cll"
+      ],
+      "claim_ids": [],
+      "evidence_cutoff": "2026-08-04",
+      "last_updated": "2026-08-04",
+      "next_review_due": "2026-08-18",
+      "sha256": "d7e3caad170eefe9d4ff72c3fc5c9b1daddd7c26c1997718db62582940d39955"
+    },
     "page_589bab3fb8bc": {
       "path": "70_术语与药物/README.md",
       "title": "术语与药物",
-      "status": "scaffold",
+      "status": "active",
       "risk_class": "standard",
       "source_ids": [],
       "claim_ids": [],
       "evidence_cutoff": null,
-      "last_updated": "2026-07-30",
+      "last_updated": "2026-08-04",
       "next_review_due": null,
-      "sha256": "fb73df1a16344bc0b266a8b2e653e536c8d4971153159ddb23ebdc63b90a1ef1"
+      "sha256": "b668a66e2171bcc59d9d45456b302ec93195d6f3724b829a1882f4a75138cf30"
     },
     "page_9183dafb07a7": {
       "path": "80_模板/医生决策条目模板.md",
@@ -370,6 +386,18 @@
       "next_review_due": null,
       "sha256": "e36530308c2bab3ee90112040a5b9b8fe6f0636e92a548475a4fe0248e7545ca"
     },
+    "page_f70c2bd34cf8": {
+      "path": "80_模板/每周知识库更新报告模板.md",
+      "title": "{{日期}} CLL知识库更新报告",
+      "status": "active",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "ecb2cd6f3a47912a30ab5fba53aa3fbde5d7c427ae278070849de74c363000c4"
+    },
     "page_5f256de1110c": {
       "path": "80_模板/病例推演模板.md",
       "title": "{{病例主题}}",
@@ -392,7 +420,7 @@
       "evidence_cutoff": "YYYY-MM-DD",
       "last_updated": "YYYY-MM-DD",
       "next_review_due": null,
-      "sha256": "77d77687c5a94b607bd189ae72b62a075e262274bdf2a00183239de2ac531ef9"
+      "sha256": "9329919a24b2cce68f76a41c844ed5d49b46966a9b699a44b44033d484f83ca2"
     },
     "page_cb596b8f8a02": {
       "path": "90_维护管理/CLL知识库Skill使用说明.md",
@@ -404,7 +432,7 @@
       "evidence_cutoff": null,
       "last_updated": "2026-07-31",
       "next_review_due": null,
-      "sha256": "f69a0ab313ab7da76ca1d371c297ec9ecae80fee8232d13063a07e278127f424"
+      "sha256": "783b429e92ec11504b016129053182bc20baf23d010cb0a8cdd1cd6069333c9f"
     },
     "page_a62284e77c79": {
       "path": "90_维护管理/automation/README.md",
@@ -416,7 +444,115 @@
       "evidence_cutoff": null,
       "last_updated": "2026-07-30",
       "next_review_due": null,
-      "sha256": "f9fd8243870b2d0f5f5370f4200f3ecb3d30d60e6938157720f6eb483cc8bd2d"
+      "sha256": "cb89b08b08b21ea5d057907b3120fee43dfe1309a9d920d57987dbb14e687590"
+    },
+    "page_94ce31271d0e": {
+      "path": "90_维护管理/automation/queue/detected/evt_20260804T121824Z_ema_medicines_e4f78274ca9e40c7b6d4b192e3b12201.md",
+      "title": "证据变化卡 evt_20260804T121824Z_ema_medicines_e4f78274ca9e40c7b6d4b192e3b12201",
+      "status": "in_review",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "7997ec778f26637788e4f5edd734c6571902678d9876a204e8b84f7b9bd506df"
+    },
+    "page_1a9fa4cf2123": {
+      "path": "90_维护管理/automation/queue/detected/evt_20260804T121824Z_fda_drug_labels_fce246e4fbfc4827a2304e49d563af1f.md",
+      "title": "证据变化卡 evt_20260804T121824Z_fda_drug_labels_fce246e4fbfc4827a2304e49d563af1f",
+      "status": "in_review",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "31c30cfc58b5b1c860bae93d280f1a93baa3dcae2d32ee7e9195348fec5b5227"
+    },
+    "page_c56dc6ebb7e1": {
+      "path": "90_维护管理/automation/queue/detected/evt_20260804T121824Z_nccn_cll_dynamic_ea0c1c7b5d344ba583aa42884b671d86.md",
+      "title": "证据变化卡 evt_20260804T121824Z_nccn_cll_dynamic_ea0c1c7b5d344ba583aa42884b671d86",
+      "status": "in_review",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "0ec5f9b35dd9c5bff8962e6493829f5310ab72c0a94ce3526a5be798db52f5d4"
+    },
+    "page_bad1949eee2b": {
+      "path": "90_维护管理/automation/queue/detected/evt_20260804T121825Z_csco_lymphoma_2026_update_f75e656ec94e424f9e107a5d8c932fee.md",
+      "title": "证据变化卡 evt_20260804T121825Z_csco_lymphoma_2026_update_f75e656ec94e424f9e107a5d8c932fee",
+      "status": "in_review",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "77a6386146ed586a2dd4052ca516bd04d5fa533f8225e14d6b7e114f04806edc"
+    },
+    "page_282d770b6f6a": {
+      "path": "90_维护管理/automation/queue/detected/evt_20260804T121825Z_eha_cll_2026_08a45005ba2d43c1ad996734ccd3483e.md",
+      "title": "证据变化卡 evt_20260804T121825Z_eha_cll_2026_08a45005ba2d43c1ad996734ccd3483e",
+      "status": "in_review",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "7e931eab7b2e50864c3b9e4f57a0f2d92350a86f452055cdd2f30e6c853a3004"
+    },
+    "page_2f9cf25707e8": {
+      "path": "90_维护管理/automation/queue/detected/evt_20260804T121825Z_pubmed_cll_8934a822bf834e1684f4f3e7c4be620f.md",
+      "title": "证据变化卡 evt_20260804T121825Z_pubmed_cll_8934a822bf834e1684f4f3e7c4be620f",
+      "status": "in_review",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "10473774859d64ccd26aab4c248192aca2e4c1fc7d450a5edbfdd33f4d8b831a"
+    },
+    "page_57016fd0fe3d": {
+      "path": "90_维护管理/automation/queue/detected/evt_20260804T121826Z_bruin_cll_322_lancet_2026_226c7ae0ca034585857370fa5a842165.md",
+      "title": "证据变化卡 evt_20260804T121826Z_bruin_cll_322_lancet_2026_226c7ae0ca034585857370fa5a842165",
+      "status": "in_review",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "8066d86d5b242140c25b76cca56fda9ccbdd21664edaf771a7560f8b6a1b12f8"
+    },
+    "page_b701cd40ee1f": {
+      "path": "90_维护管理/automation/queue/detected/evt_20260804T121826Z_orelabrutinib_frontline_phase3_2026_71041deef54d4ca5bcde60202563ce06.md",
+      "title": "证据变化卡 evt_20260804T121826Z_orelabrutinib_frontline_phase3_2026_71041deef54d4ca5bcde60202563ce06",
+      "status": "in_review",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "339ee9c24e12ee13f022799e6696c0e9c5bedf8a1ee2251a87b9854c08a42d81"
+    },
+    "page_d4a17a45db80": {
+      "path": "90_维护管理/automation/reports/drug-status.md",
+      "title": "CLL药物状态机器报告",
+      "status": "active",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "384e2b2fc2d618ace776a08db3622997faa8407ceb87f3927aadd86ab0c377e5"
     },
     "page_f1e2d3c4b5a6": {
       "path": "90_维护管理/automation/reports/freshness.md",
@@ -426,9 +562,9 @@
       "source_ids": [],
       "claim_ids": [],
       "evidence_cutoff": null,
-      "last_updated": "2026-07-31",
+      "last_updated": "2026-08-04",
       "next_review_due": null,
-      "sha256": "16dbcb56bdabb08f0aa81f647e19cc5825a0d2e4d163df271633c8b5c7e063a9"
+      "sha256": "21c434f4fb7dfccd666e3bd4325bdc9fd94d3bf83d2414414abcff39f11aee02"
     },
     "page_a1b2c3d4e5f6": {
       "path": "90_维护管理/automation/reports/quality-report.md",
@@ -438,9 +574,9 @@
       "source_ids": [],
       "claim_ids": [],
       "evidence_cutoff": null,
-      "last_updated": "2026-07-31",
+      "last_updated": "2026-08-04",
       "next_review_due": null,
-      "sha256": "20132935f0a1f9dba843a193a5ccf0e736b5871af9aa2abc144f4fa501b391f9"
+      "sha256": "62d49f86c3801a2a3e9f49604c84a86262cd2707047dce8c6e1d621142bc7c5c"
     },
     "page_b1c2d3e4f5a6": {
       "path": "90_维护管理/automation/reports/source-freshness.md",
@@ -450,9 +586,9 @@
       "source_ids": [],
       "claim_ids": [],
       "evidence_cutoff": null,
-      "last_updated": "2026-07-31",
+      "last_updated": "2026-08-04",
       "next_review_due": null,
-      "sha256": "0bd1e4bd808327be1b759081c14ef5ee96a5431f2b2599a744b574bdb9f3e7e5"
+      "sha256": "8d4fd95f8da30fad4c90c2dbdbed3fc81b9ec584593aaac6b55ebce9c8e7cb72"
     },
     "page_f48e606ac1d7": {
       "path": "90_维护管理/内容审核与更新机制.md",
@@ -488,7 +624,43 @@
       "evidence_cutoff": null,
       "last_updated": "2026-07-31",
       "next_review_due": null,
-      "sha256": "f23917b05f3e1d3633481d3733b7b3690721e294f75a82db4a0957d824eeb977"
+      "sha256": "911404e910db5c574dff6e92b2b2e86211937747184c2d31235288be5ea81a32"
+    },
+    "page_a804c11a2026": {
+      "path": "90_维护管理/更新记录/2026-08-04-CLL知识库更新.md",
+      "title": "2026-08-04 CLL知识库更新报告",
+      "status": "active",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "144f5b94369e89510774843beae343ec87dbba00459820368c58b5cdcae18235"
+    },
+    "page_87338d4c14b2": {
+      "path": "90_维护管理/更新记录/README.md",
+      "title": "CLL知识库更新记录",
+      "status": "active",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "bdeed02420372679226f76a17aa8b9a8989d20368202e8b180fefac41c35f100"
+    },
+    "page_4bb0f3da8f62": {
+      "path": "90_维护管理/每周手动更新流程.md",
+      "title": "CLL知识库每周手动触发更新流程",
+      "status": "active",
+      "risk_class": "important",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": null,
+      "sha256": "006698ae000d41d716002d9c3962c587581f5bd3550a1957b0450544e439a6fa"
     },
     "page_dbb800c39877": {
       "path": "90_维护管理/知识库缺口审计-2026-07-30.md",
@@ -510,9 +682,9 @@
       "source_ids": [],
       "claim_ids": [],
       "evidence_cutoff": null,
-      "last_updated": "2026-07-31",
+      "last_updated": "2026-08-04",
       "next_review_due": null,
-      "sha256": "fa1345718236b80b07bdd21f3ff9597f5b588d3d6a2345d7164d3474e19bf309"
+      "sha256": "01402628122ba85603d0145eb658d1430ad37cf1ae78decce17abb9eafba6b1e"
     },
     "page_757bfddcbcca": {
       "path": "90_维护管理/编辑规范.md",
@@ -536,7 +708,19 @@
       "evidence_cutoff": null,
       "last_updated": "2026-07-30",
       "next_review_due": null,
-      "sha256": "68b81166787e47f4a55bfd47b239b4eeef9bb7ed5457ea991143f19f45dcf64f"
+      "sha256": "a49f3bbadfaa679fd17e82da91c35a4430736208b7a870aba455cf1725e55140"
+    },
+    "page_24d459238bf3": {
+      "path": "90_维护管理/药物管理与自更新规则.md",
+      "title": "药物管理与自更新规则",
+      "status": "active",
+      "risk_class": "standard",
+      "source_ids": [],
+      "claim_ids": [],
+      "evidence_cutoff": null,
+      "last_updated": "2026-08-04",
+      "next_review_due": "2026-09-03",
+      "sha256": "e9918a288178c3c1ed73b5c37615ad3336da24dc0fc13548080823c2a9468f57"
     },
     "page_e42b5b86123f": {
       "path": "90_维护管理/证据分级规则.md",

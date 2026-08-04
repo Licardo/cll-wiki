@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "event_id": "evt_20260804T121825Z_pubmed_cll_8934a822bf834e1684f4f3e7c4be620f",
+  "created_at": "2026-08-04T12:18:25.589377+00:00",
+  "source_id": "pubmed_cll",
+  "summary": "PubMed发现并核验EHA 2026指南、NCCN v2.2026 Insights、BRUIN CLL-322 Lancet 2026及奥布替尼初治III期等高相关新文献。",
+  "risk_score": 4,
+  "status": "detected",
+  "candidate_only": true,
+  "auto_publish": false,
+  "impact": {
+    "source_id": "pubmed_cll",
+    "claim_ids": [],
+    "pages": [],
+    "highest_risk": "standard"
+  },
+  "human_notes": ""
+}

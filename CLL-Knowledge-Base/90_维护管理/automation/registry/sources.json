@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_updated": "2026-07-30",
+  "last_updated": "2026-08-04",
   "sources": [
     {
       "source_id": "iwcll_2018",
@@ -123,7 +123,12 @@
       "access_method": "authorized_manual_check",
       "paywall_policy": "never_bypass",
       "clinical_risk": "critical",
-      "last_verified_at": null
+      "last_verified_at": "2026-08-04",
+      "current_version": "2.2026",
+      "verification_url": "https://pubmed.ncbi.nlm.nih.gov/41825137/",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "changed",
+      "last_check_note": "通过NCCN Guidelines Insights主文献确认CLL/SLL Version 2.2026，更新涉及既往BTKi与BCL2i后匹妥布替尼、liso-cel及Richter转化；完整动态指南仍需授权访问。"
     },
     {
       "source_id": "esmo_cll_dynamic",
@@ -140,7 +145,10 @@
       "access_method": "public_metadata_and_authorized_manual_check",
       "paywall_policy": "never_bypass",
       "clinical_risk": "critical",
-      "last_verified_at": null
+      "last_verified_at": null,
+      "last_check_at": "2026-08-04",
+      "last_check_result": "deferred",
+      "last_check_note": "本轮未能从ESMO动态页面完整确认当前版本；EHA 2026指南说明后续欧洲年度版本由EHA负责，需下一轮人工核对ESMO页面状态。"
     },
     {
       "source_id": "fda_drug_labels",
@@ -159,7 +167,10 @@
       "access_method": "public_api",
       "paywall_policy": "not_applicable",
       "clinical_risk": "critical",
-      "last_verified_at": null
+      "last_verified_at": "2026-08-04",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "changed",
+      "last_check_note": "FDA核验确认2026-02-19批准阿可替尼联合维奈克拉用于成人CLL/SLL；同时确认匹妥布替尼已获传统批准用于既往共价BTKi治疗后的成人CLL/SLL。"
     },
     {
       "source_id": "ema_medicines",
@@ -176,7 +187,10 @@
       "access_method": "public_web_or_rss",
       "paywall_policy": "not_applicable",
       "clinical_risk": "critical",
-      "last_verified_at": null
+      "last_verified_at": "2026-08-04",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "changed",
+      "last_check_note": "EMA核验确认：阿可替尼与维奈克拉的初治CLL联合适应证信息；匹妥布替尼2026-06-25获CHMP扩大适应证积极意见但欧委会决定待定；duvelisib欧盟许可于2026-02-16因商业原因撤回。"
     },
     {
       "source_id": "nmpa_cde",
@@ -193,7 +207,10 @@
       "access_method": "public_web_and_manual_check",
       "paywall_policy": "not_applicable",
       "clinical_risk": "critical",
-      "last_verified_at": null
+      "last_verified_at": null,
+      "last_check_at": "2026-08-04",
+      "last_check_result": "deferred",
+      "last_check_note": "NMPA广泛检索及法定说明书链接本轮未能完成稳定访问；不刷新核验日期，避免把无法访问误记为无变化。"
     },
     {
       "source_id": "nhsa_policy",
@@ -210,7 +227,10 @@
       "access_method": "public_web_and_manual_check",
       "paywall_policy": "not_applicable",
       "clinical_risk": "important",
-      "last_verified_at": null
+      "last_verified_at": "2026-08-04",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "unchanged",
+      "last_check_note": "已核验2025国家医保药品目录自2026-01-01执行；2026目录形式审查仅代表进入专家评审资格，不代表纳入，本轮未发现可据此改写CLL医保状态的新最终目录。"
     },
     {
       "source_id": "pubmed_cll",
@@ -228,7 +248,10 @@
       "access_method": "public_api_or_web",
       "paywall_policy": "never_bypass",
       "clinical_risk": "standard",
-      "last_verified_at": null
+      "last_verified_at": "2026-08-04",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "changed",
+      "last_check_note": "PubMed发现并核验EHA 2026指南、NCCN v2.2026 Insights、BRUIN CLL-322 Lancet 2026及奥布替尼初治III期等高相关新文献。"
     },
     {
       "source_id": "clinicaltrials_cll",
@@ -245,8 +268,120 @@
       "access_method": "public_api_or_web",
       "paywall_policy": "not_applicable",
       "clinical_risk": "standard",
-      "last_verified_at": null
+      "last_verified_at": "2026-08-04",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "unchanged",
+      "last_check_note": "已通过ClinicalTrials.gov官方记录复核10项重点CLL试验；部分记录有2026年7月版本更新，但与2026-07-31报告相比未见总体招募状态方向性变化。"
+    },
+    {
+      "source_id": "china_drug_trials",
+      "name": "中国药物临床试验登记与信息公示平台",
+      "authority_tier": "trial_registry",
+      "jurisdiction": "CN",
+      "topics": [
+        "trial_status",
+        "china_sites",
+        "protocol"
+      ],
+      "url": "http://www.chinadrugtrials.org.cn/",
+      "cadence_days": 7,
+      "access_method": "public_web_and_manual_check",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "standard",
+      "last_verified_at": null,
+      "last_check_at": "2026-08-04",
+      "last_check_result": "deferred",
+      "last_check_note": "登记平台首页可访问，但检索结果页未能稳定返回可解析的CLL记录，无法完成记录级核验；不以ClinicalTrials.gov替代中国登记平台。"
+    },
+    {
+      "source_id": "eha_cll_2026",
+      "name": "EHA Clinical Practice Guidelines for the Treatment of Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma",
+      "authority_tier": "international_guideline",
+      "jurisdiction": "EU",
+      "topics": [
+        "treatment",
+        "sequencing",
+        "fixed_duration",
+        "supportive_care"
+      ],
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13254007/",
+      "cadence_days": 30,
+      "access_method": "public_web",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-08-04",
+      "publication_date": "2026-06-10",
+      "version_or_change_key": "2026 edition; PMID 42293463",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "changed",
+      "last_check_note": "新增EHA 2026 CLL/SLL治疗指南；涵盖限时阿可替尼加维奈克拉方案及共价BTKi后匹妥布替尼等更新，待候选审阅后再决定是否改写正式治疗页。"
+    },
+    {
+      "source_id": "csco_lymphoma_2026_update",
+      "name": "Updates of CSCO guidelines for diagnosis and treatment of lymphoma: 2026 edition",
+      "authority_tier": "national_guideline_update",
+      "jurisdiction": "CN",
+      "topics": [
+        "treatment",
+        "relapsed_refractory",
+        "targeted_therapy"
+      ],
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13343201/",
+      "cadence_days": 30,
+      "access_method": "public_web",
+      "paywall_policy": "not_applicable",
+      "clinical_risk": "critical",
+      "last_verified_at": "2026-08-04",
+      "publication_date": "2026",
+      "version_or_change_key": "CSCO 2026 lymphoma guideline update",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "changed",
+      "last_check_note": "新增CSCO 2026淋巴瘤指南更新；CLL/SLL部分将sonrotoclax和lisaftoclax列入复发难治I类推荐，需结合适应证、证据成熟度与中国可及性审阅。"
+    },
+    {
+      "source_id": "bruin_cll_322_lancet_2026",
+      "name": "Pirtobrutinib plus venetoclax with or without rituximab versus venetoclax and rituximab in relapsed or refractory CLL (BRUIN CLL-322)",
+      "authority_tier": "primary_randomized_trial",
+      "jurisdiction": "international",
+      "topics": [
+        "relapsed_refractory",
+        "pirtobrutinib",
+        "venetoclax",
+        "randomized_trial"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42425121/",
+      "cadence_days": 90,
+      "access_method": "public_metadata",
+      "paywall_policy": "never_bypass",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-08-04",
+      "publication_date": "2026-07-09",
+      "version_or_change_key": "Lancet 2026; PMID 42425121",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "changed",
+      "last_check_note": "新增BRUIN CLL-322随机III期主论文；匹妥布替尼加维奈克拉联合方案较维奈克拉加利妥昔单抗改善PFS，但入组排除了既往非共价BTKi或维奈克拉患者。"
+    },
+    {
+      "source_id": "orelabrutinib_frontline_phase3_2026",
+      "name": "Orelabrutinib versus chemoimmunotherapy in patients with previously untreated CLL/SLL",
+      "authority_tier": "primary_randomized_trial",
+      "jurisdiction": "CN",
+      "topics": [
+        "frontline",
+        "orelabrutinib",
+        "randomized_trial"
+      ],
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42402625/",
+      "cadence_days": 90,
+      "access_method": "public_metadata",
+      "paywall_policy": "never_bypass",
+      "clinical_risk": "important",
+      "last_verified_at": "2026-08-04",
+      "publication_date": "2026-07-06",
+      "version_or_change_key": "Phase 3 publication; PMID 42402625",
+      "last_check_at": "2026-08-04",
+      "last_check_result": "changed",
+      "last_check_note": "新增奥布替尼对比化学免疫治疗的初治CLL/SLL III期论文；属于治疗结论候选，尚未自动写入正式治疗页面。"
     }
   ]
 }
-

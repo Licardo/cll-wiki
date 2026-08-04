@@ -21,11 +21,13 @@ from kb_core import (  # noqa: E402
     atomic_write_text,
     assign_missing_page_ids,
     build_manifest,
+    build_drug_freshness_data,
     build_source_freshness_data,
     create_change_event,
     freshness_for_page,
     parse_front_matter,
     validate_claim_registry,
+    validate_drug_registry,
     validate_claim_alignment,
     validate_knowledge_base,
     validate_source_registry,
@@ -583,6 +585,104 @@ class FreshnessTests(unittest.TestCase):
         )
 
         self.assertEqual(result["counts"]["invalid"], 1)
+
+    def test_drug_freshness_uses_drug_review_cycle(self):
+        registry = {
+            "drugs": [
+                {
+                    "drug_id": "fresh",
+                    "last_verified_at": "2026-07-29",
+                    "review_cycle_days": 7,
+                },
+                {
+                    "drug_id": "overdue",
+                    "last_verified_at": "2026-07-01",
+                    "review_cycle_days": 7,
+                },
+            ]
+        }
+
+        result = build_drug_freshness_data(registry, date(2026, 7, 30))
+
+        self.assertEqual(result["counts"]["fresh"], 1)
+        self.assertEqual(result["counts"]["overdue"], 1)
+
+
+class DrugRegistryTests(unittest.TestCase):
+    def test_drug_registry_separates_pending_application_from_inclusion(self):
+        registry = {
+            "drugs": [
+                {
+                    "drug_id": "test_drug",
+                    "generic_name_en": "Test",
+                    "generic_name_zh": "测试药",
+                    "drug_class": "test",
+                    "page_path": "drug.md",
+                    "review_cycle_days": 14,
+                    "last_verified_at": "2026-07-30",
+                    "china_regulatory": {"status": "approved_cll"},
+                    "china_reimbursement": {
+                        "status": "application_pending"
+                    },
+                    "china_access": {"status": "restricted"},
+                    "global_development": {"status": "approved"},
+                    "china_development": {"status": "approved"},
+                    "evidence": [
+                        {
+                            "source_id": "nhsa_policy",
+                            "url": "https://example.com/source",
+                        }
+                    ],
+                }
+            ]
+        }
+
+        result = validate_drug_registry(
+            registry,
+            known_source_ids={"nhsa_policy"},
+            known_page_paths={"drug.md"},
+            today=date(2026, 7, 30),
+        )
+
+        self.assertIn(
+            "drug_pending_without_application_year",
+            {item["code"] for item in result},
+        )
+
+    def test_drug_registry_rejects_duplicate_unknown_source_and_future_date(self):
+        base = {
+            "drug_id": "duplicate",
+            "generic_name_en": "Test",
+            "generic_name_zh": "测试药",
+            "drug_class": "test",
+            "page_path": "missing.md",
+            "review_cycle_days": 0,
+            "last_verified_at": "2099-01-01",
+            "china_regulatory": {"status": "wrong"},
+            "china_reimbursement": {"status": "not_included"},
+            "china_access": {"status": "not_routine"},
+            "global_development": {"status": "phase_1"},
+            "china_development": {"status": "phase_1"},
+            "evidence": [
+                {"source_id": "missing", "url": "javascript:bad"}
+            ],
+        }
+
+        result = validate_drug_registry(
+            {"drugs": [base, copy.deepcopy(base)]},
+            known_source_ids={"known"},
+            known_page_paths={"drug.md"},
+            today=date(2026, 7, 30),
+        )
+        codes = {item["code"] for item in result}
+
+        self.assertIn("duplicate_drug_id", codes)
+        self.assertIn("drug_unknown_page", codes)
+        self.assertIn("invalid_drug_review_cycle", codes)
+        self.assertIn("future_drug_date", codes)
+        self.assertIn("invalid_china_regulatory_status", codes)
+        self.assertIn("drug_unknown_source", codes)
+        self.assertIn("invalid_drug_evidence_url", codes)
 
 
 class ImpactTests(unittest.TestCase):

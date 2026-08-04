@@ -10,7 +10,9 @@ from pathlib import Path
 from kb_access import (
     KnowledgeBaseDataError,
     build_maintenance_command,
+    drug_status_snapshot,
     find_kb_root,
+    manual_update_plan,
     maintenance_snapshot,
     search_pages,
     trace_evidence,
@@ -82,6 +84,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     status_parser = subparsers.add_parser("status")
     status_parser.add_argument("--as-of")
+
+    weekly_parser = subparsers.add_parser("weekly-update-plan")
+    weekly_parser.add_argument("--as-of")
+
+    drugs_parser = subparsers.add_parser("drugs")
+    drugs_parser.add_argument("query", nargs="?")
+    drugs_parser.add_argument("--as-of")
 
     command_parser = subparsers.add_parser("maintenance-command")
     command_parser.add_argument("action")
@@ -264,6 +273,18 @@ def run(args: argparse.Namespace) -> int:
         except ValueError as exc:
             raise ValueError("--as-of must use YYYY-MM-DD") from exc
         result = maintenance_snapshot(root, today=as_of)
+    elif args.command == "weekly-update-plan":
+        try:
+            as_of = date.fromisoformat(args.as_of) if args.as_of else None
+        except ValueError as exc:
+            raise ValueError("--as-of must use YYYY-MM-DD") from exc
+        result = manual_update_plan(root, today=as_of)
+    elif args.command == "drugs":
+        try:
+            as_of = date.fromisoformat(args.as_of) if args.as_of else None
+        except ValueError as exc:
+            raise ValueError("--as-of must use YYYY-MM-DD") from exc
+        result = drug_status_snapshot(root, query=args.query, today=as_of)
     else:
         result = build_maintenance_command(
             root,

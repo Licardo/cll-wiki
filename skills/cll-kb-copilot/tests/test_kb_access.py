@@ -18,7 +18,9 @@ from kb_access import (  # noqa: E402
     MAINTENANCE_ACTIONS,
     KnowledgeBaseDataError,
     build_maintenance_command,
+    drug_status_snapshot,
     find_kb_root,
+    manual_update_plan,
     maintenance_snapshot,
     search_pages,
     trace_evidence,
@@ -552,6 +554,115 @@ class KnowledgeBaseAccessTests(unittest.TestCase):
                     "deferred",
                 ],
             },
+        )
+
+    def test_drug_status_keeps_approval_reimbursement_and_access_separate(self) -> None:
+        self.write_json(
+            "registry/drugs.json",
+            {
+                "drugs": [
+                    {
+                        "drug_id": "pirtobrutinib",
+                        "generic_name_en": "Pirtobrutinib",
+                        "generic_name_zh": "匹妥布替尼",
+                        "aliases": ["LOXO-305"],
+                        "last_verified_at": "2026-07-30",
+                        "review_cycle_days": 14,
+                        "china_regulatory": {"status": "approved_cll"},
+                        "china_reimbursement": {
+                            "status": "application_pending"
+                        },
+                        "china_access": {"status": "restricted"},
+                        "global_development": {"status": "approved"},
+                        "china_development": {"status": "approved"},
+                    }
+                ]
+            },
+        )
+
+        result = drug_status_snapshot(
+            self.root, "LOXO-305", today=date(2026, 7, 30)
+        )
+
+        self.assertEqual(result["count"], 1)
+        drug = result["drugs"][0]
+        self.assertEqual(drug["china_regulatory"]["status"], "approved_cll")
+        self.assertEqual(
+            drug["china_reimbursement"]["status"], "application_pending"
+        )
+        self.assertTrue(result["semantics"]["application_is_not_inclusion"])
+
+    def test_manual_update_plan_is_read_only_and_has_completion_gate(self) -> None:
+        self.write_json(
+            "registry/sources.json",
+            {
+                "sources": [
+                    {
+                        "source_id": "ema_medicines",
+                        "name": "EMA",
+                        "jurisdiction": "EU",
+                        "clinical_risk": "critical",
+                        "cadence_days": 7,
+                        "last_verified_at": None,
+                        "access_method": "web",
+                        "url": "https://example.test/ema",
+                    }
+                ]
+            },
+        )
+        self.write_json(
+            "registry/drugs.json",
+            {
+                "drugs": [
+                    {
+                        "drug_id": "drug_x",
+                        "generic_name_en": "Drug X",
+                        "generic_name_zh": "药物X",
+                        "aliases": [],
+                        "last_verified_at": "2026-07-01",
+                        "review_cycle_days": 7,
+                        "china_regulatory": {"status": "needs_verification"},
+                        "china_reimbursement": {"status": "needs_verification"},
+                        "china_access": {"status": "needs_verification"},
+                        "global_development": {"status": "phase_1"},
+                        "china_development": {"status": "phase_1"},
+                    }
+                ]
+            },
+        )
+        self.write_json(
+            "state/last-validation.json",
+            {"stats": {"markdown_files": 48, "errors": 0, "warnings": 0}},
+        )
+
+        plan = manual_update_plan(self.root, today=date(2026, 8, 4))
+
+        self.assertFalse(plan["writes_state"])
+        self.assertTrue(plan["preflight"]["can_proceed"])
+        self.assertEqual(
+            plan["queues"]["sources"][0]["source_id"],
+            "ema_medicines",
+        )
+        self.assertEqual(plan["queues"]["drugs"][0]["drug_id"], "drug_x")
+        self.assertIn(
+            "clinical_trial_registry_changes",
+            plan["discovery_lanes"],
+        )
+        self.assertIn(
+            "auto-publish medical conclusions",
+            plan["authorization"]["does_not_permit"],
+        )
+        self.assertIn(
+            "validation finishes with zero errors",
+            plan["completion_gate"],
+        )
+        self.assertEqual(
+            plan["report"]["target_pattern"],
+            "90_维护管理/更新记录/2026-08-04-CLL知识库更新.md",
+        )
+        self.assertIn(
+            "manual_judgment_required",
+            plan["automation_learning_fields"],
         )
 
     def test_build_maintenance_command_marks_write_actions(self) -> None:

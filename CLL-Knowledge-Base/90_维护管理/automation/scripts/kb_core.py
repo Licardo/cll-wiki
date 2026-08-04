@@ -44,6 +44,38 @@ SOURCE_ACTION_STATUS_ORDER = {
     "never_verified": 3,
 }
 REVIEW_RESULTS = {"unchanged", "changed", "unreachable", "deferred"}
+DRUG_REGULATORY_STATUSES = {
+    "approved_cll",
+    "approved_other_indication",
+    "not_approved",
+    "investigational",
+    "needs_verification",
+}
+DRUG_REIMBURSEMENT_STATUSES = {
+    "included_cll",
+    "included_other_indication",
+    "application_pending",
+    "not_included",
+    "needs_verification",
+    "not_applicable",
+}
+DRUG_ACCESS_STATUSES = {
+    "routine",
+    "restricted",
+    "trial_only",
+    "not_routine",
+    "needs_verification",
+}
+DRUG_DEVELOPMENT_STATUSES = {
+    "approved",
+    "phase_3",
+    "phase_2",
+    "phase_1_2",
+    "phase_1",
+    "preclinical",
+    "not_active",
+    "needs_verification",
+}
 
 
 def _parse_iso_date(value: Any) -> date:
@@ -864,6 +896,158 @@ def validate_claim_registry(
     return errors
 
 
+def validate_drug_registry(
+    drugs_registry: Any,
+    known_source_ids: set[str],
+    known_page_paths: set[str],
+    today: date | None = None,
+) -> list[dict[str, str]]:
+    """Validate indication-specific drug access snapshots.
+
+    Approval, reimbursement, access and development are intentionally separate;
+    an insurance application or an active trial must never imply routine access.
+    """
+    today = today or date.today()
+    errors: list[dict[str, str]] = []
+    seen_ids: set[str] = set()
+    if not isinstance(drugs_registry, dict):
+        return [{
+            "code": "invalid_drugs_registry_root",
+            "path": "drugs.json",
+            "message": "Drug registry root must be an object.",
+        }]
+    drugs = drugs_registry.get("drugs", [])
+    if not isinstance(drugs, list):
+        return [{
+            "code": "invalid_drugs_registry",
+            "path": "drugs",
+            "message": "drugs must be an array.",
+        }]
+
+    status_fields = {
+        "china_regulatory": DRUG_REGULATORY_STATUSES,
+        "china_reimbursement": DRUG_REIMBURSEMENT_STATUSES,
+        "china_access": DRUG_ACCESS_STATUSES,
+        "global_development": DRUG_DEVELOPMENT_STATUSES,
+        "china_development": DRUG_DEVELOPMENT_STATUSES,
+    }
+    for index, drug in enumerate(drugs):
+        if not isinstance(drug, dict):
+            errors.append({
+                "code": "invalid_drug_entry",
+                "path": f"drugs[{index}]",
+                "message": "Each drug must be an object.",
+            })
+            continue
+        drug_id = drug.get("drug_id")
+        location = str(drug_id or f"drugs[{index}]")
+        for field in ("drug_id", "generic_name_en", "generic_name_zh", "drug_class"):
+            if not isinstance(drug.get(field), str) or not str(drug.get(field)).strip():
+                errors.append({
+                    "code": f"drug_missing_{field}",
+                    "path": location,
+                    "message": f"Drug has no valid {field}.",
+                })
+        if isinstance(drug_id, str) and drug_id:
+            if drug_id in seen_ids:
+                errors.append({
+                    "code": "duplicate_drug_id",
+                    "path": location,
+                    "message": f"Duplicate drug_id: {drug_id}.",
+                })
+            seen_ids.add(drug_id)
+
+        page_path = drug.get("page_path")
+        if not isinstance(page_path, str) or page_path not in known_page_paths:
+            errors.append({
+                "code": "drug_unknown_page",
+                "path": location,
+                "message": f"Drug page_path does not exist: {page_path}.",
+            })
+
+        cadence = drug.get("review_cycle_days")
+        if not isinstance(cadence, int) or isinstance(cadence, bool) or cadence <= 0:
+            errors.append({
+                "code": "invalid_drug_review_cycle",
+                "path": location,
+                "message": "review_cycle_days must be a positive integer.",
+            })
+        verified = drug.get("last_verified_at")
+        try:
+            verified_date = _parse_iso_date(verified)
+        except (ValueError, TypeError):
+            errors.append({
+                "code": "invalid_drug_date",
+                "path": location,
+                "message": f"Invalid last_verified_at: {verified}.",
+            })
+        else:
+            if verified_date > today:
+                errors.append({
+                    "code": "future_drug_date",
+                    "path": location,
+                    "message": f"last_verified_at is in the future: {verified}.",
+                })
+
+        for field, allowed in status_fields.items():
+            snapshot = drug.get(field)
+            if not isinstance(snapshot, dict):
+                errors.append({
+                    "code": f"drug_missing_{field}",
+                    "path": location,
+                    "message": f"{field} must be an object.",
+                })
+                continue
+            status = snapshot.get("status")
+            if status not in allowed:
+                errors.append({
+                    "code": f"invalid_{field}_status",
+                    "path": location,
+                    "message": f"Unsupported {field} status: {status}.",
+                })
+            if field == "china_reimbursement" and status == "application_pending":
+                if not isinstance(snapshot.get("application_year"), int):
+                    errors.append({
+                        "code": "drug_pending_without_application_year",
+                        "path": location,
+                        "message": "Pending reimbursement must record application_year.",
+                    })
+
+        evidence = drug.get("evidence", [])
+        if not isinstance(evidence, list) or not evidence:
+            errors.append({
+                "code": "drug_missing_evidence",
+                "path": location,
+                "message": "Drug must have at least one evidence record.",
+            })
+            continue
+        for evidence_index, item in enumerate(evidence):
+            evidence_path = f"{location}.evidence[{evidence_index}]"
+            if not isinstance(item, dict):
+                errors.append({
+                    "code": "invalid_drug_evidence",
+                    "path": evidence_path,
+                    "message": "Evidence must be an object.",
+                })
+                continue
+            source_id = item.get("source_id")
+            if source_id not in known_source_ids:
+                errors.append({
+                    "code": "drug_unknown_source",
+                    "path": evidence_path,
+                    "message": f"Drug evidence references unknown source_id: {source_id}.",
+                })
+            raw_url = item.get("url")
+            parsed = urlparse(str(raw_url or ""))
+            if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+                errors.append({
+                    "code": "invalid_drug_evidence_url",
+                    "path": evidence_path,
+                    "message": f"Evidence URL must be HTTP(S): {raw_url}.",
+                })
+    return errors
+
+
 def validate_claim_alignment(
     claims_registry: Any, manifest: dict[str, Any]
 ) -> list[dict[str, str]]:
@@ -1010,6 +1194,51 @@ def build_source_freshness_data(
     return {"as_of": today.isoformat(), "counts": counts, "sources": sources}
 
 
+def build_drug_freshness_data(
+    drugs_registry: Any, today: date | None = None
+) -> dict[str, Any]:
+    today = today or date.today()
+    rows: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    drugs = (
+        drugs_registry.get("drugs", [])
+        if isinstance(drugs_registry, dict)
+        else []
+    )
+    for drug in drugs:
+        if not isinstance(drug, dict):
+            continue
+        due: date | None = None
+        try:
+            verified = _parse_iso_date(drug.get("last_verified_at"))
+            due = verified + timedelta(days=int(drug.get("review_cycle_days")))
+        except (ValueError, TypeError):
+            status = "invalid"
+        else:
+            if verified > today:
+                status = "invalid"
+            elif due < today:
+                status = "overdue"
+            elif due == today:
+                status = "due"
+            else:
+                status = "fresh"
+        counts[status] = counts.get(status, 0) + 1
+        rows.append({
+            "drug_id": drug.get("drug_id"),
+            "generic_name_zh": drug.get("generic_name_zh"),
+            "generic_name_en": drug.get("generic_name_en"),
+            "last_verified_at": drug.get("last_verified_at"),
+            "next_verification_due": due.isoformat() if due else None,
+            "freshness": status,
+            "china_regulatory": copy.deepcopy(drug.get("china_regulatory", {})),
+            "china_reimbursement": copy.deepcopy(drug.get("china_reimbursement", {})),
+            "china_access": copy.deepcopy(drug.get("china_access", {})),
+            "china_development": copy.deepcopy(drug.get("china_development", {})),
+        })
+    return {"as_of": today.isoformat(), "counts": counts, "drugs": rows}
+
+
 def _source_priority_key(source: dict[str, Any]) -> tuple[int, int, str]:
     risk = str(source.get("clinical_risk", "standard"))
     freshness = str(source.get("freshness", "fresh"))
@@ -1052,7 +1281,9 @@ def build_dashboard_data(
     source_freshness: dict[str, Any],
     validation: dict[str, Any],
     events: list[dict[str, Any]],
+    drug_freshness: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
+    drug_freshness = drug_freshness or {"counts": {}, "drugs": []}
     actionable_sources = [
         copy.deepcopy(source)
         for source in source_freshness.get("sources", [])
@@ -1087,6 +1318,19 @@ def build_dashboard_data(
     warning_count = int(validation_stats.get("warnings", 0))
     page_counts = page_freshness.get("counts", {})
     source_counts = source_freshness.get("counts", {})
+    drug_counts = drug_freshness.get("counts", {})
+    actionable_drugs = [
+        copy.deepcopy(drug)
+        for drug in drug_freshness.get("drugs", [])
+        if isinstance(drug, dict)
+        and drug.get("freshness") in {"invalid", "overdue", "due"}
+    ]
+    actionable_drugs.sort(
+        key=lambda item: (
+            SOURCE_ACTION_STATUS_ORDER.get(str(item.get("freshness")), 99),
+            str(item.get("drug_id", "")),
+        )
+    )
     critical_action = any(
         source.get("clinical_risk") == "critical"
         for source in actionable_sources
@@ -1100,6 +1344,7 @@ def build_dashboard_data(
     invalid_state = (
         int(source_counts.get("invalid", 0)) > 0
         or int(page_counts.get("invalid", 0)) > 0
+        or int(drug_counts.get("invalid", 0)) > 0
     )
     if error_count or invalid_state or critical_action:
         health = "red"
@@ -1110,6 +1355,7 @@ def build_dashboard_data(
         or int(page_counts.get("overdue", 0)) > 0
         or int(page_counts.get("due", 0)) > 0
         or int(page_counts.get("unscheduled", 0)) > 0
+        or actionable_drugs
     ):
         health = "yellow"
     else:
@@ -1126,6 +1372,8 @@ def build_dashboard_data(
         },
         "page_counts": copy.deepcopy(page_counts),
         "source_counts": copy.deepcopy(source_counts),
+        "drug_counts": copy.deepcopy(drug_counts),
+        "priority_drugs": actionable_drugs[:5],
         "critical_action_count": critical_action_count,
         "priority_sources": actionable_sources[:5],
         "candidate_events": active_events,
@@ -1575,6 +1823,74 @@ def write_source_freshness_report(path: Path, freshness: dict[str, Any]) -> None
     atomic_write_text(path, "\n".join(lines) + "\n")
 
 
+def write_drug_status_report(path: Path, data: dict[str, Any]) -> None:
+    regulatory_labels = {
+        "approved_cll": "已获批CLL/SLL",
+        "approved_other_indication": "仅其他适应证获批",
+        "not_approved": "未获批",
+        "investigational": "研究阶段",
+        "needs_verification": "待核实",
+    }
+    reimbursement_labels = {
+        "included_cll": "医保覆盖CLL/SLL",
+        "included_other_indication": "仅其他适应证纳入",
+        "application_pending": "目录申报中",
+        "not_included": "未纳入",
+        "needs_verification": "待核实",
+        "not_applicable": "不适用",
+    }
+    access_labels = {
+        "routine": "常规可及",
+        "restricted": "有限制",
+        "trial_only": "仅临床试验",
+        "not_routine": "非常规可及",
+        "needs_verification": "待核实",
+    }
+    lines = [
+        "---",
+        'schema_version: "1.0"',
+        "page_id: page_d4a17a45db80",
+        'content_version: "generated"',
+        "title: CLL药物状态机器报告",
+        "audience:",
+        "  - patient",
+        "  - clinician",
+        "  - editor",
+        "status: active",
+        f"last_updated: {data['as_of']}",
+        "generated: true",
+        "---",
+        "",
+        "# CLL药物状态机器报告",
+        "",
+        "> [!warning] 先看适应证和日期",
+        "> 获批、医保、医院可获得和临床试验是四件不同的事。医保申报中不等于已经纳入目录。",
+        "",
+        f"- 数据截止：{data['as_of']}",
+        "- 正式患者/医生页面：[[../../../70_术语与药物/CLL药物可及性与研发状态|CLL药物可及性与研发状态]]",
+        "",
+        "| 药物 | 中国CLL获批 | 国家医保CLL支付 | 中国可及性 | 下次核实 |",
+        "|---|---|---|---|---|",
+    ]
+    for drug in sorted(data.get("drugs", []), key=lambda item: str(item.get("drug_id"))):
+        regulatory = drug.get("china_regulatory", {})
+        reimbursement = drug.get("china_reimbursement", {})
+        access = drug.get("china_access", {})
+        lines.append(
+            f"| {drug.get('generic_name_zh')}（{drug.get('generic_name_en')}） | "
+            f"{regulatory_labels.get(regulatory.get('status'), regulatory.get('status', '-'))} | "
+            f"{reimbursement_labels.get(reimbursement.get('status'), reimbursement.get('status', '-'))} | "
+            f"{access_labels.get(access.get('status'), access.get('status', '-'))} | "
+            f"{drug.get('next_verification_due') or '-'} |"
+        )
+    lines.extend([
+        "",
+        "> [!info] 更新边界",
+        "> 这个文件由注册表生成。来源发现变化时只创建候选事件，不自动改写正式医学结论。",
+    ])
+    atomic_write_text(path, "\n".join(lines) + "\n")
+
+
 def write_maintenance_dashboard(
     path: Path, dashboard: dict[str, Any]
 ) -> None:
@@ -1589,10 +1905,12 @@ def write_maintenance_dashboard(
         "green": "success",
     }
     source_counts = dashboard.get("source_counts", {})
+    drug_counts = dashboard.get("drug_counts", {})
     page_counts = dashboard.get("page_counts", {})
     validation = dashboard.get("validation", {})
     events = dashboard.get("candidate_events", [])
     priority_sources = dashboard.get("priority_sources", [])
+    priority_drugs = dashboard.get("priority_drugs", [])
     high_risk_count = int(dashboard.get("critical_action_count", 0))
     lines = [
         "---",
@@ -1625,6 +1943,14 @@ def write_maintenance_dashboard(
             )
     else:
         lines.append("当前没有到期或未核实的来源。")
+    if priority_drugs:
+        lines.extend(["", "### 到期药物状态", ""])
+        for drug in priority_drugs:
+            lines.append(
+                f"- **{drug.get('generic_name_zh') or drug.get('drug_id')}** "
+                f"— `{drug.get('freshness')}`，下次核实 "
+                f"{drug.get('next_verification_due') or '-'}"
+            )
     lines.extend(
         [
             "",
@@ -1634,6 +1960,7 @@ def write_maintenance_dashboard(
             f"- 🟠 来源从未核实：{source_counts.get('never_verified', 0)}",
             f"- 🟡 来源到期或过期：{source_counts.get('due', 0) + source_counts.get('overdue', 0)}",
             f"- 📄 页面到期或过期：{page_counts.get('due', 0) + page_counts.get('overdue', 0)}",
+            f"- 💊 药物状态到期或过期：{drug_counts.get('due', 0) + drug_counts.get('overdue', 0)}",
             f"- 📥 候选变化事件：{len(events)}",
             f"- ❌ 校验错误：{validation.get('errors', 0)}",
             f"- ⚠️ 校验警告：{validation.get('warnings', 0)}",
@@ -1652,6 +1979,7 @@ def write_maintenance_dashboard(
             '- 重新检查知识库：`python3 "CLL-Knowledge-Base/90_维护管理/automation/scripts/kb_maintain.py" run`',
             "- [[automation/reports/source-freshness|查看来源新鲜度]]",
             "- [[automation/reports/freshness|查看页面新鲜度]]",
+            "- [[automation/reports/drug-status|查看药物状态]]",
             "- [[automation/reports/quality-report|查看质量报告]]",
             "- [[知识库缺口审计-2026-07-30|查看内容缺口]]",
             "",

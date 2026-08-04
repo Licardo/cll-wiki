@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.example/cll-kb/drug.schema.json",
+  "title": "CLL Drug Status Registry Entry",
+  "type": "object",
+  "required": [
+    "drug_id",
+    "generic_name_en",
+    "generic_name_zh",
+    "drug_class",
+    "page_path",
+    "review_cycle_days",
+    "last_verified_at",
+    "china_regulatory",
+    "china_reimbursement",
+    "china_access",
+    "global_development",
+    "china_development",
+    "evidence"
+  ],
+  "properties": {
+    "drug_id": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "generic_name_en": {"type": "string", "minLength": 1},
+    "generic_name_zh": {"type": "string", "minLength": 1},
+    "review_cycle_days": {"type": "integer", "minimum": 1},
+    "last_verified_at": {"type": "string", "format": "date"},
+    "china_regulatory": {"$ref": "#/$defs/regulatory"},
+    "china_reimbursement": {"$ref": "#/$defs/reimbursement"},
+    "china_access": {"$ref": "#/$defs/access"},
+    "global_development": {"$ref": "#/$defs/development"},
+    "china_development": {"$ref": "#/$defs/development"},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/evidence"}
+    }
+  },
+  "$defs": {
+    "regulatory": {
+      "type": "object",
+      "required": ["status", "summary"],
+      "properties": {"status": {"enum": ["approved_cll", "approved_other_indication", "not_approved", "investigational", "needs_verification"]}}
+    },
+    "reimbursement": {
+      "type": "object",
+      "required": ["status", "summary"],
+      "properties": {"status": {"enum": ["included_cll", "included_other_indication", "application_pending", "not_included", "needs_verification", "not_applicable"]}}
+    },
+    "access": {
+      "type": "object",
+      "required": ["status", "summary"],
+      "properties": {"status": {"enum": ["routine", "restricted", "trial_only", "not_routine", "needs_verification"]}}
+    },
+    "development": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {"status": {"enum": ["approved", "phase_3", "phase_2", "phase_1_2", "phase_1", "preclinical", "not_active", "needs_verification"]}}
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["source_id", "url", "verified_at", "supports"],
+      "properties": {
+        "source_id": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "verified_at": {"type": "string", "format": "date"},
+        "supports": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
+    }
+  },
+  "additionalProperties": true
+}

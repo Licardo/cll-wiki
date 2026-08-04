@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "event_id": "evt_20260804T121825Z_eha_cll_2026_08a45005ba2d43c1ad996734ccd3483e",
+  "created_at": "2026-08-04T12:18:25.747079+00:00",
+  "source_id": "eha_cll_2026",
+  "summary": "新增EHA 2026 CLL/SLL治疗指南；涵盖限时阿可替尼加维奈克拉方案及共价BTKi后匹妥布替尼等更新，待候选审阅后再决定是否改写正式治疗页。",
+  "risk_score": 5,
+  "status": "detected",
+  "candidate_only": true,
+  "auto_publish": false,
+  "impact": {
+    "source_id": "eha_cll_2026",
+    "claim_ids": [],
+    "pages": [],
+    "highest_risk": "standard"
+  },
+  "human_notes": ""
+}

@@ -1,5 +1,7 @@
 # Maintenance workflow
 
+For an explicit whole-knowledge-base update such as `更新知识库`, also read `references/weekly-update-workflow.md` and execute that workflow. For a single-source check or maintenance question, continue with the rules below.
+
 ## Read-only first
 
 Run:
@@ -29,6 +31,8 @@ Only execute the underlying maintenance CLI when the user explicitly asks to run
 | `validate`/`freshness`/`dashboard`/`run` | Yes | Regenerate state or reports |
 | `review-source` | Yes | Record a review attempt/result |
 | `event` | Yes | Create candidate JSON and Markdown card |
+
+`weekly-update-plan` is a separate read-only Skill command. It builds the session queue, discovery lanes, authorization boundary, completion gate, report path, and automation-learning fields; it does not fetch the internet or write state.
 
 ## Review semantics
 

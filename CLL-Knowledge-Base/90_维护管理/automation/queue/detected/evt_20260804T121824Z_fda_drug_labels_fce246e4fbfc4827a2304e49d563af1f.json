@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "event_id": "evt_20260804T121824Z_fda_drug_labels_fce246e4fbfc4827a2304e49d563af1f",
+  "created_at": "2026-08-04T12:18:24.716736+00:00",
+  "source_id": "fda_drug_labels",
+  "summary": "FDA核验确认2026-02-19批准阿可替尼联合维奈克拉用于成人CLL/SLL；同时确认匹妥布替尼已获传统批准用于既往共价BTKi治疗后的成人CLL/SLL。",
+  "risk_score": 4,
+  "status": "detected",
+  "candidate_only": true,
+  "auto_publish": false,
+  "impact": {
+    "source_id": "fda_drug_labels",
+    "claim_ids": [],
+    "pages": [],
+    "highest_risk": "standard"
+  },
+  "human_notes": ""
+}

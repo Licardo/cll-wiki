@@ -64,6 +64,7 @@ Skill会直接展示功能列表，并为每项功能提供一个简短示例。
 - “医生模式：请按治疗指征、TP53、合并症和中国落地整理决策框架。”
 - “这条结论对应哪个页面、claim和source？”
 - “今天应该优先核验哪个来源？”
+- “更新知识库。”（执行一次完整周更并生成报告）
 - “发现指南变化后，怎样建立候选事件但不发布正文？”
 - “把这次血常规、症状和用药记录到个人病例，并生成复诊摘要。”
 - “保留这份原始报告并建立本地附件索引。”
@@ -77,6 +78,7 @@ python3 "skills/cll-kb-copilot/scripts/cll_kb.py" locate
 python3 "skills/cll-kb-copilot/scripts/cll_kb.py" search "观察等待 治疗指征" --audience patient
 python3 "skills/cll-kb-copilot/scripts/cll_kb.py" trace CLL-TREAT-START-001
 python3 "skills/cll-kb-copilot/scripts/cll_kb.py" status
+python3 "skills/cll-kb-copilot/scripts/cll_kb.py" weekly-update-plan
 ```
 
 普通检索会在读取正文前排除`personal_data: true`页面。只有用户明确要求分析自己的情况或准备复诊时，才使用：
@@ -170,10 +172,10 @@ python3 "skills/cll-kb-copilot/scripts/cll_kb.py" \
 
 最初发布版有20项确定性单元测试，并完成过Critical 0、Important 0的终审、打包和安装验证。
 
-当前工作区共有52项Skill测试，全部通过；其中31项病例测试覆盖数据域隔离（含大小写路径别名）、默认预览、禁止建库时不隐式初始化、日期与单位、稳定ID与重复、深层重初始化、权限、损坏数据失败关闭、根路径和子路径symlink、附件预览哈希绑定及存在性/大小/SHA-256、同日用药及停药日期冲突和可重建摘要；新增1项空调用功能菜单契约测试。知识库自动化34项亦全部通过。
+当前工作区共有58项Skill测试，全部通过；覆盖个人病例数据隔离与预览门禁、证据检索、药物分层状态、空调用功能菜单，以及“更新知识库”周更执行契约和只读计划。知识库自动化37项亦全部通过。
 
 个人病例新增3个对照场景、15项断言：新版通过15/15，旧版通过2/15。最终独立复审为Critical 0、Important 0。
 
-当前版本已重新打包为`skills/dist/cll-kb-copilot.skill`并同步到个人安装目录；安装版52项测试、空调用交互契约、只预览不建目录和源码一致性均已验证通过。
+当前版本已重新打包为`skills/dist/cll-kb-copilot.skill`并同步到个人安装目录；安装版58项测试、Skill官方结构校验、周更计划、只预览不建目录和源码一致性均已验证通过。
 
 详细评测产物保存在工作区`skills/cll-kb-copilot-workspace/`，不放入Obsidian库，避免污染医学页面清单。

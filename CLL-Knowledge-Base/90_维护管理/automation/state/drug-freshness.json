@@ -1,0 +1,314 @@
+{
+  "as_of": "2026-08-04",
+  "counts": {
+    "fresh": 12
+  },
+  "drugs": [
+    {
+      "drug_id": "ibrutinib",
+      "generic_name_zh": "伊布替尼",
+      "generic_name_en": "Ibrutinib",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-09-03",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "approved_cll",
+        "summary": "中国已获批成人CLL/SLL；医保材料记载2017年首次上市、2018年扩展至一线。"
+      },
+      "china_reimbursement": {
+        "status": "included_cll",
+        "catalog_year": 2025,
+        "summary": "国家医保官方申报材料记载原研胶囊CLL/SLL适应证已纳入目录。"
+      },
+      "china_access": {
+        "status": "routine",
+        "summary": "已上市且有医保覆盖；具体医院供应、双通道和地方政策需现场确认。"
+      },
+      "china_development": {
+        "status": "approved",
+        "trial_ids": []
+      }
+    },
+    {
+      "drug_id": "zanubrutinib",
+      "generic_name_zh": "泽布替尼",
+      "generic_name_en": "Zanubrutinib",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-09-03",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "approved_cll",
+        "summary": "中国已获批成人CLL/SLL。"
+      },
+      "china_reimbursement": {
+        "status": "included_cll",
+        "catalog_year": 2025,
+        "summary": "官方医保材料记载CLL/SLL适应证已纳入医保。"
+      },
+      "china_access": {
+        "status": "routine",
+        "summary": "已上市且有医保覆盖；医院供应和地方报销细则需确认。"
+      },
+      "china_development": {
+        "status": "approved",
+        "trial_ids": []
+      }
+    },
+    {
+      "drug_id": "orelabrutinib",
+      "generic_name_zh": "奥布替尼",
+      "generic_name_en": "Orelabrutinib",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-09-03",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "approved_cll",
+        "summary": "既往治疗CLL/SLL已获批；2025-04-22获批初治成人CLL/SLL。"
+      },
+      "china_reimbursement": {
+        "status": "included_cll",
+        "catalog_year": 2025,
+        "summary": "官方材料确认既往治疗CLL/SLL已覆盖；2025新增初治支付范围需结合最新目录备注执行。"
+      },
+      "china_access": {
+        "status": "restricted",
+        "summary": "已上市并纳入医保，但支付范围应按2025目录及当地经办口径核对。"
+      },
+      "china_development": {
+        "status": "approved",
+        "trial_ids": []
+      }
+    },
+    {
+      "drug_id": "acalabrutinib",
+      "generic_name_zh": "阿可替尼",
+      "generic_name_en": "Acalabrutinib",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-09-03",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "approved_cll",
+        "summary": "中国已获批成人CLL/SLL；当前片剂说明书为成人CLL/SLL单药。"
+      },
+      "china_reimbursement": {
+        "status": "included_cll",
+        "catalog_year": 2025,
+        "summary": "2025官方医保材料记载CLL/SLL已纳入医保。"
+      },
+      "china_access": {
+        "status": "restricted",
+        "summary": "剂型、医院供应以及支付范围可能不同，处方前需核对。"
+      },
+      "china_development": {
+        "status": "approved",
+        "trial_ids": []
+      }
+    },
+    {
+      "drug_id": "pirtobrutinib",
+      "generic_name_zh": "匹妥布替尼",
+      "generic_name_en": "Pirtobrutinib",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-18",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "approved_cll",
+        "summary": "截至2026年医保申报材料，已获批用于既往至少接受过含BTKi的一种系统治疗的成人CLL/SLL。"
+      },
+      "china_reimbursement": {
+        "status": "application_pending",
+        "application_year": 2026,
+        "summary": "已通过2026目录形式审查；不等于已纳入，最终目录尚未发布。"
+      },
+      "china_access": {
+        "status": "restricted",
+        "summary": "中国已上市；医保CLL支付仍在2026目录流程中，医院供应与自费渠道需确认。"
+      },
+      "china_development": {
+        "status": "approved",
+        "trial_ids": [
+          "NCT06973187"
+        ]
+      }
+    },
+    {
+      "drug_id": "venetoclax",
+      "generic_name_zh": "维奈克拉",
+      "generic_name_en": "Venetoclax",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-18",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "approved_cll",
+        "summary": "中国已获批单药用于既往至少接受过一种治疗且伴del(17p)的成人CLL/SLL。"
+      },
+      "china_reimbursement": {
+        "status": "application_pending",
+        "application_year": 2026,
+        "summary": "AML适应证已在目录；CLL/SLL支付范围在2026年申报中，尚非已纳入。"
+      },
+      "china_access": {
+        "status": "restricted",
+        "summary": "CLL适应证较窄，且需核实医院供应、TLS管理能力和支付方式。"
+      },
+      "china_development": {
+        "status": "approved",
+        "trial_ids": []
+      }
+    },
+    {
+      "drug_id": "sonrotoclax",
+      "generic_name_zh": "索托克拉",
+      "generic_name_en": "Sonrotoclax",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-18",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "approved_cll",
+        "summary": "中国已获批用于既往接受过至少含BTKi的一种系统治疗的成人CLL/SLL。"
+      },
+      "china_reimbursement": {
+        "status": "application_pending",
+        "application_year": 2026,
+        "summary": "2026基本医保目录申报中；形式审查不等于纳入。"
+      },
+      "china_access": {
+        "status": "restricted",
+        "summary": "新上市药物，实际供应、支付和TLS管理路径需向治疗中心确认。"
+      },
+      "china_development": {
+        "status": "approved",
+        "trial_ids": []
+      }
+    },
+    {
+      "drug_id": "lisaftoclax",
+      "generic_name_zh": "利沙托克拉",
+      "generic_name_en": "Lisaftoclax",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-11",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "needs_verification",
+        "summary": "本轮未能从NMPA法定来源确认CLL/SLL上市适应证；不因CSCO推荐或III期试验推定已获批。"
+      },
+      "china_reimbursement": {
+        "status": "needs_verification",
+        "summary": "未确认CLL/SLL正式获批，亦未核实医保纳入；两者需分开核对。"
+      },
+      "china_access": {
+        "status": "trial_only",
+        "summary": "当前按研究药管理；可及性取决于试验入组条件和中心状态。"
+      },
+      "china_development": {
+        "status": "phase_3",
+        "trial_ids": [
+          "NCT06104566",
+          "NCT06319456",
+          "NCT07459608"
+        ]
+      }
+    },
+    {
+      "drug_id": "rituximab",
+      "generic_name_zh": "利妥昔单抗",
+      "generic_name_en": "Rituximab",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-11-02",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "approved_cll",
+        "summary": "中国说明书包括与氟达拉滨、环磷酰胺联合治疗既往未经治疗及复发/难治成人CLL。"
+      },
+      "china_reimbursement": {
+        "status": "needs_verification",
+        "catalog_year": 2025,
+        "summary": "药品本身在医保体系中使用广泛，但CLL支付边界、厂家与剂型差异仍需核对最终目录和地方执行。"
+      },
+      "china_access": {
+        "status": "routine",
+        "summary": "已上市且有多厂家产品；具体方案、院内供应和报销需确认。"
+      },
+      "china_development": {
+        "status": "approved",
+        "trial_ids": []
+      }
+    },
+    {
+      "drug_id": "obinutuzumab",
+      "generic_name_zh": "奥妥珠单抗",
+      "generic_name_en": "Obinutuzumab",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-09-03",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "needs_verification",
+        "summary": "海外CLL方案常见；本轮尚未从当前中国法定说明书确认CLL适应证。"
+      },
+      "china_reimbursement": {
+        "status": "needs_verification",
+        "catalog_year": 2025,
+        "summary": "不能因药物或其他淋巴瘤适应证进入目录而推定CLL可报销。"
+      },
+      "china_access": {
+        "status": "restricted",
+        "summary": "中国已有药品供应，但CLL使用可能涉及超说明书与支付问题，必须个案核实。"
+      },
+      "china_development": {
+        "status": "needs_verification",
+        "trial_ids": []
+      }
+    },
+    {
+      "drug_id": "bgb_16673",
+      "generic_name_zh": "BGB-16673（研发代号）",
+      "generic_name_en": "BGB-16673",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-11",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "investigational",
+        "summary": "尚无CLL常规上市适应证。"
+      },
+      "china_reimbursement": {
+        "status": "not_applicable",
+        "summary": "研究药，不适用常规医保目录判断。"
+      },
+      "china_access": {
+        "status": "trial_only",
+        "summary": "仅通过符合条件的临床试验获得，不能等同上市药。"
+      },
+      "china_development": {
+        "status": "phase_3",
+        "trial_ids": [
+          "NCT05294731",
+          "NCT06973187"
+        ]
+      }
+    },
+    {
+      "drug_id": "nx_5948",
+      "generic_name_zh": "NX-5948（研发代号）",
+      "generic_name_en": "NX-5948",
+      "last_verified_at": "2026-08-04",
+      "next_verification_due": "2026-08-11",
+      "freshness": "fresh",
+      "china_regulatory": {
+        "status": "investigational",
+        "summary": "尚无CLL常规上市适应证。"
+      },
+      "china_reimbursement": {
+        "status": "not_applicable",
+        "summary": "研究药，不适用常规医保目录判断。"
+      },
+      "china_access": {
+        "status": "not_routine",
+        "summary": "海外临床试验为主；本轮未确认中国在招中心。"
+      },
+      "china_development": {
+        "status": "needs_verification",
+        "trial_ids": []
+      }
+    }
+  ]
+}

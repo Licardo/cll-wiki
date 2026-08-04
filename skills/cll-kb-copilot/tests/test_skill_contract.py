@@ -34,6 +34,23 @@ class SkillInteractionContractTests(unittest.TestCase):
 
         self.assertGreaterEqual(contract.count("示例："), 7)
 
+    def test_explicit_update_request_executes_weekly_workflow(self) -> None:
+        skill = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+        maintenance = (
+            SKILL_ROOT / "references" / "maintenance-workflow.md"
+        ).read_text(encoding="utf-8")
+        weekly = (
+            SKILL_ROOT / "references" / "weekly-update-workflow.md"
+        ).read_text(encoding="utf-8")
+
+        self.assertIn("weekly-update-workflow.md", skill)
+        self.assertIn("weekly-update-plan", skill)
+        self.assertIn("Do not stop after describing a plan", skill)
+        self.assertIn("更新知识库", maintenance)
+        self.assertIn("This is an execution request", weekly)
+        self.assertIn("candidate-only", weekly)
+        self.assertIn("automation-learning", weekly)
+
 
 if __name__ == "__main__":
     unittest.main()

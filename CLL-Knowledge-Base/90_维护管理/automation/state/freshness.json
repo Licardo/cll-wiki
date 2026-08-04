@@ -1,8 +1,8 @@
 {
-  "as_of": "2026-07-31",
+  "as_of": "2026-08-04",
   "counts": {
-    "fresh": 5,
-    "unscheduled": 3
+    "fresh": 6,
+    "unscheduled": 5
   },
   "pages": [
     {
@@ -58,6 +58,27 @@
       "page_id": "page_6562c0a707af",
       "path": "60_指南与证据/README.md",
       "title": "指南与证据",
+      "freshness": "unscheduled",
+      "next_review_due": null
+    },
+    {
+      "page_id": "page_1b8bcab27f0a",
+      "path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "title": "CLL药物可及性与研发状态",
+      "freshness": "fresh",
+      "next_review_due": "2026-08-18"
+    },
+    {
+      "page_id": "page_589bab3fb8bc",
+      "path": "70_术语与药物/README.md",
+      "title": "术语与药物",
+      "freshness": "unscheduled",
+      "next_review_due": null
+    },
+    {
+      "page_id": "page_b029148715e3",
+      "path": "README.md",
+      "title": "CLL患者与临床参考知识库",
       "freshness": "unscheduled",
       "next_review_due": null
     }

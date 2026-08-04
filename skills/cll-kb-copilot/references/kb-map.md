@@ -10,6 +10,7 @@ Use this map to choose initial search terms. Confirm actual results with the sea
 | Watch and wait | `04_观察等待/为什么确诊后不一定马上治疗.md` |
 | When to start treatment | `05_需要治疗时/哪些情况需要开始治疗.md` |
 | Treatment options | `06_治疗方案/` |
+| Drug approval, reimbursement, access, and development | `70_术语与药物/CLL药物可及性与研发状态.md`, `90_维护管理/automation/registry/drugs.json` |
 | Adverse effects and complications | `07_副作用与并发症/` |
 | Relapse | `08_复发与再次治疗/` |
 | Follow-up and daily life | `09_随访与日常生活/` |
@@ -30,4 +31,3 @@ Several modules are scaffolds. Search results must preserve status:
 - `reviewed`: clinically reviewed under the knowledge-base workflow.
 
 Do not let a polished navigation page make an unfinished module appear complete.
-

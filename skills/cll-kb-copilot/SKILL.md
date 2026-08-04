@@ -60,7 +60,8 @@ Return immediately after the overview. Continue to the workflow below only when 
    | Personal record entry, timeline, summary, or report attachment | `references/personal-case-workflow.md`, `references/safety-boundaries.md` |
    | Clinician decision framework | `references/clinical-reasoning.md`, `references/evidence-policy.md` |
    | Source or claim tracing | `references/evidence-policy.md` |
-   | Maintenance or updating | `references/maintenance-workflow.md` |
+   | Single-source maintenance or status | `references/maintenance-workflow.md` |
+   | Whole knowledge-base update / weekly update | `references/maintenance-workflow.md`, `references/weekly-update-workflow.md` |
    | Unsure where content lives | `references/kb-map.md` |
 
 4. Search before opening pages:
@@ -71,6 +72,14 @@ Return immediately after the overview. Continue to the workflow below only when 
 
    Use `--audience clinician` for professional requests. Search with two or three short concept groups if one query is too broad.
    Ordinary search excludes pages marked `personal_data: true` before their bodies are read. Use `--include-personal` only after the user has explicitly asked about their own situation or visit preparation.
+
+   For a drug approval, reimbursement, access, or development-status question, also read the structured drug snapshot directly:
+
+   ```bash
+   python3 "<skill-directory>/scripts/cll_kb.py" drugs "<通用名或研发代号>"
+   ```
+
+   Keep `china_regulatory`, `china_reimbursement`, `china_access`, `china_development`, and `global_development` separate. A reimbursement application is not inclusion, and a trial is not routine access.
 
 5. Open the highest-value pages in full. Search snippets are navigation aids, not sufficient evidence for a medical conclusion.
 
@@ -193,6 +202,14 @@ Return:
 
 ### Maintenance
 
+Treat `更新知识库`, `执行本周更新`, `跑一次周更`, and equivalent instructions as explicit authorization to execute the manual-trigger update workflow. Do not stop after describing a plan. Read `references/weekly-update-workflow.md` and begin with:
+
+```bash
+python3 "<skill-directory>/scripts/cll_kb.py" weekly-update-plan
+```
+
+This planner is read-only. The explicit update instruction permits verified maintenance-state writes and the weekly report, but never auto-publication of medical conclusions.
+
 Start with the read-only snapshot:
 
 ```bash
@@ -216,6 +233,7 @@ Keep these semantics explicit:
 - a change event has `candidate_only: true`;
 - a change event has `auto_publish: false`;
 - a candidate event does not mean the medical conclusion changed;
+- drug updates preserve indication, jurisdiction and verification date; approval, reimbursement, access and trial status are never inferred from each other;
 - do not directly edit medical pages as a side effect of source review;
 - an empty impact result may indicate a dependency-mapping gap, not absence of clinical impact.
 

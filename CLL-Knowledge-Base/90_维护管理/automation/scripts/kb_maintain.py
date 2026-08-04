@@ -11,6 +11,7 @@ from kb_core import (
     assign_missing_page_ids,
     build_dashboard_data,
     build_dependency_graph,
+    build_drug_freshness_data,
     build_freshness_data,
     build_manifest,
     build_source_freshness_data,
@@ -19,9 +20,11 @@ from kb_core import (
     select_next_source,
     validate_claim_alignment,
     validate_claim_registry,
+    validate_drug_registry,
     validate_knowledge_base,
     validate_source_registry,
     write_freshness_report,
+    write_drug_status_report,
     write_json,
     write_maintenance_dashboard,
     write_quality_report,
@@ -49,6 +52,10 @@ def load_sources() -> dict:
 
 def load_claims() -> dict:
     return load_json(REGISTRY_DIR / "claims.json")
+
+
+def load_drugs() -> dict:
+    return load_json(REGISTRY_DIR / "drugs.json")
 
 
 def load_detected_events() -> list[dict]:
@@ -100,6 +107,7 @@ def command_validate() -> int:
     try:
         sources = load_sources()
         claims = load_claims()
+        drugs = load_drugs()
     except (OSError, json.JSONDecodeError) as exc:
         result = {
             "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -143,6 +151,18 @@ def command_validate() -> int:
     )
     result["errors"].extend(validate_source_registry(sources))
     result["errors"].extend(registry_errors)
+    known_page_paths = {
+        str(item.get("path"))
+        for item in manifest.get("pages", {}).values()
+        if isinstance(item, dict) and item.get("path")
+    }
+    result["errors"].extend(
+        validate_drug_registry(
+            drugs,
+            known_source_ids=known,
+            known_page_paths=known_page_paths,
+        )
+    )
     result["errors"].extend(validate_claim_alignment(claims, manifest))
     result["stats"]["errors"] = len(result["errors"])
     write_json(STATE_DIR / "last-validation.json", result)
@@ -154,17 +174,21 @@ def command_validate() -> int:
 def command_freshness() -> int:
     freshness = build_freshness_data(KB_ROOT)
     source_freshness = build_source_freshness_data(load_sources())
+    drug_freshness = build_drug_freshness_data(load_drugs())
     write_json(STATE_DIR / "freshness.json", freshness)
     write_json(STATE_DIR / "source-freshness.json", source_freshness)
+    write_json(STATE_DIR / "drug-freshness.json", drug_freshness)
     write_freshness_report(REPORTS_DIR / "freshness.md", freshness)
     write_source_freshness_report(
         REPORTS_DIR / "source-freshness.md", source_freshness
     )
+    write_drug_status_report(REPORTS_DIR / "drug-status.md", drug_freshness)
     print(
         json.dumps(
             {
                 "pages": freshness["counts"],
                 "sources": source_freshness["counts"],
+                "drugs": drug_freshness["counts"],
             },
             ensure_ascii=False,
             indent=2,
@@ -197,12 +221,17 @@ def command_dashboard(refresh: bool = True) -> int:
         source_freshness = load_json(STATE_DIR / "source-freshness.json")
     except (OSError, json.JSONDecodeError):
         source_freshness = build_source_freshness_data(load_sources())
+    try:
+        drug_freshness = load_json(STATE_DIR / "drug-freshness.json")
+    except (OSError, json.JSONDecodeError):
+        drug_freshness = build_drug_freshness_data(load_drugs())
 
     dashboard = build_dashboard_data(
         page_freshness,
         source_freshness,
         validation,
         load_detected_events(),
+        drug_freshness,
     )
     write_maintenance_dashboard(DASHBOARD_PATH, dashboard)
     print(DASHBOARD_PATH)

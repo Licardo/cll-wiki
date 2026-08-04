@@ -1,77 +1,258 @@
 {
-  "schema_version": "1.0",
-  "last_updated": "2026-07-30",
-  "purpose": "Discovery registry only. Trial inclusion does not imply a treatment conclusion.",
+  "schema_version": "1.1",
+  "last_updated": "2026-08-04",
+  "purpose": "Discovery registry only. Trial inclusion or recruitment status does not imply treatment efficacy, eligibility, approval, or routine access.",
+  "rules": {
+    "registry_status_is_not_site_availability": true,
+    "china_site_requires_record_level_confirmation": true,
+    "unknown_is_not_recruiting": true,
+    "candidate_only_updates": true
+  },
   "trials": [
     {
       "trial_id": "CLL14",
       "registry_id": "NCT02242942",
-      "topics": [
-        "frontline",
-        "fixed_duration",
-        "venetoclax",
-        "obinutuzumab"
-      ],
+      "topics": ["frontline", "fixed_duration", "venetoclax", "obinutuzumab"],
       "verification_status": "needs_periodic_check"
     },
     {
       "trial_id": "MURANO",
       "registry_id": "NCT02005471",
-      "topics": [
-        "relapsed_refractory",
-        "fixed_duration",
-        "venetoclax",
-        "rituximab"
-      ],
+      "topics": ["relapsed_refractory", "fixed_duration", "venetoclax", "rituximab"],
       "verification_status": "needs_periodic_check"
     },
     {
       "trial_id": "ELEVATE-TN",
       "registry_id": "NCT02475681",
-      "topics": [
-        "frontline",
-        "acalabrutinib"
-      ],
+      "topics": ["frontline", "acalabrutinib"],
       "verification_status": "needs_periodic_check"
     },
     {
       "trial_id": "SEQUOIA",
       "registry_id": "NCT03336333",
-      "topics": [
-        "frontline",
-        "zanubrutinib"
-      ],
+      "topics": ["frontline", "zanubrutinib"],
       "verification_status": "needs_periodic_check"
     },
     {
       "trial_id": "ALPINE",
       "registry_id": "NCT03734016",
-      "topics": [
-        "relapsed_refractory",
-        "zanubrutinib",
-        "ibrutinib"
-      ],
+      "topics": ["relapsed_refractory", "zanubrutinib", "ibrutinib"],
       "verification_status": "needs_periodic_check"
     },
     {
       "trial_id": "BRUIN",
       "registry_id": "NCT03740529",
-      "topics": [
-        "relapsed_refractory",
-        "pirtobrutinib",
-        "noncovalent_btk"
-      ],
+      "topics": ["relapsed_refractory", "pirtobrutinib", "noncovalent_btk"],
       "verification_status": "needs_periodic_check"
     },
     {
       "trial_id": "TRANSCEND_CLL_004",
       "registry_id": "NCT03331198",
-      "topics": [
-        "relapsed_refractory",
-        "car_t"
-      ],
+      "topics": ["relapsed_refractory", "car_t"],
       "verification_status": "needs_periodic_check"
+    },
+    {
+      "trial_id": "NX-5948-301",
+      "registry_id": "NCT05131022",
+      "title_short": "NX-5948 phase 1 expansion",
+      "topics": ["relapsed_refractory", "btk_degrader", "nx_5948"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE1",
+      "enrollment": 572,
+      "china_sites": false,
+      "countries_summary": "United States and Europe; no China location in the verified record",
+      "record_last_update_posted": "2026-07-02",
+      "record_verified_month": "2026-06",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT05131022",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "NX-5948-vs-pirtobrutinib",
+      "registry_id": "NCT07516093",
+      "title_short": "NX-5948 versus pirtobrutinib phase 3",
+      "topics": ["relapsed_refractory", "btk_degrader", "nx_5948", "pirtobrutinib"],
+      "overall_status": "NOT_YET_RECRUITING",
+      "phase": "PHASE3",
+      "enrollment": 620,
+      "china_sites": null,
+      "countries_summary": "No locations posted in the verified record",
+      "record_last_update_posted": "2026-04-08",
+      "record_verified_month": "2026-04",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT07516093",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "CaDAnCe-303",
+      "registry_id": "NCT06846671",
+      "title_short": "BGB-16673 versus investigator choice phase 3",
+      "topics": ["relapsed_refractory", "btk_degrader", "bgb_16673"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE3",
+      "enrollment": 250,
+      "china_sites": false,
+      "countries_summary": "International; no China location in the verified record",
+      "record_last_update_posted": "2026-07-22",
+      "record_verified_month": "2026-06",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT06846671",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "BRUIN_CLL-322",
+      "registry_id": "NCT04965493",
+      "title_short": "Pirtobrutinib plus venetoclax-based therapy phase 3",
+      "topics": ["relapsed_refractory", "pirtobrutinib", "venetoclax", "fixed_duration"],
+      "overall_status": "ACTIVE_NOT_RECRUITING",
+      "phase": "PHASE3",
+      "enrollment": 600,
+      "china_sites": true,
+      "countries_summary": "International including China",
+      "record_last_update_posted": "2026-01-29",
+      "record_verified_month": "2026-01",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT04965493",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "CaDAnCe-304",
+      "registry_id": "NCT06973187",
+      "title_short": "BGB-16673 versus pirtobrutinib phase 3",
+      "topics": ["relapsed_refractory", "btk_degrader", "bgb_16673", "pirtobrutinib"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE3",
+      "enrollment": 500,
+      "china_sites": true,
+      "china_recruiting_site_count": 26,
+      "countries_summary": "International with 26 China recruiting locations in the verified record",
+      "record_last_update_posted": "2026-07-23",
+      "record_verified_month": "2026-07",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT06973187",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "nemtabrutinib-liso-cel",
+      "registry_id": "NCT07194980",
+      "title_short": "Nemtabrutinib plus lisocabtagene maraleucel phase 2",
+      "topics": ["relapsed_refractory", "noncovalent_btk", "car_t"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE2",
+      "enrollment": 20,
+      "china_sites": false,
+      "countries_summary": "United States only",
+      "record_last_update_posted": "2026-07-10",
+      "record_verified_month": "2026-05",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT07194980",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "CaDAnCe-101-China",
+      "registry_id": "NCT05294731",
+      "title_short": "BGB-16673 phase 1/2 in China",
+      "topics": ["relapsed_refractory", "btk_degrader", "bgb_16673", "china"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE1|PHASE2",
+      "enrollment": 146,
+      "china_sites": true,
+      "china_recruiting_site_count": 29,
+      "countries_summary": "China; 29 recruiting locations in the verified record",
+      "record_last_update_posted": "2026-04-17",
+      "record_verified_month": "2026-04",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT05294731",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "epcoritamab-venetoclax",
+      "registry_id": "NCT05791409",
+      "title_short": "Epcoritamab plus venetoclax phase 1/2",
+      "topics": ["relapsed_refractory", "bispecific_antibody", "venetoclax"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE1|PHASE2",
+      "enrollment": 112,
+      "china_sites": false,
+      "countries_summary": "Europe only in the verified record",
+      "record_last_update_posted": "2024-04-12",
+      "record_verified_month": "2024-04",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT05791409",
+      "verification_status": "verified_stale_record"
+    },
+    {
+      "trial_id": "BAFF-R-CAR-T",
+      "registry_id": "NCT06191887",
+      "title_short": "BAFF-R CAR-T phase 1",
+      "topics": ["relapsed_refractory", "car_t", "baff_r"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE1",
+      "enrollment": 27,
+      "china_sites": false,
+      "countries_summary": "United States only",
+      "record_last_update_posted": "2026-02-13",
+      "record_verified_month": "2026-02",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT06191887",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "CD19-CD20-CAR-T-China",
+      "registry_id": "NCT06503094",
+      "title_short": "CD19/CD20 CAR-T phase 1/2 in China",
+      "topics": ["relapsed_refractory", "car_t", "china"],
+      "overall_status": "UNKNOWN",
+      "last_known_status": "RECRUITING",
+      "phase": "PHASE1|PHASE2",
+      "enrollment": 80,
+      "china_sites": true,
+      "countries_summary": "One Wuhan location was listed as recruiting, but overall registry status is UNKNOWN",
+      "record_last_update_posted": "2024-07-16",
+      "record_verified_month": "2024-07",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT06503094",
+      "verification_status": "verified_status_unknown"
+    },
+    {
+      "trial_id": "GLORA",
+      "registry_id": "NCT06104566",
+      "title_short": "Lisaftoclax phase 3",
+      "topics": ["relapsed_refractory", "bcl2", "lisaftoclax"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE3",
+      "enrollment": 400,
+      "china_sites": true,
+      "countries_summary": "Global study including China",
+      "record_last_update_posted": "2026-06-18",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT06104566",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "lisaftoclax-frontline-combination",
+      "registry_id": "NCT06319456",
+      "title_short": "Lisaftoclax frontline combination phase 3",
+      "topics": ["frontline", "bcl2", "lisaftoclax", "china"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE3",
+      "china_sites": true,
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT06319456",
+      "verification_status": "verified"
+    },
+    {
+      "trial_id": "lisaftoclax-China-phase2",
+      "registry_id": "NCT07459608",
+      "title_short": "Lisaftoclax phase 2 in China",
+      "topics": ["relapsed_refractory", "bcl2", "lisaftoclax", "china"],
+      "overall_status": "RECRUITING",
+      "phase": "PHASE2",
+      "china_sites": true,
+      "countries_summary": "China; one Zhengzhou location in the verified record",
+      "last_verified_at": "2026-08-04",
+      "source_url": "https://clinicaltrials.gov/study/NCT07459608",
+      "verification_status": "verified"
     }
   ]
 }
-

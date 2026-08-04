@@ -1,0 +1,254 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-08-04",
+  "scope": "CLL/SLL indication-specific status; China-first with global development context",
+  "rules": {
+    "indication_specific": true,
+    "reimbursement_application_is_not_inclusion": true,
+    "trial_phase_is_not_china_recruitment": true,
+    "candidate_only_updates": true,
+    "auto_publish": false
+  },
+  "drugs": [
+    {
+      "drug_id": "ibrutinib",
+      "generic_name_en": "Ibrutinib",
+      "generic_name_zh": "伊布替尼",
+      "aliases": ["Imbruvica"],
+      "drug_class": "covalent BTK inhibitor",
+      "modality": "small_molecule",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 30,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "approved_cll", "summary": "中国已获批成人CLL/SLL；医保材料记载2017年首次上市、2018年扩展至一线。"},
+      "china_reimbursement": {"status": "included_cll", "catalog_year": 2025, "summary": "国家医保官方申报材料记载原研胶囊CLL/SLL适应证已纳入目录。"},
+      "china_access": {"status": "routine", "summary": "已上市且有医保覆盖；具体医院供应、双通道和地方政策需现场确认。"},
+      "global_development": {"status": "approved", "summary": "多辖区已获批；美国于2026-02-19批准阿可替尼联合维奈克拉用于成人CLL/SLL，欧盟产品信息也已包含相应初治联合方案。该范围不能自动套用到中国说明书。"},
+      "china_development": {"status": "approved", "trial_ids": []},
+      "evidence": [
+        {"source_id": "nhsa_policy", "url": "https://www.nhsa.gov.cn/attach/Ypsn2026/YPSW202600517/YPSW202600517.pdf", "verified_at": "2026-08-04", "supports": ["china_regulatory", "china_reimbursement"]}
+      ]
+    },
+    {
+      "drug_id": "zanubrutinib",
+      "generic_name_en": "Zanubrutinib",
+      "generic_name_zh": "泽布替尼",
+      "aliases": ["Brukinsa"],
+      "drug_class": "covalent BTK inhibitor",
+      "modality": "small_molecule",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 30,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "approved_cll", "summary": "中国已获批成人CLL/SLL。"},
+      "china_reimbursement": {"status": "included_cll", "catalog_year": 2025, "summary": "官方医保材料记载CLL/SLL适应证已纳入医保。"},
+      "china_access": {"status": "routine", "summary": "已上市且有医保覆盖；医院供应和地方报销细则需确认。"},
+      "global_development": {"status": "approved", "summary": "多辖区已获批。"},
+      "china_development": {"status": "approved", "trial_ids": []},
+      "evidence": [
+        {"source_id": "nhsa_policy", "url": "https://www.nhsa.gov.cn/attach/Ypsn2023/YPSN202300145/YPSN202300145-N2.pdf", "verified_at": "2026-08-04", "supports": ["china_regulatory", "china_reimbursement"]}
+      ]
+    },
+    {
+      "drug_id": "orelabrutinib",
+      "generic_name_en": "Orelabrutinib",
+      "generic_name_zh": "奥布替尼",
+      "aliases": ["宜诺凯"],
+      "drug_class": "covalent BTK inhibitor",
+      "modality": "small_molecule",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 30,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "approved_cll", "summary": "既往治疗CLL/SLL已获批；2025-04-22获批初治成人CLL/SLL。"},
+      "china_reimbursement": {"status": "included_cll", "catalog_year": 2025, "summary": "官方材料确认既往治疗CLL/SLL已覆盖；2025新增初治支付范围需结合最新目录备注执行。"},
+      "china_access": {"status": "restricted", "summary": "已上市并纳入医保，但支付范围应按2025目录及当地经办口径核对。"},
+      "global_development": {"status": "approved", "summary": "中国等辖区已获批。"},
+      "china_development": {"status": "approved", "trial_ids": []},
+      "evidence": [
+        {"source_id": "nhsa_policy", "url": "https://www.nhsa.gov.cn/attach/Ypsn2025/YPSN202500109/YPSN202500109%28PPT%29.pdf", "verified_at": "2026-08-04", "supports": ["china_regulatory", "china_reimbursement"]}
+      ]
+    },
+    {
+      "drug_id": "acalabrutinib",
+      "generic_name_en": "Acalabrutinib",
+      "generic_name_zh": "阿可替尼",
+      "aliases": ["Calquence"],
+      "drug_class": "covalent BTK inhibitor",
+      "modality": "small_molecule",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 30,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "approved_cll", "summary": "中国已获批成人CLL/SLL；当前片剂说明书为成人CLL/SLL单药。"},
+      "china_reimbursement": {"status": "included_cll", "catalog_year": 2025, "summary": "2025官方医保材料记载CLL/SLL已纳入医保。"},
+      "china_access": {"status": "restricted", "summary": "剂型、医院供应以及支付范围可能不同，处方前需核对。"},
+      "global_development": {"status": "approved", "summary": "多辖区已获批。"},
+      "china_development": {"status": "approved", "trial_ids": []},
+      "evidence": [
+        {"source_id": "nmpa_cde", "url": "https://www.nmpa.gov.cn/directory/web/nmpa/images/1707039824076019627.pdf", "verified_at": "2026-08-04", "supports": ["china_regulatory"]},
+        {"source_id": "nhsa_policy", "url": "https://www.nhsa.gov.cn/attach/Ypsn2025/YPSW202500343/YPSW202500343.pdf", "verified_at": "2026-08-04", "supports": ["china_regulatory", "china_reimbursement"]},
+        {"source_id": "fda_drug_labels", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-approves-acalabrutinib-venetoclax-chronic-lymphocytic-leukemia-or-small-lymphocytic-lymphoma", "verified_at": "2026-08-04", "supports": ["global_development"]},
+        {"source_id": "ema_medicines", "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/calquence", "verified_at": "2026-08-04", "supports": ["global_development"]}
+      ]
+    },
+    {
+      "drug_id": "pirtobrutinib",
+      "generic_name_en": "Pirtobrutinib",
+      "generic_name_zh": "匹妥布替尼",
+      "aliases": ["Jaypirca", "捷帕力", "LOXO-305"],
+      "drug_class": "non-covalent BTK inhibitor",
+      "modality": "small_molecule",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 14,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "approved_cll", "summary": "截至2026年医保申报材料，已获批用于既往至少接受过含BTKi的一种系统治疗的成人CLL/SLL。"},
+      "china_reimbursement": {"status": "application_pending", "application_year": 2026, "summary": "已通过2026目录形式审查；不等于已纳入，最终目录尚未发布。"},
+      "china_access": {"status": "restricted", "summary": "中国已上市；医保CLL支付仍在2026目录流程中，医院供应与自费渠道需确认。"},
+      "global_development": {"status": "approved", "summary": "美国已传统批准用于既往接受过共价BTKi的成人CLL/SLL；欧盟现有授权包括既往BTKi后复发/难治CLL，2026-06-25 CHMP对更广的成人CLL单药适应证给出积极意见，当时欧委会决定尚待完成。"},
+      "china_development": {"status": "approved", "trial_ids": ["NCT06973187"]},
+      "evidence": [
+        {"source_id": "nhsa_policy", "url": "https://www.nhsa.gov.cn/attach/Ypsn2026/YPSN202600065/YPSN202600065%28ppt%29.pdf", "verified_at": "2026-08-04", "supports": ["china_regulatory", "china_reimbursement"]},
+        {"source_id": "clinicaltrials_cll", "url": "https://clinicaltrials.gov/study/NCT06973187", "verified_at": "2026-08-04", "supports": ["china_development"]},
+        {"source_id": "fda_drug_labels", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/oncology-cancerhematologic-malignancies-approval-notifications", "verified_at": "2026-08-04", "supports": ["global_development"]},
+        {"source_id": "ema_medicines", "url": "https://www.ema.europa.eu/en/medicines/human/variation/jaypirca", "verified_at": "2026-08-04", "supports": ["global_development"]}
+      ]
+    },
+    {
+      "drug_id": "venetoclax",
+      "generic_name_en": "Venetoclax",
+      "generic_name_zh": "维奈克拉",
+      "aliases": ["Venclexta", "唯可来"],
+      "drug_class": "BCL-2 inhibitor",
+      "modality": "small_molecule",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 14,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "approved_cll", "summary": "中国已获批单药用于既往至少接受过一种治疗且伴del(17p)的成人CLL/SLL。"},
+      "china_reimbursement": {"status": "application_pending", "application_year": 2026, "summary": "AML适应证已在目录；CLL/SLL支付范围在2026年申报中，尚非已纳入。"},
+      "china_access": {"status": "restricted", "summary": "CLL适应证较窄，且需核实医院供应、TLS管理能力和支付方式。"},
+      "global_development": {"status": "approved", "summary": "海外CLL/SLL适应证和联合方案范围通常更广，不能直接套用中国说明书。"},
+      "china_development": {"status": "approved", "trial_ids": []},
+      "evidence": [
+        {"source_id": "nhsa_policy", "url": "https://www.nhsa.gov.cn/attach/Ypsn2026/YPSN202600140/YPSN202600140%28ppt%29.pdf", "verified_at": "2026-08-04", "supports": ["china_regulatory", "china_reimbursement"]}
+      ]
+    },
+    {
+      "drug_id": "sonrotoclax",
+      "generic_name_en": "Sonrotoclax",
+      "generic_name_zh": "索托克拉",
+      "aliases": ["百悦达", "BGB-11417"],
+      "drug_class": "BCL-2 inhibitor",
+      "modality": "small_molecule",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 14,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "approved_cll", "summary": "中国已获批用于既往接受过至少含BTKi的一种系统治疗的成人CLL/SLL。"},
+      "china_reimbursement": {"status": "application_pending", "application_year": 2026, "summary": "2026基本医保目录申报中；形式审查不等于纳入。"},
+      "china_access": {"status": "restricted", "summary": "新上市药物，实际供应、支付和TLS管理路径需向治疗中心确认。"},
+      "global_development": {"status": "approved", "summary": "中国已批准CLL/SLL适应证。美国2026-05-13的加速批准是复发/难治套细胞淋巴瘤（MCL），不是CLL；不得由此推定美国CLL已批准。"},
+      "china_development": {"status": "approved", "trial_ids": []},
+      "evidence": [
+        {"source_id": "nhsa_policy", "url": "https://www.nhsa.gov.cn/attach/Ypsn2026/YPSW202600216/YPSW202600216%28ppt%29.pdf", "verified_at": "2026-08-04", "supports": ["china_regulatory", "china_reimbursement"]},
+        {"source_id": "fda_drug_labels", "url": "https://www.fda.gov/drugs/resources-information-approved-drugs/fda-grants-accelerated-approval-sonrotoclax-relapsed-or-refractory-mantle-cell-lymphoma", "verified_at": "2026-08-04", "supports": ["global_development"]}
+      ]
+    },
+    {
+      "drug_id": "lisaftoclax",
+      "generic_name_en": "Lisaftoclax",
+      "generic_name_zh": "利沙托克拉",
+      "aliases": ["APG-2575"],
+      "drug_class": "BCL-2 inhibitor",
+      "modality": "small_molecule",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 7,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "needs_verification", "summary": "本轮未能从NMPA法定来源确认CLL/SLL上市适应证；不因CSCO推荐或III期试验推定已获批。"},
+      "china_reimbursement": {"status": "needs_verification", "summary": "未确认CLL/SLL正式获批，亦未核实医保纳入；两者需分开核对。"},
+      "china_access": {"status": "trial_only", "summary": "当前按研究药管理；可及性取决于试验入组条件和中心状态。"},
+      "global_development": {"status": "phase_3", "summary": "CLL/SLL开发已进入III期。"},
+      "china_development": {"status": "phase_3", "trial_ids": ["NCT06104566", "NCT06319456", "NCT07459608"]},
+      "evidence": [
+        {"source_id": "clinicaltrials_cll", "url": "https://clinicaltrials.gov/study/NCT06104566", "verified_at": "2026-08-04", "supports": ["global_development", "china_development", "china_access"]},
+        {"source_id": "clinicaltrials_cll", "url": "https://clinicaltrials.gov/study/NCT06319456", "verified_at": "2026-08-04", "supports": ["china_development"]},
+        {"source_id": "csco_lymphoma_2026_update", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13343201/", "verified_at": "2026-08-04", "supports": ["global_development"]}
+      ]
+    },
+    {
+      "drug_id": "rituximab",
+      "generic_name_en": "Rituximab",
+      "generic_name_zh": "利妥昔单抗",
+      "aliases": ["美罗华"],
+      "drug_class": "anti-CD20 monoclonal antibody",
+      "modality": "monoclonal_antibody",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 90,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "approved_cll", "summary": "中国说明书包括与氟达拉滨、环磷酰胺联合治疗既往未经治疗及复发/难治成人CLL。"},
+      "china_reimbursement": {"status": "needs_verification", "catalog_year": 2025, "summary": "药品本身在医保体系中使用广泛，但CLL支付边界、厂家与剂型差异仍需核对最终目录和地方执行。"},
+      "china_access": {"status": "routine", "summary": "已上市且有多厂家产品；具体方案、院内供应和报销需确认。"},
+      "global_development": {"status": "approved", "summary": "多辖区已获批。"},
+      "china_development": {"status": "approved", "trial_ids": []},
+      "evidence": [
+        {"source_id": "nmpa_cde", "url": "https://www.nmpa.gov.cn/directory/web/nmpa/images/wPvN1870taWudeiyeTSusn6zuA4MvG0qnB2bSyytTR6da4tbzUrdTyLnBkZg%3D%3D.pdf", "verified_at": "2026-08-04", "supports": ["china_regulatory"]}
+      ]
+    },
+    {
+      "drug_id": "obinutuzumab",
+      "generic_name_en": "Obinutuzumab",
+      "generic_name_zh": "奥妥珠单抗",
+      "aliases": ["Gazyva", "佳罗华"],
+      "drug_class": "anti-CD20 monoclonal antibody",
+      "modality": "monoclonal_antibody",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 30,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "needs_verification", "summary": "海外CLL方案常见；本轮尚未从当前中国法定说明书确认CLL适应证。"},
+      "china_reimbursement": {"status": "needs_verification", "catalog_year": 2025, "summary": "不能因药物或其他淋巴瘤适应证进入目录而推定CLL可报销。"},
+      "china_access": {"status": "restricted", "summary": "中国已有药品供应，但CLL使用可能涉及超说明书与支付问题，必须个案核实。"},
+      "global_development": {"status": "approved", "summary": "海外CLL/SLL已获批并用于固定疗程联合方案。"},
+      "china_development": {"status": "needs_verification", "trial_ids": []},
+      "evidence": [
+        {"source_id": "nmpa_cde", "url": "https://www.nmpa.gov.cn/", "verified_at": "2026-08-04", "supports": ["china_regulatory"]},
+        {"source_id": "nhsa_policy", "url": "https://www.nhsa.gov.cn/art/2025/12/7/art_53_18971.html", "verified_at": "2026-08-04", "supports": ["china_reimbursement"]}
+      ]
+    },
+    {
+      "drug_id": "bgb_16673",
+      "generic_name_en": "BGB-16673",
+      "generic_name_zh": "BGB-16673（研发代号）",
+      "aliases": [],
+      "drug_class": "BTK-targeted protein degrader",
+      "modality": "targeted_protein_degrader",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 7,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "investigational", "summary": "尚无CLL常规上市适应证。"},
+      "china_reimbursement": {"status": "not_applicable", "summary": "研究药，不适用常规医保目录判断。"},
+      "china_access": {"status": "trial_only", "summary": "仅通过符合条件的临床试验获得，不能等同上市药。"},
+      "global_development": {"status": "phase_3", "summary": "CLL/SLL已有随机III期研究。"},
+      "china_development": {"status": "phase_3", "trial_ids": ["NCT05294731", "NCT06973187"]},
+      "evidence": [
+        {"source_id": "clinicaltrials_cll", "url": "https://clinicaltrials.gov/study/NCT05294731", "verified_at": "2026-08-04", "supports": ["china_development", "china_access"]},
+        {"source_id": "clinicaltrials_cll", "url": "https://clinicaltrials.gov/study/NCT06973187", "verified_at": "2026-08-04", "supports": ["global_development", "china_development"]}
+      ]
+    },
+    {
+      "drug_id": "nx_5948",
+      "generic_name_en": "NX-5948",
+      "generic_name_zh": "NX-5948（研发代号）",
+      "aliases": [],
+      "drug_class": "BTK-targeted protein degrader",
+      "modality": "targeted_protein_degrader",
+      "page_path": "70_术语与药物/CLL药物可及性与研发状态.md",
+      "review_cycle_days": 7,
+      "last_verified_at": "2026-08-04",
+      "china_regulatory": {"status": "investigational", "summary": "尚无CLL常规上市适应证。"},
+      "china_reimbursement": {"status": "not_applicable", "summary": "研究药，不适用常规医保目录判断。"},
+      "china_access": {"status": "not_routine", "summary": "海外临床试验为主；本轮未确认中国在招中心。"},
+      "global_development": {"status": "phase_3", "summary": "CLL/SLL开发已进入III期比较研究。"},
+      "china_development": {"status": "needs_verification", "trial_ids": []},
+      "evidence": [
+        {"source_id": "clinicaltrials_cll", "url": "https://clinicaltrials.gov/study/NCT05131022", "verified_at": "2026-08-04", "supports": ["global_development"]},
+        {"source_id": "clinicaltrials_cll", "url": "https://clinicaltrials.gov/study/NCT07516093", "verified_at": "2026-08-04", "supports": ["global_development"]}
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 > 本页只整理已记录事实，不自动诊断、分期、计算预后、判断治疗指征或决定治疗。医院原始病历与报告仍应保留。
 
-- 数据截止日期：2026-07-31
+- 数据截止日期：2026-08-04
 
 ## 关键检查
 
@@ -23,6 +23,8 @@
 - 2022（仅年份）｜临床事件 reported_resistance：患者报告2022年出现伊布替尼耐药｜来源：self_report/user-confirmed-history-20260731
 - 2022（仅年份）｜临床事件 medication_name_confirmation：2022年联合治疗中的LOXO-305正式药名确认为Pirtobrutinib｜来源：self_report/user-supplement-20260731
 - 2022（仅年份）｜临床事件 treatment_course：开始美罗华、维奈克拉与LOXO-305联合的2年有限期治疗；患者报告已达MRD阴性｜来源：self_report/user-confirmed-history-20260731
+- 2024（仅年份）｜临床事件 treatment_completion：完成2022—2024年利妥昔单抗、维奈克拉与Pirtobrutinib的2年固定疗程；2024年下半年停药；患者报告达到CR及MRD阴性｜来源：self_report/user-supplement-20260804
+- 2026（仅年份）｜临床事件 follow_up_status：停药后每半年接受一次增强CT随访；患者报告截至2026年8月目前检查均正常｜来源：self_report/user-supplement-20260804
 - 日期未知｜临床事件 molecular_profile：患者报告：IGHV未突变，TP53未突变，del(17p)阴性｜来源：self_report/user-supplement-20260731
 
 ## 原始报告索引

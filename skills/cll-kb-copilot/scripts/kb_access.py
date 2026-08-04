@@ -523,6 +523,83 @@ def _priority_key(source: dict[str, Any]) -> tuple[int, int, str]:
     )
 
 
+def drug_status_snapshot(
+    root: Path | str,
+    query: str | None = None,
+    today: date | None = None,
+) -> dict[str, Any]:
+    """Read indication-specific drug status without inferring across fields."""
+    kb_root = find_kb_root(explicit=root)
+    today = today or date.today()
+    registry = _load_json(
+        kb_root / AUTOMATION_RELATIVE / "registry" / "drugs.json",
+        label="drugs registry",
+    )
+    drug_items = _registry_items(
+        registry,
+        key="drugs",
+        label="drugs registry",
+    )
+    query_folded = (query or "").strip().casefold()
+    selected: list[dict[str, Any]] = []
+    counts: dict[str, int] = {}
+    for item in drug_items:
+        searchable = " ".join(
+            [
+                str(item.get("drug_id", "")),
+                str(item.get("generic_name_en", "")),
+                str(item.get("generic_name_zh", "")),
+                *[str(alias) for alias in item.get("aliases", []) if alias],
+            ]
+        ).casefold()
+        if query_folded and query_folded not in searchable:
+            continue
+        try:
+            verified = date.fromisoformat(str(item.get("last_verified_at")))
+            due = verified + timedelta(days=int(item.get("review_cycle_days")))
+        except (TypeError, ValueError):
+            freshness = "invalid"
+            due = None
+        else:
+            if verified > today:
+                freshness = "invalid"
+            elif due < today:
+                freshness = "overdue"
+            elif due == today:
+                freshness = "due"
+            else:
+                freshness = "fresh"
+        for field in (
+            "china_regulatory",
+            "china_reimbursement",
+            "china_access",
+            "global_development",
+            "china_development",
+        ):
+            if not isinstance(item.get(field), dict):
+                raise KnowledgeBaseDataError(
+                    f"Invalid drugs registry: '{field}' must be an object for "
+                    f"{item.get('drug_id', '<unknown>')}"
+                )
+        record = dict(item)
+        record["freshness"] = freshness
+        record["next_verification_due"] = due.isoformat() if due else None
+        selected.append(record)
+        counts[freshness] = counts.get(freshness, 0) + 1
+    return {
+        "as_of": today.isoformat(),
+        "query": query,
+        "count": len(selected),
+        "freshness_counts": counts,
+        "semantics": {
+            "approval_is_not_reimbursement": True,
+            "application_is_not_inclusion": True,
+            "trial_is_not_routine_access": True,
+        },
+        "drugs": selected,
+    }
+
+
 def maintenance_snapshot(
     root: Path | str,
     today: date | None = None,
@@ -554,6 +631,13 @@ def maintenance_snapshot(
     ]
     actionable.sort(key=_priority_key)
 
+    drug_counts: dict[str, int] = {}
+    drugs_path = kb_root / AUTOMATION_RELATIVE / "registry" / "drugs.json"
+    if drugs_path.is_file():
+        drug_counts = drug_status_snapshot(kb_root, today=today)[
+            "freshness_counts"
+        ]
+
     validation_data = _load_json(
         kb_root / AUTOMATION_RELATIVE / "state" / "last-validation.json",
         label="validation state",
@@ -572,6 +656,7 @@ def maintenance_snapshot(
     return {
         "as_of": today.isoformat(),
         "source_counts": counts,
+        "drug_counts": drug_counts,
         "next_source": actionable[0] if actionable else None,
         "actionable_sources": actionable,
         "validation": {
@@ -587,6 +672,140 @@ def maintenance_snapshot(
                 "deferred",
             ],
         },
+    }
+
+
+def manual_update_plan(
+    root: Path | str,
+    today: date | None = None,
+) -> dict[str, Any]:
+    """Build the read-only plan for one manually triggered update session."""
+    kb_root = find_kb_root(explicit=root)
+    today = today or date.today()
+    snapshot = maintenance_snapshot(kb_root, today=today)
+    validation = snapshot["validation"]
+
+    source_queue = []
+    for source in snapshot["actionable_sources"]:
+        source_queue.append(
+            {
+                key: source.get(key)
+                for key in (
+                    "source_id",
+                    "name",
+                    "jurisdiction",
+                    "clinical_risk",
+                    "freshness",
+                    "last_verified_at",
+                    "next_verification_due",
+                    "access_method",
+                    "url",
+                )
+            }
+        )
+
+    drug_queue: list[dict[str, Any]] = []
+    drugs_path = kb_root / AUTOMATION_RELATIVE / "registry" / "drugs.json"
+    if drugs_path.is_file():
+        drug_snapshot = drug_status_snapshot(kb_root, today=today)
+        for drug in drug_snapshot["drugs"]:
+            if drug.get("freshness") not in ACTION_STATUS_ORDER:
+                continue
+            drug_queue.append(
+                {
+                    key: drug.get(key)
+                    for key in (
+                        "drug_id",
+                        "generic_name_zh",
+                        "generic_name_en",
+                        "freshness",
+                        "last_verified_at",
+                        "next_verification_due",
+                    )
+                }
+            )
+
+    session_date = today.isoformat()
+    return {
+        "workflow": "manual_trigger_weekly_update",
+        "workflow_version": "1.0",
+        "session_id": f"cll-kb-weekly-{session_date}",
+        "as_of": session_date,
+        "writes_state": False,
+        "authorization": {
+            "trigger_phrase": "更新知识库",
+            "permits": [
+                "record verified source checks",
+                "update verified structured drug and trial fields",
+                "create candidate-only change events",
+                "regenerate validation, freshness and dashboard reports",
+                "write the weekly update report",
+            ],
+            "does_not_permit": [
+                "auto-publish medical conclusions",
+                "infer approval from reimbursement or trial status",
+                "mark unreachable or deferred sources as verified",
+            ],
+        },
+        "preflight": {
+            "can_proceed": int(validation.get("errors", 0)) == 0,
+            "snapshot": snapshot,
+            "blocking_rule": (
+                "Fix validation/data errors before recording reviews; "
+                "a broken registry must not be treated as no evidence."
+            ),
+        },
+        "queues": {
+            "sources": source_queue,
+            "drugs": drug_queue,
+            "candidate_events": snapshot["candidate_event_count"],
+        },
+        "discovery_lanes": [
+            "international_guidelines_and_consensus",
+            "china_guidelines_regulatory_and_reimbursement",
+            "drug_labels_safety_access_and_development",
+            "clinical_trial_registry_changes",
+            "pivotal_publications_and_conference_updates",
+            "user_supplied_articles_and_trials",
+        ],
+        "steps": [
+            "preflight_snapshot",
+            "verify_actionable_official_sources",
+            "scan_discovery_lanes",
+            "classify_unchanged_changed_unreachable_deferred",
+            "record_structured_verified_facts",
+            "create_and_assess_candidate_events",
+            "run_validation_freshness_dashboard_and_manifest",
+            "write_weekly_report",
+        ],
+        "completion_gate": [
+            "every checked source has a result and verification date or attempt date",
+            "every claimed change has an official or primary source URL",
+            "changed sources have impact analysis and candidate-only event",
+            "international and China layers remain separate",
+            "drug approval, reimbursement, access and development remain separate",
+            "validation finishes with zero errors",
+            "weekly report lists unresolved and unverifiable items",
+        ],
+        "report": {
+            "template": "80_模板/每周知识库更新报告模板.md",
+            "target_pattern": (
+                "90_维护管理/更新记录/"
+                f"{session_date}-CLL知识库更新.md"
+            ),
+        },
+        "automation_learning_fields": [
+            "source_id",
+            "access_method",
+            "access_result",
+            "version_or_change_key",
+            "extractable_fields",
+            "elapsed_minutes",
+            "manual_judgment_required",
+            "suspected_false_positive",
+            "suspected_false_negative",
+            "automation_note",
+        ],
     }
 
 
